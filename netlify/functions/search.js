@@ -130,6 +130,9 @@ exports.handler = async (event) => {
           break;
         }
       }
+      if (combined.length > 0) break;
+    }
+
     // Сортируем: сначала прямые рейсы, затем точная дата, затем по возрастанию цены
     combined.sort((a, b) => {
       const aDirect = a.transfers === 0 ? 0 : 1;
