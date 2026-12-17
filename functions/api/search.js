@@ -35,10 +35,9 @@ export async function onRequest(context) {
     const url = new URL(request.url);
     const origin = (url.searchParams.get('origin') || 'MOW').toUpperCase();
     const rawDest = (url.searchParams.get('destination') || 'FRU').toUpperCase();
-    const departureAt = url.searchParams.get('departure_at') || '';
-    const returnAt = url.searchParams.get('return_at') || '';
+    const departureAt = (url.searchParams.get('departure_at') || '').trim();
+    const returnAt = (url.searchParams.get('return_at') || '').trim();
     const currency = (url.searchParams.get('currency') || 'kgs').toLowerCase();
-    const monthPrefix = departureAt ? departureAt.slice(0, 7) : '';
 
     // Вспомогательная функция запроса к Aviasales Data API v3
     async function fetchPrices(orig, dest, dateParam, limit = 30, directOnly = false) {
@@ -67,35 +66,6 @@ export async function onRequest(context) {
       return Array.isArray(json.data) ? json.data : [];
     }
 
-    // Запасной эндпоинт Aviasales v2/prices/latest (часто содержит цены, которых нет в v3)
-    async function fetchLatestPrices(orig, dest) {
-      const apiUrl = new URL('https://api.travelpayouts.com/v2/prices/latest');
-      apiUrl.searchParams.set('origin', orig);
-      apiUrl.searchParams.set('destination', dest);
-      apiUrl.searchParams.set('currency', currency);
-      apiUrl.searchParams.set('period_type', 'year');
-      apiUrl.searchParams.set('page', '1');
-      apiUrl.searchParams.set('limit', '20');
-      apiUrl.searchParams.set('one_way', 'true');
-      apiUrl.searchParams.set('sorting', 'price');
-      apiUrl.searchParams.set('token', token);
-
-      const response = await fetch(apiUrl.toString());
-      if (!response.ok) return [];
-      const json = await response.json().catch(() => ({}));
-      if (!Array.isArray(json.data)) return [];
-      return json.data.map((item) => ({
-        airline: item.gate || 'Авиакомпания',
-        flight_number: '',
-        departure_at: item.depart_date || departureAt,
-        duration: item.duration || null,
-        origin_airport: item.origin || orig,
-        destination_airport: item.destination || dest,
-        transfers: typeof item.number_of_changes === 'number' ? item.number_of_changes : 0,
-        price: item.value || 0
-      }));
-    }
-
     // Собираем все возможные коды для Бишкека: FRU (старый), BSZ (новый официальный), BZS (резервный)
     const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
     const originCandidates = isBishkek(origin) ? ['FRU', 'BSZ', 'BZS'] : [origin];
@@ -107,17 +77,20 @@ export async function onRequest(context) {
 
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
-        // Сначала запрашиваем строго на выбранную дату (прямые и с пересадками)
-        const [exactDirect, exactAll] = await Promise.all([
-          departureAt ? fetchPrices(orig, dest, departureAt, 30, true) : Promise.resolve([]),
-          departureAt ? fetchPrices(orig, dest, departureAt, 30, false) : Promise.resolve([])
+        // Запрашиваем прямые и с пересадками на указанную дату (или ближайшие, если дата не передана)
+        const [directList, allList] = await Promise.all([
+          fetchPrices(orig, dest, departureAt, 30, true),
+          fetchPrices(orig, dest, departureAt, 30, false)
         ]);
 
-        let rawBatch = [...exactDirect, ...exactAll];
+        let rawBatch = [...directList, ...allList];
 
-        // Если задана дата, оставляем только рейсы на выбранную дату вылета
+        // Строгая фильтрация по выбранной дате вылета (и возврата, если указан)
         if (departureAt) {
           rawBatch = rawBatch.filter((item) => (item.departure_at || '').startsWith(departureAt));
+        }
+        if (returnAt) {
+          rawBatch = rawBatch.filter((item) => !item.return_at || item.return_at.startsWith(returnAt));
         }
 
         // Убираем дубликаты
