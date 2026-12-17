@@ -32,16 +32,16 @@ exports.handler = async (event) => {
 
     const params = event.queryStringParameters || {};
     const origin = (params.origin || 'MOW').toUpperCase();
-    const destination = (params.destination || 'FRU').toUpperCase();
+    const rawDest = (params.destination || 'FRU').toUpperCase();
     const departureAt = params.departure_at || '';
     const currency = (params.currency || 'kgs').toLowerCase();
     const monthPrefix = departureAt ? departureAt.slice(0, 7) : '';
 
     // Вспомогательная функция запроса к Aviasales Data API v3
-    async function fetchPrices(dateParam, limit = 20, directOnly = false) {
+    async function fetchPrices(orig, dest, dateParam, limit = 20, directOnly = false) {
       const apiUrl = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
-      apiUrl.searchParams.set('origin', origin);
-      apiUrl.searchParams.set('destination', destination);
+      apiUrl.searchParams.set('origin', orig);
+      apiUrl.searchParams.set('destination', dest);
       if (dateParam) {
         apiUrl.searchParams.set('departure_at', dateParam);
       }
@@ -59,22 +59,42 @@ exports.handler = async (event) => {
       return Array.isArray(json.data) ? json.data : [];
     }
 
-    // Делаем параллельные запросы:
-    // 1) точная дата, 2) прямые на месяц, 3) все варианты на месяц
-    const [exactDateResults, directMonthResults, monthResults] = await Promise.all([
-      departureAt ? fetchPrices(departureAt, 10, false) : Promise.resolve([]),
-      monthPrefix ? fetchPrices(monthPrefix, 10, true) : Promise.resolve([]),
-      monthPrefix ? fetchPrices(monthPrefix, 20, false) : fetchPrices('', 20, false)
-    ]);
+    // Собираем список вариантов кодов для Бишкека (FRU <-> BZS), если один из них пуст в кэше API
+    const originCandidates = (origin === 'FRU' || origin === 'BZS') ? ['FRU', 'BZS'] : [origin];
+    const destCandidates = (rawDest === 'FRU' || rawDest === 'BZS') ? ['FRU', 'BZS'] : [rawDest];
 
-    // Объединяем и убираем дубликаты
-    const seen = new Set();
-    const combined = [...exactDateResults, ...directMonthResults, ...monthResults].filter((item) => {
-      const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 10)}_${item.price}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    let combined = [];
+    let usedOrigin = origin;
+    let usedDest = rawDest;
+
+    for (const orig of originCandidates) {
+      for (const dest of destCandidates) {
+        // Делаем параллельные запросы:
+        // 1) точная дата, 2) прямые на месяц, 3) все варианты на месяц, 4) без даты (самые дешёвые вообще)
+        const [exactDateResults, directMonthResults, monthResults, anyDateResults] = await Promise.all([
+          departureAt ? fetchPrices(orig, dest, departureAt, 10, false) : Promise.resolve([]),
+          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 10, true) : Promise.resolve([]),
+          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 20, false) : Promise.resolve([]),
+          fetchPrices(orig, dest, '', 20, false)
+        ]);
+
+        const seen = new Set();
+        const batch = [...exactDateResults, ...directMonthResults, ...monthResults, ...anyDateResults].filter((item) => {
+          const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 10)}_${item.price}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+        if (batch.length > 0) {
+          combined = batch;
+          usedOrigin = orig;
+          usedDest = dest;
+          break;
+        }
+      }
+      if (combined.length > 0) break;
+    }
 
     // Сортируем: сначала точная дата, затем по возрастанию цены
     combined.sort((a, b) => {
@@ -89,8 +109,8 @@ exports.handler = async (event) => {
       headers,
       body: JSON.stringify({
         success: true,
-        origin,
-        destination,
+        origin: usedOrigin,
+        destination: usedDest,
         currency: currency.toUpperCase(),
         results: combined.slice(0, 18)
       })
