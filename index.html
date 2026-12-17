@@ -1085,7 +1085,7 @@
           departure_at: date,
           currency: 'kgs'
         });
-        const response = await fetch(`/.netlify/functions/search?${query.toString()}`);
+        const response = await fetch(`/api/search?${query.toString()}`);
         const apiJson = await response.json();
 
         let data;
