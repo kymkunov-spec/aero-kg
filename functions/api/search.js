@@ -36,23 +36,29 @@ export async function onRequest(context) {
     const origin = (url.searchParams.get('origin') || 'MOW').toUpperCase();
     const rawDest = (url.searchParams.get('destination') || 'FRU').toUpperCase();
     const departureAt = url.searchParams.get('departure_at') || '';
+    const returnAt = url.searchParams.get('return_at') || '';
     const currency = (url.searchParams.get('currency') || 'kgs').toLowerCase();
     const monthPrefix = departureAt ? departureAt.slice(0, 7) : '';
 
     // Вспомогательная функция запроса к Aviasales Data API v3
-    async function fetchPrices(orig, dest, dateParam, limit = 20, directOnly = false) {
+    async function fetchPrices(orig, dest, dateParam, limit = 30, directOnly = false) {
       const apiUrl = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
       apiUrl.searchParams.set('origin', orig);
       apiUrl.searchParams.set('destination', dest);
       if (dateParam) {
         apiUrl.searchParams.set('departure_at', dateParam);
       }
+      if (returnAt) {
+        apiUrl.searchParams.set('return_at', returnAt);
+        apiUrl.searchParams.set('one_way', 'false');
+      } else {
+        apiUrl.searchParams.set('one_way', 'true');
+      }
       apiUrl.searchParams.set('unique', 'false');
       apiUrl.searchParams.set('sorting', 'price');
       apiUrl.searchParams.set('direct', directOnly ? 'true' : 'false');
       apiUrl.searchParams.set('currency', currency);
       apiUrl.searchParams.set('limit', String(limit));
-      apiUrl.searchParams.set('one_way', 'true');
       apiUrl.searchParams.set('token', token);
 
       const response = await fetch(apiUrl.toString());
@@ -101,25 +107,23 @@ export async function onRequest(context) {
 
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
-        // Параллельные запросы к v3:
-        // 1) точная дата, 2) прямые на месяц, 3) все варианты на месяц, 4) без даты
-        const [exactDateResults, directMonthResults, monthResults, anyDateResults] = await Promise.all([
-          departureAt ? fetchPrices(orig, dest, departureAt, 15, false) : Promise.resolve([]),
-          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 20, true) : Promise.resolve([]),
-          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 30, false) : Promise.resolve([]),
-          fetchPrices(orig, dest, '', 30, false)
+        // Сначала запрашиваем строго на выбранную дату (прямые и с пересадками)
+        const [exactDirect, exactAll] = await Promise.all([
+          departureAt ? fetchPrices(orig, dest, departureAt, 30, true) : Promise.resolve([]),
+          departureAt ? fetchPrices(orig, dest, departureAt, 30, false) : Promise.resolve([])
         ]);
 
-        let rawBatch = [...exactDateResults, ...directMonthResults, ...monthResults, ...anyDateResults];
+        let rawBatch = [...exactDirect, ...exactAll];
 
-        // Если v3 пустой, пробуем v2/prices/latest
-        if (rawBatch.length === 0) {
-          rawBatch = await fetchLatestPrices(orig, dest);
+        // Если задана дата, оставляем только рейсы на выбранную дату вылета
+        if (departureAt) {
+          rawBatch = rawBatch.filter((item) => (item.departure_at || '').startsWith(departureAt));
         }
 
+        // Убираем дубликаты
         const seen = new Set();
         const batch = rawBatch.filter((item) => {
-          const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 10)}_${item.price}`;
+          const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 16)}_${item.price}_${item.transfers}`;
           if (seen.has(key)) return false;
           seen.add(key);
           return true;
@@ -135,14 +139,11 @@ export async function onRequest(context) {
       if (combined.length > 0) break;
     }
 
-    // Сортируем: сначала прямые рейсы, затем точная дата, затем по возрастанию цены
+    // Сортируем: сначала прямые рейсы, затем по возрастанию цены
     combined.sort((a, b) => {
       const aDirect = a.transfers === 0 ? 0 : 1;
       const bDirect = b.transfers === 0 ? 0 : 1;
       if (aDirect !== bDirect) return aDirect - bDirect;
-      const aExact = departureAt && (a.departure_at || '').startsWith(departureAt) ? 0 : 1;
-      const bExact = departureAt && (b.departure_at || '').startsWith(departureAt) ? 0 : 1;
-      if (aExact !== bExact) return aExact - bExact;
       return (a.price || 0) - (b.price || 0);
     });
 
