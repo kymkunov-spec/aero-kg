@@ -184,7 +184,7 @@
             <select id="flight-from" required
                     class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
               <option value="Москва">Москва (MOW)</option>
-              <option value="Бишкек">Бишкек (FRU)</option>
+              <option value="Бишкек">Бишкек (BZS)</option>
               <option value="Ош">Ош (OSS)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
               <option value="Стамбул">Стамбул (IST)</option>
@@ -198,7 +198,7 @@
             <label for="flight-to" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 group-focus-within:text-aero-blue mb-1.5 transition-colors" data-i18n="labelTo">Куда</label>
             <select id="flight-to" required
                     class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
-              <option value="Бишкек" selected>Бишкек (FRU)</option>
+              <option value="Бишкек" selected>Бишкек (BZS)</option>
               <option value="Ош">Ош (OSS)</option>
               <option value="Москва">Москва (MOW)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
@@ -606,12 +606,12 @@
     };
 
     const POPULAR_ROUTES = [
-      { from: 'Москва', to: 'Бишкек', fromCode: 'MOW', toCode: 'FRU', price: 'от 13 500 сом' },
+      { from: 'Москва', to: 'Бишкек', fromCode: 'MOW', toCode: 'BZS', price: 'от 13 500 сом' },
       { from: 'Москва', to: 'Ош', fromCode: 'MOW', toCode: 'OSS', price: 'от 14 200 сом' },
-      { from: 'Бишкек', to: 'Москва', fromCode: 'FRU', toCode: 'MOW', price: 'от 12 800 сом' },
+      { from: 'Бишкек', to: 'Москва', fromCode: 'BZS', toCode: 'MOW', price: 'от 12 800 сом' },
       { from: 'Санкт-Петербург', to: 'Ош', fromCode: 'LED', toCode: 'OSS', price: 'от 15 900 сом' },
-      { from: 'Санкт-Петербург', to: 'Бишкек', fromCode: 'LED', toCode: 'FRU', price: 'от 15 400 сом' },
-      { from: 'Бишкек', to: 'Стамбул', fromCode: 'FRU', toCode: 'IST', price: 'от 16 500 сом' }
+      { from: 'Санкт-Петербург', to: 'Бишкек', fromCode: 'LED', toCode: 'BZS', price: 'от 15 400 сом' },
+      { from: 'Бишкек', to: 'Стамбул', fromCode: 'BZS', toCode: 'IST', price: 'от 16 500 сом' }
     ];
 
     function updateHeaderWhatsAppLink() {
@@ -707,7 +707,7 @@
     // Соответствие городов и IATA-кодов аэропортов
     const CITY_IATA = {
       'Москва': 'MOW',
-      'Бишкек': 'FRU',
+      'Бишкек': 'BZS',
       'Ош': 'OSS',
       'Санкт-Петербург': 'LED',
       'Стамбул': 'IST',
@@ -740,7 +740,7 @@
       const pax = document.getElementById('flight-pax').value;
 
       const origin = CITY_IATA[from] || 'MOW';
-      const destination = CITY_IATA[to] || 'FRU';
+      const destination = CITY_IATA[to] || 'BZS';
 
       const wrap = document.getElementById('search-results-wrap');
       const list = document.getElementById('search-results-list');
@@ -753,10 +753,52 @@
       btn.disabled = true;
 
       try {
-        const res = await fetch(`/.netlify/functions/search?origin=${origin}&destination=${destination}&departure_at=${date}&currency=kgs`);
-        const data = await res.json();
+        // Сначала пробуем серверную функцию Netlify (если она активна на хостинге)
+        let data = null;
+        let usedDirectApi = false;
 
-        if (!res.ok || !data.results || data.results.length === 0) {
+        try {
+          const fnRes = await fetch(`/.netlify/functions/search?origin=${origin}&destination=${destination}&departure_at=${date}&currency=kgs`);
+          if (fnRes.ok) {
+            data = await fnRes.json();
+          }
+        } catch (_) {
+          data = null;
+        }
+
+        // Если серверная функция недоступна (например, при ручной загрузке только index.html в Netlify),
+        // пробуем прямой запрос к публичному кэшу Travelpayouts API
+        if (!data || !Array.isArray(data.results)) {
+          usedDirectApi = true;
+          const directUrl = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
+          directUrl.searchParams.set('origin', origin);
+          directUrl.searchParams.set('destination', destination);
+          if (date) {
+            directUrl.searchParams.set('departure_at', date);
+          }
+          directUrl.searchParams.set('unique', 'false');
+          directUrl.searchParams.set('sorting', 'price');
+          directUrl.searchParams.set('direct', 'false');
+          directUrl.searchParams.set('currency', 'kgs');
+          directUrl.searchParams.set('limit', '12');
+          directUrl.searchParams.set('one_way', 'true');
+          // Если токен задан в window.AERO_TP_TOKEN, подставляем его
+          if (window.AERO_TP_TOKEN) {
+            directUrl.searchParams.set('token', window.AERO_TP_TOKEN);
+          }
+
+          const apiRes = await fetch(directUrl.toString());
+          const apiJson = await apiRes.json().catch(() => ({}));
+          if (!apiRes.ok) {
+            throw new Error(apiJson.message || apiJson.error || `HTTP ${apiRes.status}`);
+          }
+          data = {
+            currency: 'KGS',
+            results: Array.isArray(apiJson.data) ? apiJson.data : []
+          };
+        }
+
+        if (!data.results || data.results.length === 0) {
           title.textContent = `Нет кэшированных цен на ${date}`;
           list.innerHTML = `
             <div class="col-span-full rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -793,11 +835,16 @@
             </div>`;
         }).join('');
       } catch (err) {
-        title.textContent = 'Не удалось загрузить онлайн-цены';
+        title.textContent = 'Реальные цены не получены';
         list.innerHTML = `
-          <div class="col-span-full rounded-2xl bg-amber-50 border border-amber-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-sm text-amber-900">Убедитесь, что файл <b>netlify/functions/search.js</b> загружен в Netlify и добавлен токен <b>TRAVELPAYOUTS_TOKEN</b>.</div>
-            <button type="button" onclick="openWhatsAppFlightRequest()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all">Заявка в WhatsApp</button>
+          <div class="col-span-full rounded-2xl bg-amber-50 border border-amber-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="text-sm text-amber-950">
+              <div class="font-bold mb-1">Причина: ${err.message || 'Failed to fetch'}</div>
+              <div>Чтобы на сайте отображались реальные цены из Travelpayouts, проект с <code>netlify/functions/search.js</code> и переменной <code>TRAVELPAYOUTS_TOKEN</code> должен быть запущен на хостинге с поддержкой серверных функций (например, Netlify через GitHub или Vercel).</div>
+            </div>
+            <button type="button" onclick="openWhatsAppFlightRequest()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all">
+              Узнать в WhatsApp
+            </button>
           </div>`;
       } finally {
         btn.disabled = false;
