@@ -118,8 +118,12 @@
           <div class="lg:col-span-3">
             <label for="flight-from" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="labelFrom">Откуда</label>
             <select id="flight-from" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue">
-              <option value="Москва" selected>Москва (MOW)</option>
-              <option value="Бишкек">Бишкек (FRU)</option>
+              <option value="Москва (все аэропорты)" selected>Москва (все аэропорты, MOW)</option>
+              <option value="Москва — Шереметьево">Москва — Шереметьево (SVO)</option>
+              <option value="Москва — Домодедово">Москва — Домодедово (DME)</option>
+              <option value="Москва — Внуково">Москва — Внуково (VKO)</option>
+              <option value="Москва — Жуковский">Москва — Жуковский (ZIA)</option>
+              <option value="Бишкек">Бишкек (BSZ)</option>
               <option value="Ош">Ош (OSS)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
               <option value="Новосибирск">Новосибирск (OVB)</option>
@@ -135,9 +139,13 @@
           <div class="lg:col-span-3">
             <label for="flight-to" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="labelTo">Куда</label>
             <select id="flight-to" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue">
-              <option value="Бишкек" selected>Бишкек (FRU)</option>
+              <option value="Бишкек" selected>Бишкек (BSZ)</option>
               <option value="Ош">Ош (OSS)</option>
-              <option value="Москва">Москва (MOW)</option>
+              <option value="Москва (все аэропорты)">Москва (все аэропорты, MOW)</option>
+              <option value="Москва — Шереметьево">Москва — Шереметьево (SVO)</option>
+              <option value="Москва — Домодедово">Москва — Домодедово (DME)</option>
+              <option value="Москва — Внуково">Москва — Внуково (VKO)</option>
+              <option value="Москва — Жуковский">Москва — Жуковский (ZIA)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
               <option value="Новосибирск">Новосибирск (OVB)</option>
               <option value="Екатеринбург">Екатеринбург (SVX)</option>
@@ -150,7 +158,7 @@
           </div>
 
           <div class="lg:col-span-2">
-            <label for="flight-date" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="labelDate">Дата вылета</label>
+            <label for="flight-date" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="labelDate">Дата отправления</label>
             <input id="flight-date" type="date" required
                    class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue" />
           </div>
@@ -185,18 +193,18 @@
                   <button type="button" onclick="changePax('children', 1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-black">+</button>
                 </div>
               </div>
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-sm font-bold text-aero-dark">Младенцы</div>
-                  <div class="text-[11px] text-slate-400">до 2 лет (без места)</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="changePax('infants', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-black">−</button>
-                  <span id="pax-infants-val" class="w-5 text-center font-bold text-sm">0</span>
-                  <button type="button" onclick="changePax('infants', 1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-black">+</button>
-                </div>
-              </div>
-              <button type="button" onclick="togglePaxPopover(false)" class="w-full py-2 rounded-xl bg-aero-blue text-white text-xs font-bold">Готово</button>
+          <div class="mt-4 rounded-2xl bg-white/10 border border-white/15 px-4 py-3 space-y-2 text-xs text-sky-100">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>Рейсы: <b>Среда, Суббота, Воскресенье</b></span>
+              </span>
+              <span id="bus-price-preview" class="font-black text-amber-300 text-sm">8 000 сом / чел.</span>
+            </div>
+            <div id="bus-station-preview" class="text-[11px] text-sky-100/90 border-t border-white/10 pt-2">
+              Отправление: <b>Автовокзал «Котельники»</b>, Новорязанское шоссе 3 • <b>19:00</b>
             </div>
           </div>
 
@@ -462,7 +470,12 @@
 
     const CITY_CODES = {
       'Москва': 'MOW',
-      'Бишкек': 'FRU',
+      'Москва (все аэропорты)': 'MOW',
+      'Москва — Шереметьево': 'SVO',
+      'Москва — Домодедово': 'DME',
+      'Москва — Внуково': 'VKO',
+      'Москва — Жуковский': 'ZIA',
+      'Бишкек': 'BSZ',
       'Ош': 'OSS',
       'Санкт-Петербург': 'LED',
       'Новосибирск': 'OVB',
@@ -523,7 +536,7 @@
         heroDesc: 'Подбираем авиаперелёты по актуальным тарифам и автобусные рейсы между Россией и Кыргызстаном с быстрым подтверждением в WhatsApp.',
         labelFrom: 'Откуда',
         labelTo: 'Куда',
-        labelDate: 'Дата вылета',
+        labelDate: 'Дата отправления',
         labelPax: 'Пассажиры',
         searchBtn: 'Найти билеты',
         busBadge: 'Междугородние рейсы',
@@ -546,7 +559,7 @@
         heroDesc: 'Актуалдуу тарифтер боюнча авиакаттамдарды жана Россия менен Кыргызстан ортосундагы автобус рейстерин WhatsApp аркылуу тез тастыктап беребиз.',
         labelFrom: 'Кайдан',
         labelTo: 'Каякка',
-        labelDate: 'Учуу күнү',
+        labelDate: 'Жөнөө күнү',
         labelPax: 'Жүргүнчүлөр',
         searchBtn: 'Билет табуу',
         busBadge: 'Шаар аралык каттамдар',
@@ -834,7 +847,8 @@
       if (f.isBus) {
         summary.innerHTML = `
           <div class="font-black text-aero-dark">${f.from} → ${f.to}</div>
-          <div class="text-xs text-slate-600 mt-1">Автобус • ${f.depDate} (${f.dayName}) • ${f.seatType} • Рейсы: Ср, Сб, Вс</div>
+          <div class="text-xs text-slate-600 mt-1">Автобус • ${f.depDate} (${f.dayName})${f.depTime ? ' в ' + f.depTime : ''} • ${f.seatType} • Рейсы: Ср, Сб, Вс</div>
+          ${f.station ? `<div class="text-xs text-slate-600 mt-1"><b>Отправление:</b> ${f.station}</div>` : ''}
           <div class="text-base font-black text-aero-blue mt-2">${f.priceFormatted} ${f.currency} <span class="text-xs font-semibold text-slate-500">(${f.paxSummary})</span></div>
         `;
       } else {
@@ -909,7 +923,8 @@
         pendingBookingMessage =
           `Здравствуйте! Готов оплатить автобусный билет:\n\n` +
           `Маршрут: ${f.from} → ${f.to}\n` +
-          `Дата выезда: ${f.depDate} (${f.dayName})\n` +
+          `Дата выезда: ${f.depDate} (${f.dayName})${f.depTime ? ' в ' + f.depTime : ''}\n` +
+          (f.station ? `Место отправления: ${f.station}\n` : '') +
           `Тип места: ${f.seatType}\n` +
           `Итого (${f.paxSummary}): ${f.priceFormatted} ${f.currency}\n\n` +
           `Пассажиры:\n${paxText}\n\n` +
@@ -938,15 +953,35 @@
       'Санкт-Петербург — Бишкек': { 'Обычное место': 10000, 'Спальное место': 14000 },
       'Бишкек — Санкт-Петербург': { 'Обычное место': 10000, 'Спальное место': 14000 }
     };
+    const BUS_STATIONS = {
+      'Москва': {
+        address: 'Автовокзал «Котельники», Новорязанское шоссе 3',
+        time: '19:00'
+      },
+      'Санкт-Петербург': {
+        address: 'Автовокзал №2, Набережная Обводного канала 36',
+        time: '20:00'
+      },
+      'Бишкек': {
+        address: 'ул. Алма-Атинская 1/1',
+        time: '18:00'
+      }
+    };
     const BUS_DAYS = [0, 3, 6]; // Воскресенье (0), Среда (3), Суббота (6)
     const DAY_NAMES_RU = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
 
     function updateBusPricePreview() {
       const route = document.getElementById('bus-route').value;
       const seat = document.getElementById('bus-seat').value;
+      const [from] = route.split(' — ');
       const price = BUS_PRICES[route]?.[seat] || 8000;
+      const stationInfo = BUS_STATIONS[from];
       const el = document.getElementById('bus-price-preview');
       if (el) el.textContent = `${price.toLocaleString('ru-RU')} сом / чел.`;
+      const stEl = document.getElementById('bus-station-preview');
+      if (stEl && stationInfo) {
+        stEl.innerHTML = `Отправление: <b>${stationInfo.address}</b> • <b>${stationInfo.time}</b>`;
+      }
     }
 
     function getUpcomingBusDates(startDateStr, count = 3) {
@@ -978,6 +1013,7 @@
       const date = document.getElementById('bus-date').value;
       const seat = document.getElementById('bus-seat').value;
       const [from, to] = route.split(' — ');
+      const stationInfo = BUS_STATIONS[from] || { address: '', time: '' };
       const prices = BUS_PRICES[route] || { 'Обычное место': 8000, 'Спальное место': 12000 };
       const resultsEl = document.getElementById('bus-results');
 
@@ -1003,6 +1039,8 @@
             to,
             depDate: d.iso,
             dayName: d.dayName,
+            depTime: stationInfo.time,
+            station: stationInfo.address,
             seatType: seat,
             priceFormatted: totalPrice.toLocaleString('ru-RU'),
             currency: 'сом',
@@ -1014,7 +1052,8 @@
             <div class="rounded-2xl bg-white text-slate-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div class="text-sm font-black text-aero-dark">${from} → ${to}</div>
-                <div class="text-xs text-slate-600 mt-0.5">${d.iso} (${d.dayName}) • ${seat}</div>
+                <div class="text-xs text-slate-600 mt-0.5">${d.iso} (${d.dayName})${stationInfo.time ? ' в ' + stationInfo.time : ''} • ${seat}</div>
+                ${stationInfo.address ? `<div class="text-[11px] text-slate-500 mt-0.5">Отправление: ${stationInfo.address}</div>` : ''}
               </div>
               <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                 <div class="text-right">
