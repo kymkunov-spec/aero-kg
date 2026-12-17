@@ -246,54 +246,54 @@
         </div>
 
         <!-- Блок результатов живого поиска прямо на сайте -->
-        <div id="search-results-wrap" class="hidden mt-8 pt-6 border-t border-slate-100">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <h3 class="text-lg font-black text-aero-dark" id="search-results-title">Найденные варианты</h3>
-            <span class="text-xs font-semibold text-slate-400">Данные AERO.KG</span>
-          </div>
-          <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </div>
-      </form>
-    </div>
-  </section>
+          <div class="group relative">
+            <label for="flight-pax-btn" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 group-focus-within:text-aero-blue mb-1.5 transition-colors" data-i18n="labelPax">Пассажиры</label>
+            <button type="button" id="flight-pax-btn"
+                    class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark text-left flex items-center justify-between gap-2 focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
+              <span id="flight-pax-summary" class="truncate">1 взр.</span>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
 
-  <!-- ==================== POPULAR ROUTES (BOARDING PASS CARDS) ==================== -->
-  <section id="routes" class="py-14 sm:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-10">
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.2em] text-aero-blue bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-3" data-i18n="routesBadge">Посадочный талон</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-aero-dark mb-2 tracking-tight" data-i18n="routesTitle">Популярные направления</h2>
-        <p class="text-sm sm:text-base text-slate-600" data-i18n="routesDesc">
-          Ориентировочная стоимость билетов в одну сторону. Точную цену на вашу дату уточняйте в WhatsApp.
-        </p>
-      </div>
+            <div id="pax-popover" class="hidden absolute right-0 top-full mt-2 w-72 max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-30 space-y-3.5">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Взрослые</div>
+                  <div class="text-[11px] text-slate-500">12 лет и старше</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-pax-type="adults" data-delta="-1" class="pax-step-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-aero-dark flex items-center justify-center transition-colors">−</button>
+                  <span id="pax-count-adults" class="w-5 text-center text-sm font-black text-aero-dark">1</span>
+                  <button type="button" data-pax-type="adults" data-delta="1" class="pax-step-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-aero-dark flex items-center justify-center transition-colors">+</button>
+                </div>
+              </div>
 
-      <div id="routes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Дети</div>
+                  <div class="text-[11px] text-slate-500">От 2 до 11 лет (~75%)</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-pax-type="children" data-delta="-1" class="pax-step-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-aero-dark flex items-center justify-center transition-colors">−</button>
+                  <span id="pax-count-children" class="w-5 text-center text-sm font-black text-aero-dark">0</span>
+                  <button type="button" data-pax-type="children" data-delta="1" class="pax-step-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-aero-dark flex items-center justify-center transition-colors">+</button>
+                </div>
+              </div>
 
-  <!-- ==================== BUS SEARCH FORM ==================== -->
-  <section id="buses" class="py-14 sm:py-20 bg-white border-y border-slate-200/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="rounded-[32px] bg-gradient-to-br from-aero-dark via-aero-navy to-[#153e75] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl shadow-aero-dark/15 border border-white/10">
-        <div class="relative lg:col-span-5 min-h-[320px] flex flex-col justify-end p-8 sm:p-10 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1400&q=85"
-               alt="Премиальный междугородний автобус"
-               onerror="this.style.display='none'"
-               class="absolute inset-0 w-full h-full object-cover object-center opacity-70 scale-105 hover:scale-100 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-aero-dark via-aero-dark/60 to-aero-dark/20"></div>
-          <div class="relative z-10">
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] bg-white/15 border border-white/25 backdrop-blur-md px-3.5 py-1.5 rounded-full mb-4" data-i18n="busBadge">
-              Междугородние рейсы
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black mb-2 tracking-tight" data-i18n="busTitle">Автобусы от 8 000 сом</h2>
-            <p class="text-sm text-blue-100/95 leading-relaxed mb-5" data-i18n="busDesc">
-              Комфортабельные рейсы Москва — Бишкек и Санкт-Петербург — Бишкек. Обычные и спальные места.
-            </p>
-            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-sky-100">
-              <span class="bg-white/10 border border-white/15 backdrop-blur-sm px-2.5 py-1 rounded-lg">Спальные места</span>
-              <span class="bg-white/10 border border-white/15 backdrop-blur-sm px-2.5 py-1 rounded-lg">Кондиционер</span>
-              <span class="bg-white/10 border border-white/15 backdrop-blur-sm px-2.5 py-1 rounded-lg">Багаж включён</span>
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Младенцы</div>
+                  <div class="text-[11px] text-slate-500">До 2 лет, без места (~10%)</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-pax-type="infants" data-delta="-1" class="pax-step-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-aero-dark flex items-center justify-center transition-colors">−</button>
+                  <span id="pax-count-infants" class="w-5 text-center text-sm font-black text-aero-dark">0</span>
+                  <button type="button" data-pax-type="infants" data-delta="1" class="pax-step-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-aero-dark flex items-center justify-center transition-colors">+</button>
+                </div>
+              </div>
+
+              <button type="button" id="pax-done-btn" class="w-full py-2.5 rounded-xl bg-aero-blue hover:brightness-110 text-white text-xs font-bold transition-all">Готово</button>
             </div>
           </div>
         </div>
@@ -800,11 +800,67 @@
       'Бишкек': 'BSZ'
     };
 
+    const paxState = { adults: 1, children: 0, infants: 0 };
+
+    function getPaxSummaryText() {
+      const parts = [`${paxState.adults} взр.`];
+      if (paxState.children > 0) parts.push(`${paxState.children} дет.`);
+      if (paxState.infants > 0) parts.push(`${paxState.infants} мл.`);
+      return parts.join(', ');
+    }
+
+    function getPaxList() {
+      const list = [];
+      for (let i = 0; i < paxState.adults; i++) list.push('Взрослый (12+ лет)');
+      for (let i = 0; i < paxState.children; i++) list.push('Ребёнок (2–11 лет)');
+      for (let i = 0; i < paxState.infants; i++) list.push('Младенец (до 2 лет)');
+      return list;
+    }
+
+    function updatePaxUI() {
+      document.getElementById('pax-count-adults').textContent = paxState.adults;
+      document.getElementById('pax-count-children').textContent = paxState.children;
+      document.getElementById('pax-count-infants').textContent = paxState.infants;
+      document.getElementById('flight-pax-summary').textContent = getPaxSummaryText();
+    }
+
+    const paxBtn = document.getElementById('flight-pax-btn');
+    const paxPopover = document.getElementById('pax-popover');
+    paxBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      paxPopover.classList.toggle('hidden');
+    });
+    document.getElementById('pax-done-btn').addEventListener('click', () => {
+      paxPopover.classList.add('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!paxPopover.contains(e.target) && !paxBtn.contains(e.target)) {
+        paxPopover.classList.add('hidden');
+      }
+    });
+    document.querySelectorAll('.pax-step-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const type = btn.getAttribute('data-pax-type');
+        const delta = parseInt(btn.getAttribute('data-delta'), 10);
+        const next = paxState[type] + delta;
+        if (type === 'adults') {
+          paxState.adults = Math.max(1, Math.min(9, next));
+          if (paxState.infants > paxState.adults) paxState.infants = paxState.adults;
+        } else if (type === 'children') {
+          paxState.children = Math.max(0, Math.min(8, next));
+        } else if (type === 'infants') {
+          paxState.infants = Math.max(0, Math.min(paxState.adults, next));
+        }
+        updatePaxUI();
+      });
+    });
+
     function openWhatsAppFlightRequest() {
       const from = document.getElementById('flight-from').value.trim();
       const to = document.getElementById('flight-to').value.trim();
       const date = document.getElementById('flight-date').value;
-      const pax = document.getElementById('flight-pax').value;
+      const pax = getPaxSummaryText();
       const msg = currentLang === 'ru'
         ? `Здравствуйте! Нужен авиабилет:\nМаршрут: ${from} — ${to}\nДата: ${date}\nПассажиры: ${pax}`
         : `Саламатсызбы! Авиабилет керек:\nБагыт: ${from} — ${to}\nКүнү: ${date}\nЖүргүнчүлөр: ${pax}`;
@@ -815,68 +871,12 @@
 
     document.getElementById('flight-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      paxPopover.classList.add('hidden');
       const from = document.getElementById('flight-from').value.trim();
       const to = document.getElementById('flight-to').value.trim();
       const date = document.getElementById('flight-date').value;
-      const pax = document.getElementById('flight-pax').value;
-
-      const origin = CITY_IATA[from] || 'MOW';
-      const destination = CITY_IATA[to] || 'FRU';
-      const displayOrigin = CITY_DISPLAY_CODE[from] || origin;
-      const displayDestination = CITY_DISPLAY_CODE[to] || destination;
-
-      const wrap = document.getElementById('search-results-wrap');
-      const list = document.getElementById('search-results-list');
-      const title = document.getElementById('search-results-title');
-      const btn = document.getElementById('flight-submit-btn');
-
-      wrap.classList.remove('hidden');
-      title.textContent = `Поиск рейсов: ${from} — ${to}...`;
-      list.innerHTML = '<div class="col-span-full text-sm text-slate-500 py-6 text-center">Загружаем актуальные цены...</div>';
-      btn.disabled = true;
-
-      try {
-        // Сначала пробуем серверную функцию Netlify (если она активна на хостинге)
-        let data = null;
-        let usedDirectApi = false;
-
-        try {
-          const fnRes = await fetch(`/.netlify/functions/search?origin=${origin}&destination=${destination}&departure_at=${date}&currency=kgs`);
-          if (fnRes.ok) {
-            data = await fnRes.json();
-          }
-        } catch (_) {
-          data = null;
-        }
-
-        // Если серверная функция недоступна (например, при ручной загрузке только index.html в Netlify),
-        // пробуем прямой запрос к публичному кэшу Travelpayouts API
-        if (!data || !Array.isArray(data.results)) {
-          usedDirectApi = true;
-          const directUrl = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
-          directUrl.searchParams.set('origin', origin);
-          directUrl.searchParams.set('destination', destination);
-          if (date) {
-            directUrl.searchParams.set('departure_at', date);
-          }
-          directUrl.searchParams.set('unique', 'false');
-          directUrl.searchParams.set('sorting', 'price');
-          directUrl.searchParams.set('direct', 'false');
-          directUrl.searchParams.set('currency', 'kgs');
-          directUrl.searchParams.set('limit', '12');
-          directUrl.searchParams.set('one_way', 'true');
-          // Если токен задан в window.AERO_TP_TOKEN, подставляем его
-          if (window.AERO_TP_TOKEN) {
-            directUrl.searchParams.set('token', window.AERO_TP_TOKEN);
-          }
-
-          const apiRes = await fetch(directUrl.toString());
-          const apiJson = await apiRes.json().catch(() => ({}));
-          if (!apiRes.ok) {
-            throw new Error(apiJson.message || apiJson.error || `HTTP ${apiRes.status}`);
-          }
-          data = {
-            currency: 'KGS',
+      const paxList = getPaxList();
+      const paxSummary = getPaxSummaryText();
             results: Array.isArray(apiJson.data) ? apiJson.data : []
           };
         }
@@ -892,10 +892,11 @@
         }
 
         title.textContent = `Найдено вариантов: ${data.results.length} (${from} — ${to})`;
-        const paxCount = Math.max(1, parseInt(pax, 10) || 1);
+        const paxCount = paxList.length;
+        const priceFactor = paxState.adults + paxState.children * 0.75 + paxState.infants * 0.1;
         list.innerHTML = data.results.map((item) => {
           const unitPrice = Number(item.price || 0);
-          const totalPrice = unitPrice * paxCount;
+          const totalPrice = Math.round(unitPrice * priceFactor);
           const unitPriceFormatted = unitPrice.toLocaleString('ru-RU');
           const priceFormatted = totalPrice.toLocaleString('ru-RU');
           const airline = item.airline || 'Авиакомпания';
@@ -925,7 +926,9 @@
             unitPriceFormatted,
             priceFormatted,
             currency: data.currency,
-            paxCount
+            paxCount,
+            paxSummary,
+            paxList
           }));
 
           return `
@@ -963,7 +966,7 @@
                 <div class="text-right">
                   <div class="text-2xl font-black text-aero-dark">${priceFormatted} ${data.currency}</div>
                   <div class="text-[11px] font-medium text-slate-400">
-                    ${paxCount > 1 ? `за ${paxCount} пасс. (${unitPriceFormatted} за 1)` : 'за 1 пассажира'}
+                    ${paxCount > 1 ? `за ${paxSummary} (${unitPriceFormatted} за 1 взр.)` : 'за 1 взрослого'}
                   </div>
                 </div>
                 <button type="button" data-flight="${payload}" onclick="openBookingModal(this)"
@@ -1011,15 +1014,15 @@
         title.textContent = 'Подтверждение заказа';
       }
     }
-
-    function renderPassengerFields(count) {
+    function renderPassengerFields(paxList) {
       const container = document.getElementById('passengers-container');
       container.innerHTML = '';
-      for (let i = 1; i <= count; i++) {
+      paxList.forEach((category, idx) => {
+        const i = idx + 1;
         const block = document.createElement('div');
         block.className = 'rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3';
         block.innerHTML = `
-          <div class="text-xs font-extrabold uppercase tracking-wider text-aero-blue">Пассажир ${i}</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-aero-blue">Пассажир ${i} • ${category}</div>
           <div>
             <label for="pax-name-${i}" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">ФИО как в паспорте</label>
             <input id="pax-name-${i}" data-pax-idx="${i}" type="text" required placeholder="IVANOV IVAN"
@@ -1032,14 +1035,14 @@
                      class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-aero-dark focus:outline-none focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue" />
             </div>
             <div>
-              <label for="pax-passport-${i}" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Номер паспорта</label>
+              <label for="pax-passport-${i}" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Номер паспорта / свидетельства</label>
               <input id="pax-passport-${i}" data-pax-idx="${i}" type="text" required placeholder="PE 1234567"
                      class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-aero-dark focus:outline-none focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue" />
             </div>
           </div>
         `;
         container.appendChild(block);
-      }
+      });
     }
 
     window.openBookingModal = function (buttonEl) {
@@ -1055,10 +1058,10 @@
       summary.innerHTML = `
         <div class="font-black text-aero-dark">${f.from} (${f.origCode}) → ${f.to} (${f.destCode})</div>
         <div class="text-xs text-slate-600 mt-1">${f.depDate}${f.depTime ? ' • ' + f.depTime : ''} • ${f.flightNo} • ${f.transfers}</div>
-        <div class="text-base font-black text-aero-blue mt-2">${f.priceFormatted} ${f.currency} <span class="text-xs font-semibold text-slate-500">(за ${f.paxCount} пасс.)</span></div>
+        <div class="text-base font-black text-aero-blue mt-2">${f.priceFormatted} ${f.currency} <span class="text-xs font-semibold text-slate-500">(${f.paxSummary})</span></div>
       `;
 
-      renderPassengerFields(f.paxCount);
+      renderPassengerFields(f.paxList || ['Взрослый (12+ лет)']);
       showModalStep(1);
       document.getElementById('booking-modal').classList.remove('hidden');
     };
@@ -1085,21 +1088,24 @@
       const baggage = document.getElementById('pax-baggage').value;
 
       const passengers = [];
-      for (let i = 1; i <= f.paxCount; i++) {
+      const list = f.paxList || ['Взрослый (12+ лет)'];
+      list.forEach((category, idx) => {
+        const i = idx + 1;
         passengers.push({
           num: i,
+          category,
           name: document.getElementById(`pax-name-${i}`).value.trim(),
           dob: document.getElementById(`pax-dob-${i}`).value,
           passport: document.getElementById(`pax-passport-${i}`).value.trim()
         });
-      }
+      });
 
       const reviewBox = document.getElementById('payment-review-box');
       reviewBox.innerHTML = `
         <div class="font-extrabold text-aero-dark mb-1">Проверьте данные перед оплатой:</div>
         ${passengers.map((p) => `
           <div class="text-xs text-slate-700 border-t border-slate-200 pt-2 mt-2">
-            <b>Пассажир ${p.num}:</b> ${p.name} • ${p.dob} • паспорт ${p.passport}
+            <b>Пассажир ${p.num} (${p.category}):</b> ${p.name} • ${p.dob} • док. ${p.passport}
           </div>
         `).join('')}
         <div class="text-xs text-slate-700 border-t border-slate-200 pt-2 mt-2">
@@ -1107,13 +1113,13 @@
           <b>Телефон / WhatsApp:</b> ${phone}
         </div>
         <div class="flex items-center justify-between border-t border-slate-200 pt-3 mt-3">
-          <span class="text-xs font-bold text-slate-500">Итого к оплате (${f.paxCount} пасс.)</span>
+          <span class="text-xs font-bold text-slate-500">Итого к оплате (${f.paxSummary})</span>
           <span class="text-xl font-black text-aero-dark">${f.priceFormatted} ${f.currency}</span>
         </div>
       `;
 
       const paxText = passengers
-        .map((p) => `${p.num}) ${p.name} | Д/р: ${p.dob} | Паспорт: ${p.passport}`)
+        .map((p) => `${p.num}) [${p.category}] ${p.name} | Д/р: ${p.dob} | Док: ${p.passport}`)
         .join('\n');
 
       pendingBookingMessage =
@@ -1121,7 +1127,7 @@
         `✈ Маршрут: ${f.from} (${f.origCode}) → ${f.to} (${f.destCode})\n` +
         `📅 Дата: ${f.depDate}${f.depTime ? ' в ' + f.depTime : ''}\n` +
         `🛫 Рейс: ${f.flightNo} (${f.transfers}, в пути ${f.durationText})\n` +
-        `💰 Итого за ${f.paxCount} пасс.: ${f.priceFormatted} ${f.currency}\n` +
+        `💰 Итого (${f.paxSummary}): ${f.priceFormatted} ${f.currency}\n` +
         `🧳 Багаж: ${baggage}\n\n` +
         `👥 Пассажиры:\n${paxText}\n\n` +
         `📞 Телефон: ${phone}`;
@@ -1134,41 +1140,6 @@
       if (!pendingBookingMessage) return;
       document.getElementById('booking-modal').classList.add('hidden');
       window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(pendingBookingMessage)}`, '_blank', 'noopener');
-    });
-
-    document.getElementById('booking-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'booking-modal') {
-        document.getElementById('booking-modal').classList.add('hidden');
-      }
-    });
-
-    document.getElementById('passenger-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!selectedFlightForModal) return;
-
-      const name = document.getElementById('pax-name').value.trim();
-      const dob = document.getElementById('pax-dob').value;
-      const passport = document.getElementById('pax-passport').value.trim();
-      const phone = document.getElementById('pax-phone').value.trim();
-      const baggage = document.getElementById('pax-baggage').value;
-
-      const f = selectedFlightForModal;
-      const msg =
-        `Здравствуйте! Заявка на оформление билета:\n\n` +
-        `✈ Маршрут: ${f.from} (${f.origCode}) → ${f.to} (${f.destCode})\n` +
-        `📅 Дата: ${f.depDate}${f.depTime ? ' в ' + f.depTime : ''}\n` +
-        `🛫 Рейс: ${f.flightNo} (${f.transfers}, в пути ${f.durationText})\n` +
-        `💰 Цена на сайте: ${f.priceFormatted} ${f.currency}\n` +
-        `👥 Пассажиров: ${f.pax}\n\n` +
-        `👤 Данные пассажира:\n` +
-        `ФИО: ${name}\n` +
-        `Дата рождения: ${dob}\n` +
-        `Паспорт: ${passport}\n` +
-        `Багаж: ${baggage}\n` +
-        `Телефон: ${phone}`;
-
-      document.getElementById('booking-modal').classList.add('hidden');
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
 
     document.getElementById('bus-form').addEventListener('submit', (e) => {
