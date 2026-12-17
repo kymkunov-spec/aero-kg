@@ -80,6 +80,9 @@ exports.handler = async (event) => {
         airline: item.gate || 'Авиакомпания',
         flight_number: '',
         departure_at: item.depart_date || departureAt,
+        duration: item.duration || null,
+        origin_airport: item.origin || orig,
+        destination_airport: item.destination || dest,
         transfers: typeof item.number_of_changes === 'number' ? item.number_of_changes : 0,
         price: item.value || 0
       }));
