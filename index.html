@@ -222,30 +222,6 @@
             <input id="flight-date" type="date" required
                    class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all" />
           </div>
-          <div class="group">
-            <label for="flight-pax" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 group-focus-within:text-aero-blue mb-1.5 transition-colors" data-i18n="labelPax">Пассажиры</label>
-            <select id="flight-pax" class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4+</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="mt-7 flex flex-col sm:flex-row items-center justify-end gap-3">
-          <button type="button" id="wa-direct-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-aero-dark font-bold text-sm px-6 py-4 rounded-2xl transition-all">
-            <span>Заявка в WhatsApp</span>
-          </button>
-          <button type="submit" id="flight-submit-btn" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-aero-blue to-blue-700 hover:brightness-110 text-white font-bold text-sm sm:text-base px-9 py-4 rounded-2xl shadow-glow-blue hover:-translate-y-0.5 transition-all">
-            <span data-i18n="flightSubmitBtn">Найти билеты</span>
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Блок результатов живого поиска прямо на сайте -->
           <div class="group relative">
             <label for="flight-pax-btn" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 group-focus-within:text-aero-blue mb-1.5 transition-colors" data-i18n="labelPax">Пассажиры</label>
             <button type="button" id="flight-pax-btn"
@@ -295,6 +271,46 @@
 
               <button type="button" id="pax-done-btn" class="w-full py-2.5 rounded-xl bg-aero-blue hover:brightness-110 text-white text-xs font-bold transition-all">Готово</button>
             </div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-end gap-3">
+          <button type="button" id="wa-direct-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-aero-dark font-bold text-sm px-6 py-4 rounded-2xl transition-all">
+            <span>Заявка в WhatsApp</span>
+          </button>
+          <button type="submit" id="flight-submit-btn" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-aero-blue to-blue-700 hover:brightness-110 text-white font-bold text-sm sm:text-base px-9 py-4 rounded-2xl shadow-glow-blue hover:-translate-y-0.5 transition-all">
+            <span data-i18n="flightSubmitBtn">Найти билеты</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Блок результатов живого поиска прямо на сайте -->
+        <div id="flight-results" class="hidden mt-8 pt-6 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h3 id="results-title" class="text-base sm:text-lg font-black text-aero-dark">Результаты поиска</h3>
+            <span class="text-xs font-semibold text-slate-400">Данные AERO.KG</span>
+          </div>
+          <div id="results-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== BUSES SECTION ==================== -->
+  <section id="buses" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-[32px] bg-gradient-to-br from-aero-dark via-aero-navy to-[#123768] text-white overflow-hidden shadow-2xl border border-white/10 grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-white/5 border-b lg:border-b-0 lg:border-r border-white/10">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-sky-200 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full mb-4" data-i18n="busBadge">
+              Междугородние рейсы
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black mb-3" data-i18n="busTitle">Автобусы от 8 000 сом</h2>
+            <p class="text-sm text-sky-100/85 leading-relaxed" data-i18n="busDesc">
+              Комфортабельные рейсы Москва — Бишкек и Санкт-Петербург — Бишкек. Обычные и спальные места.
+            </p>
           </div>
         </div>
 
@@ -773,8 +789,10 @@
       renderRouteCards();
     }
 
-    document.getElementById('lang-ru').addEventListener('click', () => setLanguage('ru'));
-    document.getElementById('lang-kg').addEventListener('click', () => setLanguage('kg'));
+    const langRuBtn = document.getElementById('lang-ru');
+    const langKgBtn = document.getElementById('lang-kg');
+    if (langRuBtn) langRuBtn.addEventListener('click', () => setLanguage('ru'));
+    if (langKgBtn) langKgBtn.addEventListener('click', () => setLanguage('kg'));
 
     // Соответствие городов и IATA-кодов для API Travelpayouts
     // Для Бишкека в интерфейсе отображается BZS, а в кэше API используется FRU
@@ -818,23 +836,32 @@
     }
 
     function updatePaxUI() {
-      document.getElementById('pax-count-adults').textContent = paxState.adults;
-      document.getElementById('pax-count-children').textContent = paxState.children;
-      document.getElementById('pax-count-infants').textContent = paxState.infants;
-      document.getElementById('flight-pax-summary').textContent = getPaxSummaryText();
+      const a = document.getElementById('pax-count-adults');
+      const c = document.getElementById('pax-count-children');
+      const i = document.getElementById('pax-count-infants');
+      const s = document.getElementById('flight-pax-summary');
+      if (a) a.textContent = paxState.adults;
+      if (c) c.textContent = paxState.children;
+      if (i) i.textContent = paxState.infants;
+      if (s) s.textContent = getPaxSummaryText();
     }
 
     const paxBtn = document.getElementById('flight-pax-btn');
     const paxPopover = document.getElementById('pax-popover');
-    paxBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      paxPopover.classList.toggle('hidden');
-    });
-    document.getElementById('pax-done-btn').addEventListener('click', () => {
-      paxPopover.classList.add('hidden');
-    });
+    const paxDoneBtn = document.getElementById('pax-done-btn');
+    if (paxBtn && paxPopover) {
+      paxBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        paxPopover.classList.toggle('hidden');
+      });
+    }
+    if (paxDoneBtn && paxPopover) {
+      paxDoneBtn.addEventListener('click', () => {
+        paxPopover.classList.add('hidden');
+      });
+    }
     document.addEventListener('click', (e) => {
-      if (!paxPopover.contains(e.target) && !paxBtn.contains(e.target)) {
+      if (paxPopover && paxBtn && !paxPopover.contains(e.target) && !paxBtn.contains(e.target)) {
         paxPopover.classList.add('hidden');
       }
     });
@@ -867,16 +894,49 @@
       window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     }
 
-    document.getElementById('wa-direct-btn').addEventListener('click', openWhatsAppFlightRequest);
+    const waDirectBtn = document.getElementById('wa-direct-btn');
+    if (waDirectBtn) waDirectBtn.addEventListener('click', openWhatsAppFlightRequest);
 
-    document.getElementById('flight-form').addEventListener('submit', async (e) => {
+    const flightForm = document.getElementById('flight-form');
+    if (flightForm) flightForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      paxPopover.classList.add('hidden');
+      if (paxPopover) paxPopover.classList.add('hidden');
       const from = document.getElementById('flight-from').value.trim();
       const to = document.getElementById('flight-to').value.trim();
       const date = document.getElementById('flight-date').value;
       const paxList = getPaxList();
       const paxSummary = getPaxSummaryText();
+      const origin = CITY_IATA[from] || 'MOW';
+      const destination = CITY_IATA[to] || 'FRU';
+      const displayOrigin = CITY_DISPLAY_CODE[from] || origin;
+      const displayDestination = CITY_DISPLAY_CODE[to] || destination;
+
+      const btn = document.getElementById('flight-submit-btn');
+      const resultsBox = document.getElementById('flight-results');
+      const title = document.getElementById('results-title');
+      const list = document.getElementById('results-list');
+
+      resultsBox.classList.remove('hidden');
+      title.textContent = 'Ищем лучшие варианты...';
+      list.innerHTML = '<div class="col-span-full text-sm text-slate-500 py-4">Загружаем актуальные цены...</div>';
+      btn.disabled = true;
+
+      try {
+        const query = new URLSearchParams({
+          origin,
+          destination,
+          departure_at: date,
+          currency: 'kgs'
+        });
+        const response = await fetch(`/.netlify/functions/search?${query.toString()}`);
+        const apiJson = await response.json();
+
+        let data;
+        if (Array.isArray(apiJson.results)) {
+          data = apiJson;
+        } else {
+          data = {
+            currency: (apiJson.currency || 'KGS').toUpperCase(),
             results: Array.isArray(apiJson.data) ? apiJson.data : []
           };
         }
@@ -1066,20 +1126,28 @@
       document.getElementById('booking-modal').classList.remove('hidden');
     };
 
-    document.getElementById('close-booking-modal').addEventListener('click', () => {
-      document.getElementById('booking-modal').classList.add('hidden');
-    });
+    const closeBookingModalBtn = document.getElementById('close-booking-modal');
+    const bookingModalEl = document.getElementById('booking-modal');
+    if (closeBookingModalBtn && bookingModalEl) {
+      closeBookingModalBtn.addEventListener('click', () => {
+        bookingModalEl.classList.add('hidden');
+      });
+    }
 
-    document.getElementById('booking-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'booking-modal') {
-        document.getElementById('booking-modal').classList.add('hidden');
-      }
-    });
+    if (bookingModalEl) {
+      bookingModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'booking-modal') {
+          bookingModalEl.classList.add('hidden');
+        }
+      });
+    }
 
-    document.getElementById('back-to-step-1').addEventListener('click', () => showModalStep(1));
+    const backToStep1Btn = document.getElementById('back-to-step-1');
+    if (backToStep1Btn) backToStep1Btn.addEventListener('click', () => showModalStep(1));
 
     // Шаг 1 -> Шаг 2 (НЕ открываем WhatsApp сразу, показываем экран проверки и оплаты)
-    document.getElementById('passenger-form').addEventListener('submit', (e) => {
+    const passengerForm = document.getElementById('passenger-form');
+    if (passengerForm) passengerForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!selectedFlightForModal) return;
 
@@ -1136,13 +1204,15 @@
     });
 
     // Шаг 2 -> Переход к оплате в WhatsApp
-    document.getElementById('pay-whatsapp-btn').addEventListener('click', () => {
+    const payWhatsappBtn = document.getElementById('pay-whatsapp-btn');
+    if (payWhatsappBtn) payWhatsappBtn.addEventListener('click', () => {
       if (!pendingBookingMessage) return;
-      document.getElementById('booking-modal').classList.add('hidden');
+      if (bookingModalEl) bookingModalEl.classList.add('hidden');
       window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(pendingBookingMessage)}`, '_blank', 'noopener');
     });
 
-    document.getElementById('bus-form').addEventListener('submit', (e) => {
+    const busForm = document.getElementById('bus-form');
+    if (busForm) busForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const route = document.getElementById('bus-route').value;
       const date = document.getElementById('bus-date').value;
@@ -1155,8 +1225,10 @@
 
     // Default dates to tomorrow
     const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
-    document.getElementById('flight-date').value = tomorrow;
-    document.getElementById('bus-date').value = tomorrow;
+    const flightDateInput = document.getElementById('flight-date');
+    const busDateInput = document.getElementById('bus-date');
+    if (flightDateInput) flightDateInput.value = tomorrow;
+    if (busDateInput) busDateInput.value = tomorrow;
 
     setLanguage('ru');
   </script>
