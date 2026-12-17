@@ -184,7 +184,7 @@
             <select id="flight-from" required
                     class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
               <option value="Москва">Москва (MOW)</option>
-              <option value="Бишкек">Бишкек (BZS)</option>
+              <option value="Бишкек">Бишкек (FRU)</option>
               <option value="Ош">Ош (OSS)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
               <option value="Стамбул">Стамбул (IST)</option>
@@ -198,7 +198,7 @@
             <label for="flight-to" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 group-focus-within:text-aero-blue mb-1.5 transition-colors" data-i18n="labelTo">Куда</label>
             <select id="flight-to" required
                     class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
-              <option value="Бишкек" selected>Бишкек (BZS)</option>
+              <option value="Бишкек" selected>Бишкек (FRU)</option>
               <option value="Ош">Ош (OSS)</option>
               <option value="Москва">Москва (MOW)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
@@ -606,12 +606,12 @@
     };
 
     const POPULAR_ROUTES = [
-      { from: 'Москва', to: 'Бишкек', fromCode: 'MOW', toCode: 'BZS', price: 'от 13 500 сом' },
+      { from: 'Москва', to: 'Бишкек', fromCode: 'MOW', toCode: 'FRU', price: 'от 13 500 сом' },
       { from: 'Москва', to: 'Ош', fromCode: 'MOW', toCode: 'OSS', price: 'от 14 200 сом' },
-      { from: 'Бишкек', to: 'Москва', fromCode: 'BZS', toCode: 'MOW', price: 'от 12 800 сом' },
+      { from: 'Бишкек', to: 'Москва', fromCode: 'FRU', toCode: 'MOW', price: 'от 12 800 сом' },
       { from: 'Санкт-Петербург', to: 'Ош', fromCode: 'LED', toCode: 'OSS', price: 'от 15 900 сом' },
-      { from: 'Санкт-Петербург', to: 'Бишкек', fromCode: 'LED', toCode: 'BZS', price: 'от 15 400 сом' },
-      { from: 'Бишкек', to: 'Стамбул', fromCode: 'BZS', toCode: 'IST', price: 'от 16 500 сом' }
+      { from: 'Санкт-Петербург', to: 'Бишкек', fromCode: 'LED', toCode: 'FRU', price: 'от 15 400 сом' },
+      { from: 'Бишкек', to: 'Стамбул', fromCode: 'FRU', toCode: 'IST', price: 'от 16 500 сом' }
     ];
 
     function updateHeaderWhatsAppLink() {
@@ -704,10 +704,11 @@
     document.getElementById('lang-ru').addEventListener('click', () => setLanguage('ru'));
     document.getElementById('lang-kg').addEventListener('click', () => setLanguage('kg'));
 
-    // Соответствие городов и IATA-кодов аэропортов
+    // Соответствие городов и IATA-кодов для API Travelpayouts
+    // Для Бишкека в интерфейсе отображается BZS, а в кэше API используется FRU
     const CITY_IATA = {
       'Москва': 'MOW',
-      'Бишкек': 'BZS',
+      'Бишкек': 'FRU',
       'Ош': 'OSS',
       'Санкт-Петербург': 'LED',
       'Стамбул': 'IST',
@@ -717,6 +718,10 @@
       'Алматы': 'ALA',
       'Анталья': 'AYT',
       'Ташкент': 'TAS'
+    };
+
+    const CITY_DISPLAY_CODE = {
+      'Бишкек': 'BZS'
     };
 
     function openWhatsAppFlightRequest() {
@@ -740,7 +745,9 @@
       const pax = document.getElementById('flight-pax').value;
 
       const origin = CITY_IATA[from] || 'MOW';
-      const destination = CITY_IATA[to] || 'BZS';
+      const destination = CITY_IATA[to] || 'FRU';
+      const displayOrigin = CITY_DISPLAY_CODE[from] || origin;
+      const displayDestination = CITY_DISPLAY_CODE[to] || destination;
 
       const wrap = document.getElementById('search-results-wrap');
       const list = document.getElementById('search-results-list');
@@ -822,7 +829,7 @@
             <div class="rounded-2xl border border-slate-200 hover:border-aero-blue/60 bg-white p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4">
               <div>
                 <div class="text-xs font-extrabold uppercase tracking-wider text-aero-blue mb-1">${flightNo}</div>
-                <div class="text-sm font-bold text-aero-dark">${from} (${origin}) → ${to} (${destination})</div>
+                <div class="text-sm font-bold text-aero-dark">${from} (${displayOrigin}) → ${to} (${displayDestination})</div>
                 <div class="text-xs text-slate-500 mt-1">${depDate} • ${transfers}</div>
               </div>
               <div class="text-right shrink-0">
