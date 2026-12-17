@@ -59,9 +59,36 @@ exports.handler = async (event) => {
       return Array.isArray(json.data) ? json.data : [];
     }
 
-    // Собираем список вариантов кодов для Бишкека (FRU <-> BZS), если один из них пуст в кэше API
-    const originCandidates = (origin === 'FRU' || origin === 'BZS') ? ['FRU', 'BZS'] : [origin];
-    const destCandidates = (rawDest === 'FRU' || rawDest === 'BZS') ? ['FRU', 'BZS'] : [rawDest];
+    // Запасной эндпоинт Aviasales v2/prices/latest (часто содержит цены, которых нет в v3)
+    async function fetchLatestPrices(orig, dest) {
+      const apiUrl = new URL('https://api.travelpayouts.com/v2/prices/latest');
+      apiUrl.searchParams.set('origin', orig);
+      apiUrl.searchParams.set('destination', dest);
+      apiUrl.searchParams.set('currency', currency);
+      apiUrl.searchParams.set('period_type', 'year');
+      apiUrl.searchParams.set('page', '1');
+      apiUrl.searchParams.set('limit', '20');
+      apiUrl.searchParams.set('one_way', 'true');
+      apiUrl.searchParams.set('sorting', 'price');
+      apiUrl.searchParams.set('token', token);
+
+      const response = await fetch(apiUrl.toString());
+      if (!response.ok) return [];
+      const json = await response.json().catch(() => ({}));
+      if (!Array.isArray(json.data)) return [];
+      return json.data.map((item) => ({
+        airline: item.gate || 'Авиакомпания',
+        flight_number: '',
+        departure_at: item.depart_date || departureAt,
+        transfers: typeof item.number_of_changes === 'number' ? item.number_of_changes : 0,
+        price: item.value || 0
+      }));
+    }
+
+    // Собираем все возможные коды для Бишкека: FRU (старый), BSZ (новый официальный), BZS (резервный)
+    const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
+    const originCandidates = isBishkek(origin) ? ['FRU', 'BSZ', 'BZS'] : [origin];
+    const destCandidates = isBishkek(rawDest) ? ['FRU', 'BSZ', 'BZS'] : [rawDest];
 
     let combined = [];
     let usedOrigin = origin;
@@ -69,8 +96,8 @@ exports.handler = async (event) => {
 
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
-        // Делаем параллельные запросы:
-        // 1) точная дата, 2) прямые на месяц, 3) все варианты на месяц, 4) без даты (самые дешёвые вообще)
+        // Делаем параллельные запросы к v3:
+        // 1) точная дата, 2) прямые на месяц, 3) все варианты на месяц, 4) без даты
         const [exactDateResults, directMonthResults, monthResults, anyDateResults] = await Promise.all([
           departureAt ? fetchPrices(orig, dest, departureAt, 10, false) : Promise.resolve([]),
           monthPrefix ? fetchPrices(orig, dest, monthPrefix, 10, true) : Promise.resolve([]),
@@ -78,8 +105,15 @@ exports.handler = async (event) => {
           fetchPrices(orig, dest, '', 20, false)
         ]);
 
+        let rawBatch = [...exactDateResults, ...directMonthResults, ...monthResults, ...anyDateResults];
+
+        // Если v3 пустой, пробуем v2/prices/latest
+        if (rawBatch.length === 0) {
+          rawBatch = await fetchLatestPrices(orig, dest);
+        }
+
         const seen = new Set();
-        const batch = [...exactDateResults, ...directMonthResults, ...monthResults, ...anyDateResults].filter((item) => {
+        const batch = rawBatch.filter((item) => {
           const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 10)}_${item.price}`;
           if (seen.has(key)) return false;
           seen.add(key);
