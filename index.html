@@ -292,10 +292,6 @@
             <h3 id="results-title" class="text-base sm:text-lg font-black text-aero-dark">Результаты поиска</h3>
             <div class="flex flex-wrap items-center gap-2">
               <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-bold">
-                <button type="button" id="baggage-none" class="px-3 py-1.5 rounded-lg bg-white text-aero-dark shadow-sm transition-all">Без багажа</button>
-                <button type="button" id="baggage-with" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all">С багажом +3 500</button>
-              </div>
-              <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-bold">
                 <button type="button" id="filter-all" class="px-3 py-1.5 rounded-lg bg-white text-aero-dark shadow-sm transition-all">Все рейсы</button>
                 <button type="button" id="filter-direct" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all">Только прямые</button>
               </div>
@@ -924,8 +920,6 @@
     let lastSearchResults = [];
     let lastSearchMeta = null;
     let onlyDirectFilter = false;
-    let withBaggageFilter = false;
-    const BAGGAGE_FEE_PER_SEAT = 3500;
 
     function renderFlightResults() {
       const title = document.getElementById('results-title');
@@ -952,13 +946,10 @@
       title.textContent = `Найдено вариантов: ${filtered.length} (${from} — ${to})`;
       const paxCount = paxList.length;
       const priceFactor = paxState.adults + paxState.children * 0.75 + paxState.infants * 0.1;
-      const seatedPaxCount = paxState.adults + paxState.children;
-      const baggageFeeTotal = withBaggageFilter ? seatedPaxCount * BAGGAGE_FEE_PER_SEAT : 0;
-      const baggageLabel = withBaggageFilter ? 'С багажом 20–23 кг' : 'Без багажа (ручная кладь)';
 
       list.innerHTML = filtered.map((item) => {
         const unitPrice = Number(item.price || 0);
-        const totalPrice = Math.round(unitPrice * priceFactor) + baggageFeeTotal;
+        const totalPrice = Math.round(unitPrice * priceFactor);
         const unitPriceFormatted = unitPrice.toLocaleString('ru-RU');
         const priceFormatted = totalPrice.toLocaleString('ru-RU');
         const airline = item.airline || 'Авиакомпания';
@@ -990,8 +981,7 @@
           currency,
           paxCount,
           paxSummary,
-          paxList,
-          baggageLabel
+          paxList
         }));
 
         return `
@@ -1001,7 +991,6 @@
                 <span class="text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-aero-blue px-2.5 py-1 rounded-lg">${flightNo}</span>
                 <span class="text-[11px] font-bold ${item.transfers === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} px-2.5 py-1 rounded-lg">${transfers}</span>
                 <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">В пути: ${durationText}</span>
-                <span class="text-[11px] font-bold ${withBaggageFilter ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-600'} px-2.5 py-1 rounded-lg">${withBaggageFilter ? 'С багажом 20–23 кг' : 'Ручная кладь (базовый)'}</span>
                 <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg">Есть места по тарифу</span>
               </div>
 
@@ -1031,7 +1020,6 @@
                 <div class="text-2xl font-black text-aero-dark">${priceFormatted} ${currency}</div>
                 <div class="text-[11px] font-medium text-slate-400">
                   ${paxCount > 1 ? `за ${paxSummary} (${unitPriceFormatted} за 1 взр.)` : 'за 1 взрослого'}
-                  ${withBaggageFilter ? ' • с багажом' : ' • без багажа'}
                 </div>
               </div>
               <button type="button" data-flight="${payload}" onclick="openBookingModal(this)"
@@ -1042,29 +1030,6 @@
           </div>`;
       }).join('');
     }
-
-    const baggageNoneBtn = document.getElementById('baggage-none');
-    const baggageWithBtn = document.getElementById('baggage-with');
-    function updateBaggageButtons() {
-      if (!baggageNoneBtn || !baggageWithBtn) return;
-      if (withBaggageFilter) {
-        baggageWithBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-aero-dark shadow-sm transition-all';
-        baggageNoneBtn.className = 'px-3 py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all';
-      } else {
-        baggageNoneBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-aero-dark shadow-sm transition-all';
-        baggageWithBtn.className = 'px-3 py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all';
-      }
-    }
-    if (baggageNoneBtn) baggageNoneBtn.addEventListener('click', () => {
-      withBaggageFilter = false;
-      updateBaggageButtons();
-      renderFlightResults();
-    });
-    if (baggageWithBtn) baggageWithBtn.addEventListener('click', () => {
-      withBaggageFilter = true;
-      updateBaggageButtons();
-      renderFlightResults();
-    });
 
     const filterAllBtn = document.getElementById('filter-all');
     const filterDirectBtn = document.getElementById('filter-direct');
@@ -1241,10 +1206,6 @@
       `;
 
       renderPassengerFields(f.paxList || ['Взрослый (12+ лет)']);
-      const baggageSelect = document.getElementById('pax-baggage');
-      if (baggageSelect && f.baggageLabel) {
-        baggageSelect.value = f.baggageLabel;
-      }
       showModalStep(1);
       document.getElementById('booking-modal').classList.remove('hidden');
     };
