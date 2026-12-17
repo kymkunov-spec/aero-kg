@@ -288,13 +288,33 @@
 
         <!-- Блок результатов живого поиска прямо на сайте -->
         <div id="flight-results" class="hidden mt-8 pt-6 border-t border-slate-100">
-          <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <h3 id="results-title" class="text-base sm:text-lg font-black text-aero-dark">Результаты поиска</h3>
-            <span class="text-xs font-semibold text-slate-400">Данные AERO.KG</span>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-bold">
+                <button type="button" id="filter-all" class="px-3 py-1.5 rounded-lg bg-white text-aero-dark shadow-sm transition-all">Все рейсы</button>
+                <button type="button" id="filter-direct" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all">Только прямые</button>
+              </div>
+              <span class="hidden sm:inline text-xs font-semibold text-slate-400">Данные AERO.KG</span>
+            </div>
           </div>
           <div id="results-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
       </form>
+    </div>
+  </section>
+
+  <!-- ==================== POPULAR ROUTES ==================== -->
+  <section id="routes" class="py-12 sm:py-16 bg-slate-50/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.2em] text-aero-blue bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-3" data-i18n="routesBadge">Посадочный талон</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-aero-dark mb-2 tracking-tight" data-i18n="routesTitle">Популярные направления</h2>
+          <p class="text-sm sm:text-base text-slate-600" data-i18n="routesDesc">Ориентировочная стоимость билетов в одну сторону. Точную цену на вашу дату уточняйте в WhatsApp.</p>
+        </div>
+      </div>
+      <div id="routes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
@@ -897,6 +917,143 @@
     const waDirectBtn = document.getElementById('wa-direct-btn');
     if (waDirectBtn) waDirectBtn.addEventListener('click', openWhatsAppFlightRequest);
 
+    let lastSearchResults = [];
+    let lastSearchMeta = null;
+    let onlyDirectFilter = false;
+
+    function renderFlightResults() {
+      const title = document.getElementById('results-title');
+      const list = document.getElementById('results-list');
+      if (!lastSearchMeta) return;
+
+      const { from, to, date, displayOrigin, displayDestination, currency, paxList, paxSummary } = lastSearchMeta;
+      const filtered = onlyDirectFilter
+        ? lastSearchResults.filter((item) => item.transfers === 0)
+        : lastSearchResults;
+
+      if (filtered.length === 0) {
+        title.textContent = onlyDirectFilter
+          ? `Прямые рейсы не найдены (${from} — ${to})`
+          : `Нет кэшированных цен на ${date}`;
+        list.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-600">${onlyDirectFilter ? 'На этом маршруте сейчас показаны только варианты с пересадками. Переключите на «Все рейсы» или уточните наличие в WhatsApp.' : 'На выбранную дату точный тариф не найден в быстром поиске. Уточним наличие и цену вручную за 5 минут!'}</div>
+            <button type="button" onclick="openWhatsAppFlightRequest()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all">Узнать в WhatsApp</button>
+          </div>`;
+        return;
+      }
+
+      title.textContent = `Найдено вариантов: ${filtered.length} (${from} — ${to})`;
+      const paxCount = paxList.length;
+      const priceFactor = paxState.adults + paxState.children * 0.75 + paxState.infants * 0.1;
+
+      list.innerHTML = filtered.map((item) => {
+        const unitPrice = Number(item.price || 0);
+        const totalPrice = Math.round(unitPrice * priceFactor);
+        const unitPriceFormatted = unitPrice.toLocaleString('ru-RU');
+        const priceFormatted = totalPrice.toLocaleString('ru-RU');
+        const airline = item.airline || 'Авиакомпания';
+        const flightNo = item.flight_number ? `${airline} ${item.flight_number}` : airline;
+        const transfers = item.transfers === 0 ? 'Прямой рейс' : `Пересадок: ${item.transfers}`;
+        const rawDep = item.departure_at || date;
+        const depDate = rawDep.slice(0, 10);
+        const depTime = rawDep.includes('T') ? rawDep.slice(11, 16) : '';
+        const origCode = item.origin_airport || displayOrigin;
+        const destCode = item.destination_airport || displayDestination;
+
+        const durationMin = Number(item.duration || 0);
+        const durationText = durationMin > 0
+          ? `${Math.floor(durationMin / 60)}ч ${durationMin % 60}м`
+          : 'Уточняется';
+
+        const payload = encodeURIComponent(JSON.stringify({
+          from,
+          to,
+          origCode,
+          destCode,
+          depDate,
+          depTime,
+          flightNo,
+          transfers,
+          durationText,
+          unitPriceFormatted,
+          priceFormatted,
+          currency,
+          paxCount,
+          paxSummary,
+          paxList
+        }));
+
+        return `
+          <div class="col-span-full rounded-[22px] border border-slate-200 hover:border-aero-blue/60 bg-white p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-aero-blue px-2.5 py-1 rounded-lg">${flightNo}</span>
+                <span class="text-[11px] font-bold ${item.transfers === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} px-2.5 py-1 rounded-lg">${transfers}</span>
+                <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">В пути: ${durationText}</span>
+                <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg">Есть места по тарифу</span>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div>
+                  <div class="text-lg sm:text-xl font-black text-aero-dark">${depTime || origCode}</div>
+                  <div class="text-xs font-semibold text-slate-500">${from} (${origCode}) • ${depDate}</div>
+                </div>
+                <div class="flex-1 flex items-center gap-1.5 px-2 min-w-[60px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <div class="flex-1 border-b-2 border-dashed border-slate-200"></div>
+                  <svg class="w-4 h-4 text-aero-blue rotate-90 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" />
+                  </svg>
+                  <div class="flex-1 border-b-2 border-dashed border-slate-200"></div>
+                  <span class="w-1.5 h-1.5 rounded-full bg-aero-blue"></span>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg sm:text-xl font-black text-aero-dark">${destCode}</div>
+                  <div class="text-xs font-semibold text-slate-500">${to}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:border-l md:border-slate-100 md:pl-6 flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0">
+              <div class="text-right">
+                <div class="text-2xl font-black text-aero-dark">${priceFormatted} ${currency}</div>
+                <div class="text-[11px] font-medium text-slate-400">
+                  ${paxCount > 1 ? `за ${paxSummary} (${unitPriceFormatted} за 1 взр.)` : 'за 1 взрослого'}
+                </div>
+              </div>
+              <button type="button" data-flight="${payload}" onclick="openBookingModal(this)"
+                      class="btn-shine bg-gradient-to-r from-aero-blue to-blue-700 hover:brightness-110 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-xl shadow-glow-blue transition-all">
+                Оформить билет
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    const filterAllBtn = document.getElementById('filter-all');
+    const filterDirectBtn = document.getElementById('filter-direct');
+    function updateFilterButtons() {
+      if (!filterAllBtn || !filterDirectBtn) return;
+      if (onlyDirectFilter) {
+        filterDirectBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-aero-dark shadow-sm transition-all';
+        filterAllBtn.className = 'px-3 py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all';
+      } else {
+        filterAllBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-aero-dark shadow-sm transition-all';
+        filterDirectBtn.className = 'px-3 py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all';
+      }
+    }
+    if (filterAllBtn) filterAllBtn.addEventListener('click', () => {
+      onlyDirectFilter = false;
+      updateFilterButtons();
+      renderFlightResults();
+    });
+    if (filterDirectBtn) filterDirectBtn.addEventListener('click', () => {
+      onlyDirectFilter = true;
+      updateFilterButtons();
+      renderFlightResults();
+    });
+
     const flightForm = document.getElementById('flight-form');
     if (flightForm) flightForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -941,101 +1098,28 @@
           };
         }
 
-        if (!data.results || data.results.length === 0) {
-          title.textContent = `Нет кэшированных цен на ${date}`;
-          list.innerHTML = `
-            <div class="col-span-full rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="text-sm text-slate-600">На выбранную дату точный тариф не найден в быстром поиске. Уточним наличие и цену вручную за 5 минут!</div>
-              <button type="button" onclick="openWhatsAppFlightRequest()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all">Узнать в WhatsApp</button>
-            </div>`;
-          return;
-        }
+        // Гарантируем сортировку на клиенте: сначала прямые рейсы, затем по цене
+        const sortedResults = (data.results || []).slice().sort((a, b) => {
+          const aDirect = a.transfers === 0 ? 0 : 1;
+          const bDirect = b.transfers === 0 ? 0 : 1;
+          if (aDirect !== bDirect) return aDirect - bDirect;
+          return (a.price || 0) - (b.price || 0);
+        });
 
-        title.textContent = `Найдено вариантов: ${data.results.length} (${from} — ${to})`;
-        const paxCount = paxList.length;
-        const priceFactor = paxState.adults + paxState.children * 0.75 + paxState.infants * 0.1;
-        list.innerHTML = data.results.map((item) => {
-          const unitPrice = Number(item.price || 0);
-          const totalPrice = Math.round(unitPrice * priceFactor);
-          const unitPriceFormatted = unitPrice.toLocaleString('ru-RU');
-          const priceFormatted = totalPrice.toLocaleString('ru-RU');
-          const airline = item.airline || 'Авиакомпания';
-          const flightNo = item.flight_number ? `${airline} ${item.flight_number}` : airline;
-          const transfers = item.transfers === 0 ? 'Прямой рейс' : `Пересадок: ${item.transfers}`;
-          const rawDep = item.departure_at || date;
-          const depDate = rawDep.slice(0, 10);
-          const depTime = rawDep.includes('T') ? rawDep.slice(11, 16) : '';
-          const origCode = item.origin_airport || displayOrigin;
-          const destCode = item.destination_airport || displayDestination;
-
-          const durationMin = Number(item.duration || 0);
-          const durationText = durationMin > 0
-            ? `${Math.floor(durationMin / 60)}ч ${durationMin % 60}м`
-            : 'Уточняется';
-
-          const payload = encodeURIComponent(JSON.stringify({
-            from,
-            to,
-            origCode,
-            destCode,
-            depDate,
-            depTime,
-            flightNo,
-            transfers,
-            durationText,
-            unitPriceFormatted,
-            priceFormatted,
-            currency: data.currency,
-            paxCount,
-            paxSummary,
-            paxList
-          }));
-
-          return `
-            <div class="col-span-full rounded-[22px] border border-slate-200 hover:border-aero-blue/60 bg-white p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all flex flex-col md:flex-row md:items-center justify-between gap-5">
-              <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-3">
-                  <span class="text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-aero-blue px-2.5 py-1 rounded-lg">${flightNo}</span>
-                  <span class="text-[11px] font-bold ${item.transfers === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} px-2.5 py-1 rounded-lg">${transfers}</span>
-                  <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">В пути: ${durationText}</span>
-                  <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg">Есть места по тарифу</span>
-                </div>
-
-                <div class="flex items-center gap-4">
-                  <div>
-                    <div class="text-lg sm:text-xl font-black text-aero-dark">${depTime || origCode}</div>
-                    <div class="text-xs font-semibold text-slate-500">${from} (${origCode}) • ${depDate}</div>
-                  </div>
-                  <div class="flex-1 flex items-center gap-1.5 px-2 min-w-[60px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
-                    <div class="flex-1 border-b-2 border-dashed border-slate-200"></div>
-                    <svg class="w-4 h-4 text-aero-blue rotate-90 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" />
-                    </svg>
-                    <div class="flex-1 border-b-2 border-dashed border-slate-200"></div>
-                    <span class="w-1.5 h-1.5 rounded-full bg-aero-blue"></span>
-                  </div>
-                  <div class="text-right">
-                    <div class="text-lg sm:text-xl font-black text-aero-dark">${destCode}</div>
-                    <div class="text-xs font-semibold text-slate-500">${to}</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="md:border-l md:border-slate-100 md:pl-6 flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0">
-                <div class="text-right">
-                  <div class="text-2xl font-black text-aero-dark">${priceFormatted} ${data.currency}</div>
-                  <div class="text-[11px] font-medium text-slate-400">
-                    ${paxCount > 1 ? `за ${paxSummary} (${unitPriceFormatted} за 1 взр.)` : 'за 1 взрослого'}
-                  </div>
-                </div>
-                <button type="button" data-flight="${payload}" onclick="openBookingModal(this)"
-                        class="btn-shine bg-gradient-to-r from-aero-blue to-blue-700 hover:brightness-110 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-xl shadow-glow-blue transition-all">
-                  Оформить билет
-                </button>
-              </div>
-            </div>`;
-        }).join('');
+        lastSearchResults = sortedResults;
+        lastSearchMeta = {
+          from,
+          to,
+          date,
+          displayOrigin,
+          displayDestination,
+          currency: data.currency || 'KGS',
+          paxList,
+          paxSummary
+        };
+        onlyDirectFilter = false;
+        updateFilterButtons();
+        renderFlightResults();
       } catch (err) {
         title.textContent = 'Реальные цены не получены';
         list.innerHTML = `
