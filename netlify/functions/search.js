@@ -102,10 +102,10 @@ exports.handler = async (event) => {
         // Делаем параллельные запросы к v3:
         // 1) точная дата, 2) прямые на месяц, 3) все варианты на месяц, 4) без даты
         const [exactDateResults, directMonthResults, monthResults, anyDateResults] = await Promise.all([
-          departureAt ? fetchPrices(orig, dest, departureAt, 10, false) : Promise.resolve([]),
-          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 10, true) : Promise.resolve([]),
-          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 20, false) : Promise.resolve([]),
-          fetchPrices(orig, dest, '', 20, false)
+          departureAt ? fetchPrices(orig, dest, departureAt, 15, false) : Promise.resolve([]),
+          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 20, true) : Promise.resolve([]),
+          monthPrefix ? fetchPrices(orig, dest, monthPrefix, 30, false) : Promise.resolve([]),
+          fetchPrices(orig, dest, '', 30, false)
         ]);
 
         let rawBatch = [...exactDateResults, ...directMonthResults, ...monthResults, ...anyDateResults];
@@ -130,11 +130,11 @@ exports.handler = async (event) => {
           break;
         }
       }
-      if (combined.length > 0) break;
-    }
-
-    // Сортируем: сначала точная дата, затем по возрастанию цены
+    // Сортируем: сначала прямые рейсы, затем точная дата, затем по возрастанию цены
     combined.sort((a, b) => {
+      const aDirect = a.transfers === 0 ? 0 : 1;
+      const bDirect = b.transfers === 0 ? 0 : 1;
+      if (aDirect !== bDirect) return aDirect - bDirect;
       const aExact = departureAt && (a.departure_at || '').startsWith(departureAt) ? 0 : 1;
       const bExact = departureAt && (b.departure_at || '').startsWith(departureAt) ? 0 : 1;
       if (aExact !== bExact) return aExact - bExact;
@@ -149,7 +149,7 @@ exports.handler = async (event) => {
         origin: usedOrigin,
         destination: usedDest,
         currency: currency.toUpperCase(),
-        results: combined.slice(0, 18)
+        results: combined.slice(0, 30)
       })
     };
   } catch (err) {
