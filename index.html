@@ -183,8 +183,12 @@
             <label for="flight-from" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 group-focus-within:text-aero-blue mb-1.5 transition-colors" data-i18n="labelFrom">Откуда</label>
             <select id="flight-from" required
                     class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
-              <option value="Москва">Москва (MOW)</option>
-              <option value="Бишкек">Бишкек (FRU)</option>
+              <option value="Москва">Москва — все аэропорты (MOW)</option>
+              <option value="Москва (Домодедово)">Москва — Домодедово (DME)</option>
+              <option value="Москва (Шереметьево)">Москва — Шереметьево (SVO)</option>
+              <option value="Москва (Внуково)">Москва — Внуково (VKO)</option>
+              <option value="Москва (Жуковский)">Москва — Жуковский (ZIA)</option>
+              <option value="Бишкек">Бишкек (BSZ / FRU)</option>
               <option value="Ош">Ош (OSS)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
               <option value="Стамбул">Стамбул (IST)</option>
@@ -198,9 +202,13 @@
             <label for="flight-to" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 group-focus-within:text-aero-blue mb-1.5 transition-colors" data-i18n="labelTo">Куда</label>
             <select id="flight-to" required
                     class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 px-4 py-3.5 text-sm font-bold text-aero-dark focus:outline-none focus:bg-white focus:ring-4 focus:ring-aero-blue/15 focus:border-aero-blue transition-all">
-              <option value="Бишкек" selected>Бишкек (FRU)</option>
+              <option value="Бишкек" selected>Бишкек (BSZ / FRU)</option>
               <option value="Ош">Ош (OSS)</option>
-              <option value="Москва">Москва (MOW)</option>
+              <option value="Москва">Москва — все аэропорты (MOW)</option>
+              <option value="Москва (Домодедово)">Москва — Домодедово (DME)</option>
+              <option value="Москва (Шереметьево)">Москва — Шереметьево (SVO)</option>
+              <option value="Москва (Внуково)">Москва — Внуково (VKO)</option>
+              <option value="Москва (Жуковский)">Москва — Жуковский (ZIA)</option>
               <option value="Санкт-Петербург">Санкт-Петербург (LED)</option>
               <option value="Стамбул">Стамбул (IST)</option>
               <option value="Дубай">Дубай (DXB)</option>
@@ -708,6 +716,10 @@
     // Для Бишкека в интерфейсе отображается BZS, а в кэше API используется FRU
     const CITY_IATA = {
       'Москва': 'MOW',
+      'Москва (Домодедово)': 'DME',
+      'Москва (Шереметьево)': 'SVO',
+      'Москва (Внуково)': 'VKO',
+      'Москва (Жуковский)': 'ZIA',
       'Бишкек': 'FRU',
       'Ош': 'OSS',
       'Санкт-Петербург': 'LED',
@@ -721,7 +733,7 @@
     };
 
     const CITY_DISPLAY_CODE = {
-      'Бишкек': 'BZS'
+      'Бишкек': 'BSZ'
     };
 
     function openWhatsAppFlightRequest() {
