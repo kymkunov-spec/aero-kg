@@ -32,7 +32,7 @@ exports.handler = async (event) => {
 
     const params = event.queryStringParameters || {};
     const origin = (params.origin || 'MOW').toUpperCase();
-    const destination = (params.destination || 'BZS').toUpperCase();
+    const destination = (params.destination || 'FRU').toUpperCase();
     const departureAt = params.departure_at || '';
     const currency = (params.currency || 'kgs').toLowerCase();
     const monthPrefix = departureAt ? departureAt.slice(0, 7) : '';
