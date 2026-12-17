@@ -68,48 +68,61 @@ export async function onRequest(context) {
 
     // Собираем все возможные коды для Бишкека: FRU (старый), BSZ (новый официальный), BZS (резервный)
     const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
-    const originCandidates = isBishkek(origin) ? ['FRU', 'BSZ', 'BZS'] : [origin];
-    const destCandidates = isBishkek(rawDest) ? ['FRU', 'BSZ', 'BZS'] : [rawDest];
+    const isMoscow = (code) => code === 'MOW';
 
-    let combined = [];
+    const originCandidates = isBishkek(origin)
+      ? ['FRU', 'BSZ', 'BZS']
+      : isMoscow(origin)
+      ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
+      : [origin];
+
+    const destCandidates = isBishkek(rawDest)
+      ? ['FRU', 'BSZ', 'BZS']
+      : isMoscow(rawDest)
+      ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
+      : [rawDest];
+
+    let allResults = [];
     let usedOrigin = origin;
     let usedDest = rawDest;
 
+    // Параллельно опрашиваем все комбинации аэропортов без раннего break,
+    // чтобы собрать максимум прямых и стыковочных рейсов разных авиакомпаний
+    const tasks = [];
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
-        // Запрашиваем прямые и с пересадками на указанную дату (или ближайшие, если дата не передана)
-        const [directList, allList] = await Promise.all([
-          fetchPrices(orig, dest, departureAt, 30, true),
-          fetchPrices(orig, dest, departureAt, 30, false)
-        ]);
-
-        let rawBatch = [...directList, ...allList];
-
-        // Строгая фильтрация по выбранной дате вылета (и возврата, если указан)
-        if (departureAt) {
-          rawBatch = rawBatch.filter((item) => (item.departure_at || '').startsWith(departureAt));
-        }
-        if (returnAt) {
-          rawBatch = rawBatch.filter((item) => !item.return_at || item.return_at.startsWith(returnAt));
-        }
-
-        // Убираем дубликаты
-        const seen = new Set();
-        const batch = rawBatch.filter((item) => {
-          const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 16)}_${item.price}_${item.transfers}`;
-          if (seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        });
-
-        if (batch.length > 0) {
-          combined = batch;
-          usedOrigin = orig;
-          usedDest = dest;
-          break;
-        }
+        tasks.push(fetchPrices(orig, dest, departureAt, 50, true));
+        tasks.push(fetchPrices(orig, dest, departureAt, 50, false));
       }
-      if (combined.length > 0) break;
+    }
+
+    const batches = await Promise.all(tasks);
+    for (const batch of batches) {
+      if (batch.length > 0) {
+        allResults.push(...batch);
+      }
+    }
+
+    // Строгая фильтрация по выбранной дате вылета (и возврата, если указан)
+    if (departureAt) {
+      allResults = allResults.filter((item) => (item.departure_at || '').startsWith(departureAt));
+    }
+    if (returnAt) {
+      allResults = allResults.filter((item) => !item.return_at || item.return_at.startsWith(returnAt));
+    }
+
+    // Убираем только полные дубликаты
+    const seen = new Set();
+    const combined = allResults.filter((item) => {
+      const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 16)}_${item.origin_airport || ''}_${item.destination_airport || ''}_${item.price}_${item.transfers}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    if (combined.length > 0) {
+      usedOrigin = combined[0].origin_airport || origin;
+      usedDest = combined[0].destination_airport || rawDest;
     }
 
     // Сортируем: сначала прямые рейсы, затем по возрастанию цены
@@ -126,7 +139,7 @@ export async function onRequest(context) {
         origin: usedOrigin,
         destination: usedDest,
         currency: currency.toUpperCase(),
-        results: combined.slice(0, 30)
+        results: combined.slice(0, 50)
       }),
       { status: 200, headers }
     );
