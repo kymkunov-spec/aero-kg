@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <title>SAMOLYOT.KG — Авиабилеты и автобусные туры</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0c4a82" />
@@ -69,12 +69,18 @@
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
 
     /* Стабильное отображение полей выбора и даты в iOS Safari */
-    select, input[type="date"] {
+    select, input[type="date"], input[type="text"], input[type="tel"] {
       -webkit-appearance: none;
       appearance: none;
       color: #0a1628;
       background-color: transparent;
       max-width: 100%;
+      font-size: 16px !important;
+    }
+    @media (min-width: 640px) {
+      select, input[type="date"], input[type="text"], input[type="tel"] {
+        font-size: 14px !important;
+      }
     }
 
     .btn-shine { position: relative; overflow: hidden; }
@@ -1397,9 +1403,13 @@
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice.catch(() => {});
         deferredInstallPrompt = null;
+        if (installBtn) {
+          installBtn.classList.add('hidden');
+          installBtn.classList.remove('inline-flex');
+        }
         return;
       }
-      if (isIos) {
+      if (isIos && !isStandalone) {
         openLegalModal('ios-pwa-modal');
       }
     }
