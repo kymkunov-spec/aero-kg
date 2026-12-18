@@ -213,15 +213,55 @@
             <input type="date" id="flight-return-date" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer" />
           </div>
 
-          <div class="lg:w-36 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70">
-            <label for="flight-pax" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Пассажиры</label>
-            <select id="flight-pax" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer">
-              <option value="1">1 пассажир</option>
-              <option value="2">2 пассажира</option>
-              <option value="3">3 пассажира</option>
-              <option value="4">4 пассажира</option>
-              <option value="5">5 пассажиров</option>
-            </select>
+          <!-- Выпадающий выбор пассажиров по возрасту -->
+          <div class="relative lg:w-48 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70" id="pax-picker-wrap">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Пассажиры и возраст</label>
+            <button type="button" onclick="togglePaxDropdown(event)" class="w-full flex items-center justify-between gap-2 text-left text-sm font-bold text-aero-dark outline-none cursor-pointer">
+              <span id="pax-summary-label" class="truncate">1 взр.</span>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <input type="hidden" id="flight-pax" value="1" />
+
+            <!-- Выпадающая панель -->
+            <div id="pax-dropdown" class="hidden absolute right-0 top-[calc(100%+8px)] w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-30 space-y-3.5">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Взрослые</div>
+                  <div class="text-[11px] text-slate-400">Старше 12 лет</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="changePax('adults', -1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">−</button>
+                  <span id="pax-adults-val" class="w-5 text-center text-sm font-extrabold text-aero-dark">1</span>
+                  <button type="button" onclick="changePax('adults', 1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Дети</div>
+                  <div class="text-[11px] text-slate-400">От 2 до 12 лет</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="changePax('children', -1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">−</button>
+                  <span id="pax-children-val" class="w-5 text-center text-sm font-extrabold text-aero-dark">0</span>
+                  <button type="button" onclick="changePax('children', 1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Младенцы</div>
+                  <div class="text-[11px] text-slate-400">До 2 лет, без места</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="changePax('infants', -1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">−</button>
+                  <span id="pax-infants-val" class="w-5 text-center text-sm font-extrabold text-aero-dark">0</span>
+                  <button type="button" onclick="changePax('infants', 1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <button type="button" onclick="closePaxDropdown()" class="w-full py-2 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Готово</button>
+            </div>
           </div>
 
           <button type="submit" class="btn-shine lg:w-44 h-14 lg:h-auto rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-105 text-aero-dark text-sm font-extrabold shadow-md px-5 transition-all shrink-0">
@@ -808,7 +848,7 @@
       SU: 'Аэрофлот', U6: 'Уральские авиалинии', S7: 'S7 Airlines',
       YK: 'Avia Traffic', TK: 'Turkish Airlines', PC: 'Pegasus Airlines',
       FZ: 'flydubai', KC: 'Air Astana', HY: 'Uzbekistan Airways',
-      DP: 'Победа', UT: 'Utair', N4: 'Nordwind'
+      DP: 'Победа', UT: 'Utair', N4: 'Nordwind', K9: 'Tez Jet', J9: 'Jazeera Airways'
     };
     const AIRLINE_LOGOS = {
       SU: 'airlines/aeroflot.png',
@@ -818,7 +858,13 @@
       PC: 'airlines/pegasus.png',
       FZ: 'airlines/flydubai.png',
       KC: 'airlines/airastana.png',
-      HY: 'airlines/uzbekistan.png'
+      HY: 'airlines/uzbekistan.png',
+      K9: 'airlines/tezjet.png',
+      U6: 'airlines/ural.png',
+      UT: 'airlines/utair.png',
+      DP: 'airlines/pobeda.png',
+      N4: 'airlines/nordwind.png',
+      J9: 'airlines/jazeera.png'
     };
     const AIRPORT_NAMES = {
       MOW: 'Москва', DME: 'Домодедово', SVO: 'Шереметьево', VKO: 'Внуково', ZIA: 'Жуковский',
@@ -840,6 +886,64 @@
     let tripType = 'oneway';
     let selectedBooking = null;
     let passengerDraft = null;
+    const paxState = { adults: 1, children: 0, infants: 0 };
+
+    function togglePaxDropdown(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('pax-dropdown').classList.toggle('hidden');
+    }
+    function closePaxDropdown() {
+      document.getElementById('pax-dropdown').classList.add('hidden');
+    }
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('pax-picker-wrap');
+      if (wrap && !wrap.contains(e.target)) closePaxDropdown();
+    });
+
+    function getPaxDetailText() {
+      const parts = [`Взрослые: ${paxState.adults}`];
+      if (paxState.children > 0) parts.push(`Дети (2–12): ${paxState.children}`);
+      if (paxState.infants > 0) parts.push(`Младенцы (до 2): ${paxState.infants}`);
+      return parts.join(', ');
+    }
+
+    function changePax(type, delta) {
+      const next = paxState[type] + delta;
+      if (type === 'adults' && (next < 1 || next > 9)) return;
+      if (type === 'children' && (next < 0 || next > 9)) return;
+      if (type === 'infants' && (next < 0 || next > paxState.adults)) return;
+      paxState[type] = next;
+      if (paxState.infants > paxState.adults) paxState.infants = paxState.adults;
+
+      document.getElementById('pax-adults-val').textContent = paxState.adults;
+      document.getElementById('pax-children-val').textContent = paxState.children;
+      document.getElementById('pax-infants-val').textContent = paxState.infants;
+
+      const totalSeats = paxState.adults + paxState.children;
+      document.getElementById('flight-pax').value = String(totalSeats);
+
+      const summaryParts = [`${paxState.adults} взр.`];
+      if (paxState.children > 0) summaryParts.push(`${paxState.children} дет.`);
+      if (paxState.infants > 0) summaryParts.push(`${paxState.infants} мл.`);
+      document.getElementById('pax-summary-label').textContent = summaryParts.join(', ');
+    }
+
+    function handleAirlineLogoError(img) {
+      const step = Number(img.dataset.fallbackStep || '0');
+      const base = (img.dataset.base || '').replace(/\.(png|svg|webp)$/i, '');
+      if (base && step === 0) {
+        img.dataset.fallbackStep = '1';
+        img.src = `${base}.svg`;
+        return;
+      }
+      if (base && step === 1) {
+        img.dataset.fallbackStep = '2';
+        img.src = `${base}.webp`;
+        return;
+      }
+      img.style.display = 'none';
+      if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+    }
 
     const defaultDate = new Date();
     defaultDate.setDate(defaultDate.getDate() + 2);
@@ -915,17 +1019,18 @@
           const isDirect = item.transfers === 0;
           const transfers = isDirect ? 'Прямой рейс' : `Пересадок: ${item.transfers}`;
           const totalPrice = (item.price || 0) * pax;
+          const paxDetails = getPaxDetailText();
           const payload = encodeURIComponent(JSON.stringify({
             title: `${origName} (${origCode}) → ${destName} (${destCode})`,
-            meta: `${airline} (${flightNum}) • ${depDate} ${depTime}${returnAt ? ' / обратно: ' + returnAt : ''} • ${transfers} • Пассажиров: ${pax}`,
+            meta: `${airline} (${flightNum}) • ${depDate} ${depTime}${returnAt ? ' / обратно: ' + returnAt : ''} • ${transfers} • ${paxDetails}`,
             price: `${formatPrice(totalPrice)} KGS`
           }));
           const logoBlock = logoSrc
-            ? `<div class="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
-                 <img src="${logoSrc}" alt="${airline}" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            ? `<div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-sm">
+                 <img src="${logoSrc}" data-base="${logoSrc}" alt="${airline}" class="w-full h-full object-contain" onerror="handleAirlineLogoError(this)" />
                  <span class="hidden text-xs font-black text-aero-blue">${airlineCode || '✈'}</span>
                </div>`
-            : `<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-aero-dark to-aero-blue text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">${airlineCode || '✈'}</div>`;
+            : `<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-aero-dark to-aero-blue text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">${airlineCode || '✈'}</div>`;
           return `
             <div class="group relative rounded-3xl border border-slate-200/90 bg-white shadow-sm hover:shadow-xl hover:border-slate-300 transition-all overflow-hidden flex flex-col lg:flex-row">
               <!-- Левая основная часть талона -->
@@ -969,7 +1074,7 @@
                   <div class="min-w-[84px] text-right">
                     <div class="text-xl sm:text-2xl font-black text-aero-dark leading-none">${destCode}</div>
                     <div class="text-xs font-bold text-slate-500 mt-1">${destName}</div>
-                    <div class="text-[11px] text-slate-400">Пассажиров: ${pax}</div>
+                    <div class="text-[11px] text-slate-400">Мест: ${pax}</div>
                   </div>
                 </div>
               </div>
@@ -977,7 +1082,7 @@
               <!-- Правая отрывная часть с ценой -->
               <div class="lg:w-56 bg-slate-50/90 border-t lg:border-t-0 lg:border-l border-dashed border-slate-300 p-4 sm:p-5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
                 <div class="text-left lg:text-right">
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Итого за ${pax} пасс.</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${paxDetails}</div>
                   <div class="text-2xl font-black text-aero-dark leading-tight">${formatPrice(totalPrice)} <span class="text-xs font-bold text-slate-500">KGS</span></div>
                 </div>
                 <button type="button" onclick="openBooking('${payload}')" class="btn-shine lg:w-full bg-gradient-to-r from-aero-blue to-aero-sky hover:brightness-110 text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-sm transition-all whitespace-nowrap">
