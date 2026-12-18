@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SAMOLYOT.KG — Авиабилеты и автобусные туры</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0c4a82" />
@@ -56,8 +56,15 @@
     };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; }
+    select, input[type="date"], input[type="text"], input[type="tel"] {
+      -webkit-appearance: none;
+      appearance: none;
+      max-width: 100%;
+      min-width: 0;
+    }
+    input[type="date"] { min-height: 28px; line-height: 1.25; }
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
     .btn-shine { position: relative; overflow: hidden; }
     .btn-shine::after {
@@ -103,8 +110,8 @@
 <body class="bg-[#f4f7fb] text-slate-900 antialiased overflow-x-hidden">
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 sm:h-20 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm" style="padding-top: env(safe-area-inset-top);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 sm:h-20 py-2 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <a href="#" class="group flex items-center gap-2 sm:gap-3 shrink-0">
           <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
@@ -1092,13 +1099,13 @@
         let notice = document.getElementById(noticeId);
         if (!notice) {
           notice = document.createElement('div');
-          notice.id = noticeId;
-          notice.className = 'fixed inset-x-4 bottom-5 z-50 max-w-md mx-auto bg-aero-dark text-white rounded-2xl p-4 shadow-2xl border border-white/15 text-xs sm:text-sm';
+          notice.className = 'fixed inset-x-4 z-50 max-w-md mx-auto bg-aero-dark text-white rounded-2xl p-4 shadow-2xl border border-white/15 text-xs sm:text-sm';
+          notice.style.bottom = 'calc(1.25rem + env(safe-area-inset-bottom))';
           notice.innerHTML = `
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="font-black text-amber-300">Установка SAMOLYOT.KG на iPhone</div>
-                <p class="text-slate-200 mt-1 leading-relaxed">Нажмите кнопку <b>«Поделиться»</b> в Safari, затем выберите <b>«На экран „Домой“»</b>.</p>
+                <p class="text-slate-200 mt-1 leading-relaxed">В Safari нажмите <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>. В Chrome на iPhone — меню <b>⋮ / «Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
               </div>
               <button type="button" onclick="this.closest('#ios-pwa-notice').remove()" class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-xs font-bold shrink-0">✕</button>
             </div>
