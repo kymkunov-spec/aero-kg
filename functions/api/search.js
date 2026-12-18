@@ -40,7 +40,7 @@ export async function onRequest(context) {
     const currency = (url.searchParams.get('currency') || 'kgs').toLowerCase();
 
     // Вспомогательная функция запроса к Aviasales Data API v3
-    async function fetchPrices(orig, dest, dateParam, limit = 30, directOnly = false) {
+    async function fetchPrices(orig, dest, dateParam, limit = 100, directOnly = false, sorting = 'price') {
       const apiUrl = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
       apiUrl.searchParams.set('origin', orig);
       apiUrl.searchParams.set('destination', dest);
@@ -54,7 +54,7 @@ export async function onRequest(context) {
         apiUrl.searchParams.set('one_way', 'true');
       }
       apiUrl.searchParams.set('unique', 'false');
-      apiUrl.searchParams.set('sorting', 'price');
+      apiUrl.searchParams.set('sorting', sorting);
       apiUrl.searchParams.set('direct', directOnly ? 'true' : 'false');
       apiUrl.searchParams.set('currency', currency);
       apiUrl.searchParams.set('limit', String(limit));
@@ -85,14 +85,19 @@ export async function onRequest(context) {
     let allResults = [];
     let usedOrigin = origin;
     let usedDest = rawDest;
-
-    // Параллельно опрашиваем все комбинации аэропортов без раннего break,
-    // чтобы собрать максимум прямых и стыковочных рейсов разных авиакомпаний
+    // Параллельно опрашиваем все комбинации аэропортов с разными сортировками,
+    // чтобы собрать максимум прямых рейсов разных авиакомпаний (в т.ч. SkyFru / R8)
+    const monthParam = departureAt ? departureAt.slice(0, 7) : '';
     const tasks = [];
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
-        tasks.push(fetchPrices(orig, dest, departureAt, 50, true));
-        tasks.push(fetchPrices(orig, dest, departureAt, 50, false));
+        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'price'));
+        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'route'));
+        tasks.push(fetchPrices(orig, dest, departureAt, 100, false, 'price'));
+        if (monthParam) {
+          tasks.push(fetchPrices(orig, dest, monthParam, 100, true, 'price'));
+          tasks.push(fetchPrices(orig, dest, monthParam, 100, false, 'price'));
+        }
       }
     }
 
@@ -103,17 +108,29 @@ export async function onRequest(context) {
       }
     }
 
-    // Строгая фильтрация по выбранной дате вылета (и возврата, если указан)
-    if (departureAt) {
-      allResults = allResults.filter((item) => (item.departure_at || '').startsWith(departureAt));
-    }
-    if (returnAt) {
-      allResults = allResults.filter((item) => !item.return_at || item.return_at.startsWith(returnAt));
+    // Сначала фильтруем по выбранной дате вылета (и возврата, если указан)
+    const exactDateFiltered = allResults.filter((item) => {
+      const depOk = !departureAt || (item.departure_at || '').startsWith(departureAt);
+      const retOk = !returnAt || !item.return_at || item.return_at.startsWith(returnAt);
+      return depOk && retOk;
+    });
+
+    // Если на точную дату в кэше API нашёлся только 1 рейс (или 0),
+    // добираем варианты за тот же месяц, чтобы пользователь видел выбор
+    let workingResults = exactDateFiltered;
+    let usedFallbackMonth = false;
+    if (departureAt && workingResults.length <= 1) {
+      const monthPrefix = departureAt.slice(0, 7);
+      const monthFiltered = allResults.filter((item) => (item.departure_at || '').startsWith(monthPrefix));
+      if (monthFiltered.length > workingResults.length) {
+        workingResults = monthFiltered;
+        usedFallbackMonth = true;
+      }
     }
 
     // Убираем только полные дубликаты
     const seen = new Set();
-    const combined = allResults.filter((item) => {
+    const combined = workingResults.filter((item) => {
       const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 16)}_${item.origin_airport || ''}_${item.destination_airport || ''}_${item.price}_${item.transfers}`;
       if (seen.has(key)) return false;
       seen.add(key);
@@ -125,8 +142,11 @@ export async function onRequest(context) {
       usedDest = combined[0].destination_airport || rawDest;
     }
 
-    // Сортируем: сначала прямые рейсы, затем по возрастанию цены
+    // Сортируем: сначала точная дата, затем прямые рейсы, затем по возрастанию цены
     combined.sort((a, b) => {
+      const aExact = departureAt && (a.departure_at || '').startsWith(departureAt) ? 0 : 1;
+      const bExact = departureAt && (b.departure_at || '').startsWith(departureAt) ? 0 : 1;
+      if (aExact !== bExact) return aExact - bExact;
       const aDirect = a.transfers === 0 ? 0 : 1;
       const bDirect = b.transfers === 0 ? 0 : 1;
       if (aDirect !== bDirect) return aDirect - bDirect;
@@ -139,7 +159,8 @@ export async function onRequest(context) {
         origin: usedOrigin,
         destination: usedDest,
         currency: currency.toUpperCase(),
-        results: combined.slice(0, 50)
+        fallback_month: usedFallbackMonth,
+        results: combined.slice(0, 100)
       }),
       { status: 200, headers }
     );
