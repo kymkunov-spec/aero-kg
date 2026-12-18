@@ -331,7 +331,7 @@
       </div>
 
       <!-- Результаты поиска авиабилетов -->
-      <div id="flight-results-wrap" class="hidden max-w-6xl mx-auto mt-6 bg-white text-slate-900 rounded-[24px] p-4 sm:p-6 shadow-2xl border border-white">
+      <div id="flight-results-wrap" style="overflow-anchor: none;" class="hidden max-w-6xl mx-auto mt-6 scroll-mt-24 bg-white text-slate-900 rounded-[24px] p-4 sm:p-6 shadow-2xl border border-white">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 class="text-lg sm:text-xl font-black text-aero-dark">Найденные рейсы</h2>
           <span id="flight-results-count" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full"></span>
@@ -1062,16 +1062,14 @@
       box.innerHTML = '<div class="p-6 text-center text-sm font-semibold text-slate-500">Ищем рейсы...</div>';
 
       try {
-        const toApiCode = (code) => (code === 'BZS' || code === 'BSZ' ? 'FRU' : code);
-        const apiOrigin = toApiCode(origin);
-        const apiDestination = toApiCode(destination);
-        const params = new URLSearchParams({ origin: apiOrigin, destination: apiDestination, departure_at: departureAt, currency: 'kgs' });
+        const params = new URLSearchParams({ origin, destination, departure_at: departureAt, currency: 'kgs' });
         if (returnAt) params.set('return_at', returnAt);
         const res = await fetch(`/api/search?${params.toString()}`);
         const data = await res.json();
         if (!res.ok || !data.results || !data.results.length) {
           countEl.textContent = '0 рейсов';
           box.innerHTML = '<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">На выбранную дату рейсов не найдено.</div>';
+          wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         countEl.textContent = data.fallback_month
@@ -1178,6 +1176,7 @@
               </div>
             </div>`;
         }).join('');
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch {
         box.innerHTML = '<div class="p-6 rounded-2xl bg-red-50 text-center text-sm text-red-700">Ошибка загрузки рейсов.</div>';
       }
