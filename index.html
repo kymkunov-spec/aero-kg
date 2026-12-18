@@ -28,6 +28,25 @@
         }
       }
     };
+
+    // Доступен до парсинга <img> в <body>, чтобы onerror не падал с ReferenceError
+    window.handleAirlineLogoError = function handleAirlineLogoError(img) {
+      if (!img) return;
+      const step = Number(img.dataset.fallbackStep || '0');
+      const base = (img.dataset.base || img.getAttribute('src') || '').replace(/\.(png|svg|webp)$/i, '');
+      if (base && step === 0) {
+        img.dataset.fallbackStep = '1';
+        img.src = `${base}.svg`;
+        return;
+      }
+      if (base && step === 1) {
+        img.dataset.fallbackStep = '2';
+        img.src = `${base}.webp`;
+        return;
+      }
+      img.style.display = 'none';
+      if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+    };
   </script>
   <style>
     html { scroll-behavior: smooth; }
@@ -1211,7 +1230,9 @@
           box.innerHTML = '<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">На выбранную дату рейсов не найдено.</div>';
           return;
         }
-        countEl.textContent = `Найдено: ${data.results.length}`;
+        countEl.textContent = data.fallback_month
+          ? `Найдено: ${data.results.length} (за месяц)`
+          : `Найдено: ${data.results.length}`;
         box.innerHTML = data.results.map((item) => {
           const airlineCode = (item.airline || '').toUpperCase();
           const airline = AIRLINE_NAMES[airlineCode] || item.airline || 'Авиакомпания';
