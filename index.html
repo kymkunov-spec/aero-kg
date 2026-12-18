@@ -151,10 +151,6 @@
               <span>Частые вопросы</span>
               <span class="text-xs text-slate-400">→</span>
             </a>
-            <a href="#info" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-aero-blue transition-colors">
-              <span>О компании и оплате</span>
-              <span class="text-xs text-slate-400">→</span>
-            </a>
             <div class="my-1.5 border-t border-slate-100"></div>
             <a href="#contacts" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-aero-blue transition-colors">
               <span>Контакты и офисы</span>
@@ -795,23 +791,19 @@
             <img src="cert-1.jpg" alt="Сертификат 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/450x600/0b192c/ffffff?text=Сертификат+1';" />
             <span class="sr-only">Увеличить сертификат аккредитации</span>
           </button>
-          <figcaption class="p-5 text-center sm:text-left">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-aero-blue">Документ 01</div>
-            <div class="text-lg font-black text-aero-dark mt-1">Сертификат аккредитации</div>
-            <p class="text-xs text-slate-500 mt-1.5">Подтверждает официальный статус авиакассы и право на оформление авиабилетов.</p>
-            <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-aero-blue hover:underline">Открыть крупно →</button>
+          <figcaption class="p-5 flex-1 flex flex-col items-center sm:items-start justify-center gap-3 text-center sm:text-left">
+            <div class="text-lg font-black text-aero-dark">Сертификат аккредитации</div>
+            <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-aero-blue text-xs font-bold border border-blue-200/80 transition-colors">Открыть для просмотра →</button>
           </figcaption>
         </figure>
         <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-center">
-          <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия / Свидетельство')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
+          <button type="button" onclick="openCertModal('cert-2.jpg', 'Сертификаты и награды')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
             <img src="cert-2.jpg" alt="Сертификат 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/450x600/0f4c81/ffffff?text=Сертификат+2';" />
-            <span class="sr-only">Увеличить лицензию / свидетельство</span>
+            <span class="sr-only">Увеличить сертификаты и награды</span>
           </button>
-          <figcaption class="p-5 text-center sm:text-left">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-aero-blue">Документ 02</div>
-            <div class="text-lg font-black text-aero-dark mt-1">Лицензия / Свидетельство</div>
-            <p class="text-xs text-slate-500 mt-1.5">Официальная регистрация компании и соответствие требованиям перевозок.</p>
-            <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия / Свидетельство')" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-aero-blue hover:underline">Открыть крупно →</button>
+          <figcaption class="p-5 flex-1 flex flex-col items-center sm:items-start justify-center gap-3 text-center sm:text-left">
+            <div class="text-lg font-black text-aero-dark">Сертификаты и награды</div>
+            <button type="button" onclick="openCertModal('cert-2.jpg', 'Сертификаты и награды')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-aero-blue text-xs font-bold border border-blue-200/80 transition-colors">Открыть для просмотра →</button>
           </figcaption>
         </figure>
       </div>
@@ -866,25 +858,7 @@
           </summary>
           <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70 leading-relaxed">Междугородние автобусы отправляются по средам, субботам и воскресеньям. Доступны обычные и комфортабельные спальные места по фиксированной цене: Москва ⇄ Бишкек — 8 000 / 12 000 сом, СПб ⇄ Бишкек — 10 000 / 14 000 сом.</p>
         </details>
-
-        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-5 hover:border-slate-300 transition-colors">
-          <summary class="flex items-center justify-between gap-3 font-bold text-sm text-aero-dark cursor-pointer list-none">
-            <span>Можно ли оформить билет ночью или из другого города?</span>
-            <svg class="w-5 h-5 text-aero-blue shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70 leading-relaxed">Да, наша онлайн-поддержка в WhatsApp работает 24/7. Вы можете подобрать рейс, отправить данные паспорта и получить готовый электронный билет дистанционно, находясь в любой стране.</p>
-        </details>
       </div>
-    </div>
-  </section>
-
-  <!-- ==================== INFO BLOCKS ==================== -->
-  <section id="info" class="py-12 sm:py-16 bg-[#f4f7fb] border-t border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="p-6 rounded-2xl bg-white border border-slate-200"><h3 class="text-base font-black text-aero-dark mb-2">О компании</h3><p class="text-xs sm:text-sm text-slate-600">AERO.KG — официальная авиакасса и автобусный перевозчик. Более 5 лет на рынке пассажирских перевозок.</p></div>
-      <div class="p-6 rounded-2xl bg-white border border-slate-200"><h3 class="text-base font-black text-aero-dark mb-2">Оплата авиабилетов</h3><p class="text-xs sm:text-sm text-slate-600">Переводом на MBank, Элкарт, банковской картой VISA/Mastercard или наличными в офисах в Бишкеке.</p></div>
-      <div class="p-6 rounded-2xl bg-white border border-slate-200"><h3 class="text-base font-black text-aero-dark mb-2">Как поменять билет</h3><p class="text-xs sm:text-sm text-slate-600">Напишите в WhatsApp с номером билета — мы проверим места и согласуем доплату по правилам перевозчика.</p></div>
-      <div class="p-6 rounded-2xl bg-white border border-slate-200"><h3 class="text-base font-black text-aero-dark mb-2">Возврат авиабилета</h3><p class="text-xs sm:text-sm text-slate-600">Оформляется до вылета рейса по правилам выбранного тарифа авиакомпании.</p></div>
     </div>
   </section>
 
@@ -992,23 +966,9 @@
           <label for="pax-name" class="block text-xs font-bold text-slate-600 mb-1">ФИО пассажира (как в паспорте)</label>
           <input type="text" id="pax-name" required placeholder="IVANOV IVAN" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="pax-dob" class="block text-xs font-bold text-slate-600 mb-1">Дата рождения</label>
-            <input type="date" id="pax-dob" required class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
-          </div>
-          <div>
-            <label for="pax-passport" class="block text-xs font-bold text-slate-600 mb-1">Номер паспорта</label>
-            <input type="text" id="pax-passport" required placeholder="AN 1234567" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
-          </div>
-        </div>
         <div>
           <label for="pax-phone" class="block text-xs font-bold text-slate-600 mb-1">Телефон / WhatsApp</label>
           <input type="tel" id="pax-phone" required placeholder="+996 999 00 88 42" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
-        </div>
-        <div>
-          <label for="pax-email" class="block text-xs font-bold text-slate-600 mb-1">Email (для электронного билета)</label>
-          <input type="email" id="pax-email" required placeholder="name@mail.ru" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
         </div>
         <button type="submit" class="btn-shine w-full h-12 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-lg transition-all">
           Далее к оплате →
@@ -1461,10 +1421,7 @@
       e.preventDefault();
       passengerDraft = {
         name: document.getElementById('pax-name').value.trim(),
-        dob: document.getElementById('pax-dob').value,
-        passport: document.getElementById('pax-passport').value.trim(),
-        phone: document.getElementById('pax-phone').value.trim(),
-        email: document.getElementById('pax-email').value.trim()
+        phone: document.getElementById('pax-phone').value.trim()
       };
       document.getElementById('passenger-form').classList.add('hidden');
       document.getElementById('payment-step').classList.remove('hidden');
@@ -1476,7 +1433,7 @@
       const checked = document.querySelector('input[name="pay-method"]:checked');
       const method = checked ? checked.value : 'MBank';
       const msg = encodeURIComponent(
-        `Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nСпособ оплаты: ${method}\n\nПассажир: ${passengerDraft.name}\nДата рождения: ${passengerDraft.dob}\nПаспорт: ${passengerDraft.passport}\nТелефон: ${passengerDraft.phone}\nEmail для билета: ${passengerDraft.email}`
+        `Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nСпособ оплаты: ${method}\n\nПассажир: ${passengerDraft.name}\nТелефон / WhatsApp: ${passengerDraft.phone}`
       );
       window.open(`https://wa.me/996999008842?text=${msg}`, '_blank', 'noopener');
       closeBookingModal();
