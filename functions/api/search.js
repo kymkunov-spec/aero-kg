@@ -79,24 +79,24 @@ export async function onRequest(context) {
     const destCandidates = isBishkek(rawDest)
       ? ['FRU', 'BSZ', 'BZS']
       : isMoscow(rawDest)
-      ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
-      : [rawDest];
+    // Используем только основные коды (MOW / FRU / BSZ), чтобы не упираться в лимит запросов API (429)
+    const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
+
+    const originCandidates = isBishkek(origin) ? ['FRU', 'BSZ'] : [origin];
+    const destCandidates = isBishkek(rawDest) ? ['FRU', 'BSZ'] : [rawDest];
 
     let allResults = [];
     let usedOrigin = origin;
     let usedDest = rawDest;
-    // Параллельно опрашиваем все комбинации аэропортов с разными сортировками,
-    // чтобы собрать максимум прямых рейсов разных авиакомпаний (в т.ч. SkyFru / R8)
+    // Делаем компактный набор параллельных запросов без превышения лимитов Cloudflare и Travelpayouts
     const monthParam = departureAt ? departureAt.slice(0, 7) : '';
     const tasks = [];
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
         tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'price'));
-        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'route'));
         tasks.push(fetchPrices(orig, dest, departureAt, 100, false, 'price'));
         if (monthParam) {
           tasks.push(fetchPrices(orig, dest, monthParam, 100, true, 'price'));
-          tasks.push(fetchPrices(orig, dest, monthParam, 100, false, 'price'));
         }
       }
     }
