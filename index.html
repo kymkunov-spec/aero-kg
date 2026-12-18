@@ -52,21 +52,22 @@
     };
   </script>
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       max-width: 100vw;
       position: relative;
       margin: 0;
     }
-    header { width: 100%; box-sizing: border-box; background: #fff; }
-    header > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; box-sizing: border-box; }
+    header { width: 100%; background: #fff; }
+    header > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
     header a { text-decoration: none; }
     header img { max-width: 36px; max-height: 36px; width: 32px; height: 32px; object-fit: cover; display: block; }
     header svg { max-width: 20px; max-height: 20px; flex-shrink: 0; }
@@ -84,11 +85,11 @@
       max-width: 100%;
       width: 100%;
       min-width: 0;
-      box-sizing: border-box;
     }
     input[type="date"] { min-height: 30px; line-height: 1.25; }
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
     .btn-shine { position: relative; overflow: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -121,34 +122,59 @@
     }
     details[open] summary svg { transform: rotate(180deg); }
 
-    /* Железобетонный каркас для Safari/iOS без зависимости от Tailwind CDN */
-    *, *::before, *::after { box-sizing: border-box !important; max-width: 100%; }
-    html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; margin: 0 !important; padding: 0 !important; }
-    section, footer, form, .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-2xl {
-      width: 100% !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      padding-left: 16px !important;
-      padding-right: 16px !important;
+    @media (max-width: 767px) {
+      header > div { flex-wrap: nowrap !important; gap: 6px !important; }
+      header a, header button { flex-shrink: 0 !important; white-space: nowrap !important; }
+      #flight-form, #bus-form { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+      #flight-form > div, #bus-form > div, #flight-form button, #bus-form button { width: 100% !important; }
+      button, input, select { font-size: 16px !important; }
     }
-    header > div {
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 8px !important;
-      min-height: 56px !important;
+
+    @media (min-width: 1024px) {
+      #flight-form {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+      }
+      #flight-form > .route-group {
+        flex: 1.8 1 0;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 8px;
+        min-width: 0;
+      }
+      #flight-form > .route-group > .field-box { flex: 1 1 0; min-width: 0; }
+      #flight-form .swap-btn {
+        width: 40px !important;
+        height: auto !important;
+        align-self: stretch !important;
+        flex-shrink: 0 !important;
+      }
+      #flight-form > .field-box { flex: 0 0 175px; min-width: 0; }
+      #flight-form > button[type="submit"] {
+        width: 176px !important;
+        height: auto !important;
+        flex-shrink: 0 !important;
+      }
+      #bus-form {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 180px !important;
+        gap: 12px !important;
+        align-items: end !important;
+      }
+      .grid-cols-desktop-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+      }
+      .grid-cols-desktop-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 32px !important;
+      }
     }
-    header a, header button { flex-shrink: 0 !important; white-space: nowrap !important; }
-    #flight-form, #bus-form { display: flex !important; flex-direction: column !important; gap: 10px !important; }
-    #flight-form > div, #bus-form > div, #flight-form button, #bus-form button { width: 100% !important; }
-    .grid, #gallery > div > div, #offices > div > div, #certificates > div > div, #faq > div > div, footer .grid {
-      display: grid !important;
-      grid-template-columns: 1fr !important;
-      gap: 14px !important;
-    }
-    img { display: block !important; max-width: 100% !important; height: auto !important; }
-    button, input, select { font-size: 15px !important; }
   </style>
 </head>
 <body class="bg-[#f4f7fb] text-slate-900 antialiased overflow-x-clip">
@@ -249,55 +275,57 @@
 
       <div class="max-w-6xl mx-auto bg-white text-slate-900 rounded-[24px] p-3 shadow-2xl border border-white">
         <form id="flight-form" class="flex flex-col gap-2">
-          <div class="bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
-            <label for="flight-from" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Откуда</label>
-            <select id="flight-from" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none">
-              <option value="MOW">Москва (все аэропорты)</option>
-              <option value="DME">Москва — Домодедово (DME)</option>
-              <option value="SVO">Москва — Шереметьево (SVO)</option>
-              <option value="VKO">Москва — Внуково (VKO)</option>
-              <option value="ZIA">Москва — Жуковский (ZIA)</option>
-              <option value="BZS">Бишкек — Манас (BZS)</option>
-              <option value="OSS">Ош (OSS)</option>
-              <option value="LED">Санкт-Петербург (LED)</option>
-              <option value="IST">Стамбул (IST)</option>
-              <option value="DXB">Дубай (DXB)</option>
-              <option value="OVB">Новосибирск (OVB)</option>
-            </select>
+          <div class="route-group flex flex-col gap-2">
+            <div class="field-box bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
+              <label for="flight-from" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Откуда</label>
+              <select id="flight-from" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none">
+                <option value="MOW">Москва (все аэропорты)</option>
+                <option value="DME">Москва — Домодедово (DME)</option>
+                <option value="SVO">Москва — Шереметьево (SVO)</option>
+                <option value="VKO">Москва — Внуково (VKO)</option>
+                <option value="ZIA">Москва — Жуковский (ZIA)</option>
+                <option value="BZS">Бишкек — Манас (BZS)</option>
+                <option value="OSS">Ош (OSS)</option>
+                <option value="LED">Санкт-Петербург (LED)</option>
+                <option value="IST">Стамбул (IST)</option>
+                <option value="DXB">Дубай (DXB)</option>
+                <option value="OVB">Новосибирск (OVB)</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="swapAirports()" class="swap-btn w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">
+              ↑↓
+            </button>
+
+            <div class="field-box bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
+              <label for="flight-to" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Куда</label>
+              <select id="flight-to" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none">
+                <option value="BZS" selected>Бишкек — Манас (BZS)</option>
+                <option value="OSS">Ош (OSS)</option>
+                <option value="MOW">Москва (все аэропорты)</option>
+                <option value="DME">Москва — Домодедово (DME)</option>
+                <option value="SVO">Москва — Шереметьево (SVO)</option>
+                <option value="VKO">Москва — Внуково (VKO)</option>
+                <option value="ZIA">Москва — Жуковский (ZIA)</option>
+                <option value="LED">Санкт-Петербург (LED)</option>
+                <option value="IST">Стамбул (IST)</option>
+                <option value="DXB">Дубай (DXB)</option>
+                <option value="OVB">Новосибирск (OVB)</option>
+              </select>
+            </div>
           </div>
 
-          <button type="button" onclick="swapAirports()" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
-            Поменять города местами ↑↓
-          </button>
-
-          <div class="bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
-            <label for="flight-to" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Куда</label>
-            <select id="flight-to" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none">
-              <option value="BZS" selected>Бишкек — Манас (BZS)</option>
-              <option value="OSS">Ош (OSS)</option>
-              <option value="MOW">Москва (все аэропорты)</option>
-              <option value="DME">Москва — Домодедово (DME)</option>
-              <option value="SVO">Москва — Шереметьево (SVO)</option>
-              <option value="VKO">Москва — Внуково (VKO)</option>
-              <option value="ZIA">Москва — Жуковский (ZIA)</option>
-              <option value="LED">Санкт-Петербург (LED)</option>
-              <option value="IST">Стамбул (IST)</option>
-              <option value="DXB">Дубай (DXB)</option>
-              <option value="OVB">Новосибирск (OVB)</option>
-            </select>
-          </div>
-
-          <div class="bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
+          <div class="field-box bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
             <label for="flight-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Дата отправления</label>
             <input type="date" id="flight-date" required class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none" />
           </div>
 
-          <div id="return-date-wrap" class="hidden bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
+          <div id="return-date-wrap" class="field-box hidden bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70">
             <label for="flight-return-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Дата обратно</label>
             <input type="date" id="flight-return-date" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none" />
           </div>
 
-          <div class="relative bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70" id="pax-picker-wrap">
+          <div class="field-box relative bg-slate-50 rounded-2xl px-3.5 py-2 border border-slate-200/70" id="pax-picker-wrap">
             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Пассажиры и возраст</label>
             <button type="button" onclick="togglePaxDropdown(event)" class="w-full flex items-center justify-between gap-2 text-left text-sm font-bold text-aero-dark outline-none">
               <span id="pax-summary-label" class="truncate">1 взр.</span>
@@ -305,7 +333,7 @@
             </button>
             <input type="hidden" id="flight-pax" value="1" />
 
-            <div id="pax-dropdown" class="hidden mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl p-4 space-y-3">
+            <div id="pax-dropdown" class="hidden mt-2 lg:absolute lg:right-0 lg:top-[calc(100%+8px)] lg:w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-4 space-y-3 z-30">
               <div class="flex items-center justify-between gap-3">
                 <div>
                   <div class="text-sm font-bold text-aero-dark">Взрослые</div>
@@ -441,7 +469,7 @@
       <div class="text-center max-w-2xl mx-auto mb-8">
         <h2 class="text-2xl sm:text-4xl font-extrabold text-aero-dark">Офис и автобусы</h2>
       </div>
-      <div class="grid grid-cols-1 gap-5 max-w-4xl mx-auto">
+      <div class="grid-cols-desktop-2 max-w-4xl mx-auto space-y-5 lg:space-y-0">
         <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm">
           <img src="gallery-office2.jpg" alt="Офис SAMOLYOT.KG" class="w-full object-cover" onerror="this.src='https://placehold.co/800x600/0f172a/ffffff?text=Офис+SAMOLYOT.KG';" />
           <figcaption class="p-4 text-center">
@@ -463,7 +491,7 @@
   <section id="offices" class="py-12 bg-[#f4f7fb] border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4">
       <h2 class="text-2xl sm:text-4xl font-extrabold text-aero-dark mb-6">Наш офис</h2>
-      <div class="grid grid-cols-1 gap-5 max-w-4xl">
+      <div class="grid-cols-desktop-2 max-w-4xl space-y-5 lg:space-y-0">
         <div class="rounded-3xl bg-gradient-to-br from-[#0f294a] to-[#0c4a82] text-white p-6 shadow-lg">
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-aero-dark text-[10px] font-black uppercase">Онлайн 24/7</span>
           <h3 class="text-lg font-extrabold mt-3">Онлайн-касса SAMOLYOT.KG</h3>
@@ -482,7 +510,7 @@
   <section id="certificates" class="py-12 bg-white border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4">
       <h2 class="text-2xl sm:text-4xl font-black text-aero-dark text-center mb-8">Награды и сертификаты</h2>
-      <div class="max-w-2xl mx-auto grid grid-cols-1 gap-5">
+      <div class="max-w-2xl mx-auto grid-cols-desktop-2 space-y-5 lg:space-y-0">
         <figure class="overflow-hidden rounded-[22px] border border-slate-200 bg-slate-50 shadow-sm p-4 text-center">
           <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="w-full">
             <img src="cert-1.jpg" alt="Сертификат 1" class="w-full rounded-xl object-cover" onerror="this.src='https://placehold.co/450x600/0b192c/ffffff?text=Сертификат+1';" />
@@ -502,7 +530,7 @@
   <section id="faq" class="py-12 bg-[#f4f7fb] border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4">
       <h2 class="text-2xl sm:text-4xl font-black text-aero-dark text-center mb-8">Частые вопросы</h2>
-      <div class="grid grid-cols-1 gap-4">
+      <div class="grid-cols-desktop-2 space-y-4 lg:space-y-0">
         <details class="bg-white rounded-2xl border border-slate-200 p-5">
           <summary class="font-bold text-sm text-aero-dark cursor-pointer">Как и когда я получу свой электронный билет?</summary>
           <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70">После подтверждения оплаты маршрутная квитанция (PDF) приходит на Email и в WhatsApp.</p>
@@ -521,7 +549,7 @@
 
   <footer id="contacts" class="bg-aero-dark text-slate-300 py-12 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4">
-      <div class="grid grid-cols-1 gap-8 text-sm">
+      <div class="grid-cols-desktop-3 space-y-8 lg:space-y-0 text-sm">
         <div class="space-y-2">
           <div class="text-xl font-black text-white">SAMOLYOT<span class="text-sky-400">.KG</span></div>
           <p class="text-xs text-slate-400 leading-relaxed">
@@ -796,11 +824,15 @@
             price: `${formatPrice(totalPrice)} KGS`
           }));
           return `
-            <div class="rounded-3xl border border-slate-200 bg-white p-4 space-y-3">
-              <div class="text-sm font-extrabold text-aero-dark">${airline} (${origCode} → ${destCode})</div>
-              <div class="text-xs text-slate-500">${depDate} ${depTime} • В пути: ${formatDuration(item.duration)}</div>
-              <div class="text-xl font-black text-aero-dark">${formatPrice(totalPrice)} KGS</div>
-              <button type="button" onclick="openBooking('${payload}')" class="w-full bg-aero-blue text-white text-xs font-extrabold px-5 py-3 rounded-xl">Оформить билет →</button>
+            <div class="rounded-3xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-sm font-extrabold text-aero-dark">${airline} (${origCode} → ${destCode})</div>
+                <div class="text-xs text-slate-500">${depDate} ${depTime} • В пути: ${formatDuration(item.duration)}</div>
+              </div>
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2">
+                <div class="text-xl font-black text-aero-dark">${formatPrice(totalPrice)} KGS</div>
+                <button type="button" onclick="openBooking('${payload}')" class="bg-aero-blue text-white text-xs font-extrabold px-5 py-3 rounded-xl">Оформить билет →</button>
+              </div>
             </div>`;
         }).join('');
       } catch (err) {
@@ -826,11 +858,15 @@
         price: `${formatPrice(price)} сом`
       }));
       resultsEl.innerHTML = `
-        <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4 space-y-3">
-          <div class="text-base font-black text-slate-900">${route.from} → ${route.to}</div>
-          <div class="text-xs text-slate-600">${selectedDate} • ${seatName}</div>
-          <div class="text-xl font-black text-slate-900">${formatPrice(price)} сом</div>
-          <button type="button" onclick="openBooking('${payload}')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Оформить</button>
+        <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-base font-black text-slate-900">${route.from} → ${route.to}</div>
+            <div class="text-xs text-slate-600">${selectedDate} • ${seatName}</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-xl font-black text-slate-900">${formatPrice(price)} сом</div>
+            <button type="button" onclick="openBooking('${payload}')" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Оформить</button>
+          </div>
         </div>`;
     }
     document.getElementById('bus-form').addEventListener('submit', (e) => { e.preventDefault(); renderBusResults(); });
