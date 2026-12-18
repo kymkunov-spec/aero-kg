@@ -83,11 +83,11 @@ export async function onRequest(context) {
         : [rawDest];
 
     // Формируем задачи на точную дату: отдельно прямые (с разными сортировками) и отдельно с пересадками
+    // Формируем задачи на точную дату: отдельно прямые и отдельно с пересадками (без лишнего дублирования, чтобы не ловить лимиты)
     const tasks = [];
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
         tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'price'));
-        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'route'));
         tasks.push(fetchPrices(orig, dest, departureAt, 100, false, 'price'));
       }
     }
