@@ -57,14 +57,18 @@
   </script>
   <style>
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; }
+    body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; width: 100%; max-width: 100%; }
     select, input[type="date"], input[type="text"], input[type="tel"] {
       -webkit-appearance: none;
       appearance: none;
+      background-color: transparent;
+      color: #0a1628;
       max-width: 100%;
+      width: 100%;
       min-width: 0;
+      box-sizing: border-box;
     }
-    input[type="date"] { min-height: 28px; line-height: 1.25; }
+    input[type="date"] { min-height: 30px; line-height: 1.25; }
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
     .btn-shine { position: relative; overflow: hidden; }
     .btn-shine::after {
@@ -88,10 +92,12 @@
       100% { transform: translateX(-50%); }
     }
     .marquee-wrap {
-      overflow: hidden;
-      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    .marquee-wrap::-webkit-scrollbar { display: none; }
     .marquee-track {
       display: flex;
       width: max-content;
@@ -110,7 +116,7 @@
 <body class="bg-[#f4f7fb] text-slate-900 antialiased overflow-x-hidden">
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm" style="padding-top: env(safe-area-inset-top);">
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200/80 shadow-sm" style="padding-top: env(safe-area-inset-top);">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 sm:h-20 py-2 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <a href="#" class="group flex items-center gap-2 sm:gap-3 shrink-0">
@@ -1099,6 +1105,7 @@
         let notice = document.getElementById(noticeId);
         if (!notice) {
           notice = document.createElement('div');
+          notice.id = noticeId;
           notice.className = 'fixed inset-x-4 z-50 max-w-md mx-auto bg-aero-dark text-white rounded-2xl p-4 shadow-2xl border border-white/15 text-xs sm:text-sm';
           notice.style.bottom = 'calc(1.25rem + env(safe-area-inset-bottom))';
           notice.innerHTML = `
