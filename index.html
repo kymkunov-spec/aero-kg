@@ -1053,11 +1053,25 @@
 
     // PWA установка и Service Worker
     let deferredPwaPrompt = null;
+    const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    function syncPwaInstallButton() {
+      const btn = document.getElementById('pwa-install-btn');
+      if (!btn) return;
+      if (isStandalone) {
+        btn.classList.add('hidden');
+        return;
+      }
+      if (deferredPwaPrompt || isIosSafari) {
+        btn.classList.remove('hidden');
+      }
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPwaPrompt = e;
-      const btn = document.getElementById('pwa-install-btn');
-      if (btn) btn.classList.remove('hidden');
+      syncPwaInstallButton();
     });
     window.addEventListener('appinstalled', () => {
       deferredPwaPrompt = null;
@@ -1065,13 +1079,35 @@
       if (btn) btn.classList.add('hidden');
     });
     async function installPwaApp() {
-      if (!deferredPwaPrompt) return;
-      deferredPwaPrompt.prompt();
-      await deferredPwaPrompt.userChoice.catch(() => {});
-      deferredPwaPrompt = null;
-      const btn = document.getElementById('pwa-install-btn');
-      if (btn) btn.classList.add('hidden');
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        await deferredPwaPrompt.userChoice.catch(() => {});
+        deferredPwaPrompt = null;
+        const btn = document.getElementById('pwa-install-btn');
+        if (btn) btn.classList.add('hidden');
+        return;
+      }
+      if (isIosSafari) {
+        const noticeId = 'ios-pwa-notice';
+        let notice = document.getElementById(noticeId);
+        if (!notice) {
+          notice = document.createElement('div');
+          notice.id = noticeId;
+          notice.className = 'fixed inset-x-4 bottom-5 z-50 max-w-md mx-auto bg-aero-dark text-white rounded-2xl p-4 shadow-2xl border border-white/15 text-xs sm:text-sm';
+          notice.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-black text-amber-300">Установка SAMOLYOT.KG на iPhone</div>
+                <p class="text-slate-200 mt-1 leading-relaxed">Нажмите кнопку <b>«Поделиться»</b> в Safari, затем выберите <b>«На экран „Домой“»</b>.</p>
+              </div>
+              <button type="button" onclick="this.closest('#ios-pwa-notice').remove()" class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-xs font-bold shrink-0">✕</button>
+            </div>
+          `;
+          document.body.appendChild(notice);
+        }
+      }
     }
+    window.addEventListener('DOMContentLoaded', syncPwaInstallButton);
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
