@@ -406,6 +406,11 @@
             <span class="hidden text-xs font-black text-aero-blue">KA</span>
             <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
           </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/skyfru.png" data-base="airlines/skyfru.png" alt="SkyFru" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">SF</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SkyFru</span>
+          </div>
         </div>
 
         <!-- Дубликат для бесшовной прокрутки -->
@@ -465,184 +470,10 @@
             <span class="hidden text-xs font-black text-aero-blue">KA</span>
             <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== BUSES SECTION (единый графитовый стиль) ==================== -->
-  <section id="buses" class="py-12 sm:py-16 bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300 bg-white/10 border border-white/15 px-3.5 py-1 rounded-full">Междугородние рейсы • Ср, Сб, Вс</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold mt-3">Автобусные рейсы от 8 000 сом</h2>
-        <p class="text-sm text-slate-300 mt-2">Фиксированные цены. Выберите дату — покажем рейс строго на выбранный день.</p>
-      </div>
-
-      <div class="bg-white text-slate-900 rounded-[28px] p-5 sm:p-7 shadow-2xl">
-        <form id="bus-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
-          <div>
-            <label for="bus-route" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Маршрут</label>
-            <select id="bus-route" class="w-full h-12 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-aero-dark outline-none focus:border-slate-700">
-              <option value="MOW-BZS">Москва → Бишкек</option>
-              <option value="BZS-MOW">Бишкек → Москва</option>
-              <option value="LED-BZS">Санкт-Петербург → Бишкек</option>
-              <option value="BZS-LED">Бишкек → Санкт-Петербург</option>
-            </select>
-          </div>
-          <div>
-            <label for="bus-seat" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Тип места</label>
-            <select id="bus-seat" class="w-full h-12 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-aero-dark outline-none focus:border-slate-700">
-              <option value="standard">Обычное место (стандарт)</option>
-              <option value="sleeper">Спальное место</option>
-            </select>
-          </div>
-          <div>
-            <label for="bus-date" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Дата отправления</label>
-            <input type="date" id="bus-date" class="w-full h-12 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-aero-dark outline-none focus:border-slate-700" />
-          </div>
-          <button type="submit" class="btn-shine h-12 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-lg transition-all">
-            Найти автобусные рейсы
-          </button>
-        </form>
-
-        <div id="bus-station-info" class="hidden mt-4 text-xs sm:text-sm font-semibold text-slate-800 bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5"></div>
-        <div id="bus-results" class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== POPULAR ROUTES ==================== -->
-  <section id="routes" class="py-12 sm:py-16 bg-[#f4f7fb]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10 animate-fade-up">
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-aero-dark">Популярные рейсы</h2>
-        <p class="text-sm text-slate-500 mt-2">Выберите направление для мгновенного поиска авиабилетов или автобусных рейсов.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Москва -> Бишкек -->
-        <div class="group relative bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-aero-dark via-aero-blue to-aero-sky"></div>
-          <div class="p-6 flex-1">
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-aero-blue bg-blue-50 px-3 py-1 rounded-full">Авиарейс</span>
-              <span class="text-[11px] font-semibold text-slate-500">Ежедневно</span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <div><div class="text-2xl font-black text-aero-dark">MOW</div><div class="text-xs text-slate-500">Москва</div></div>
-              <div class="flex-1 border-b-2 border-dashed border-slate-200 mx-2"></div>
-              <div class="text-right"><div class="text-2xl font-black text-aero-dark">BZS</div><div class="text-xs text-slate-500">Бишкек</div></div>
-            </div>
-            <p class="text-xs text-slate-500 mt-4">Прямые рейсы из SVO, DME, VKO</p>
-          </div>
-          <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50/70 border-t border-dashed border-slate-200">
-            <div><div class="text-[10px] font-bold uppercase text-slate-400">Цена билета</div><div class="text-xl font-black text-aero-blue">от 18 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <button type="button" onclick="quickSearchFlight('MOW', 'BZS')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
-          </div>
-        </div>
-
-        <!-- Ош -> Москва -->
-        <div class="group relative bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-aero-dark via-aero-blue to-aero-sky"></div>
-          <div class="p-6 flex-1">
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-aero-blue bg-blue-50 px-3 py-1 rounded-full">Авиарейс</span>
-              <span class="text-[11px] font-semibold text-slate-500">Прямой</span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <div><div class="text-2xl font-black text-aero-dark">OSS</div><div class="text-xs text-slate-500">Ош</div></div>
-              <div class="flex-1 border-b-2 border-dashed border-slate-200 mx-2"></div>
-              <div class="text-right"><div class="text-2xl font-black text-aero-dark">MOW</div><div class="text-xs text-slate-500">Москва</div></div>
-            </div>
-            <p class="text-xs text-slate-500 mt-4">Прямые вылеты каждый день</p>
-          </div>
-          <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50/70 border-t border-dashed border-slate-200">
-            <div><div class="text-[10px] font-bold uppercase text-slate-400">Цена билета</div><div class="text-xl font-black text-aero-blue">от 14 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <button type="button" onclick="quickSearchFlight('OSS', 'MOW')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
-          </div>
-        </div>
-
-        <!-- Бишкек -> Стамбул -->
-        <div class="group relative bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-aero-dark via-aero-blue to-aero-sky"></div>
-          <div class="p-6 flex-1">
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-aero-blue bg-blue-50 px-3 py-1 rounded-full">Авиарейс</span>
-              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Хит</span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <div><div class="text-2xl font-black text-aero-dark">BZS</div><div class="text-xs text-slate-500">Бишкек</div></div>
-              <div class="flex-1 border-b-2 border-dashed border-slate-200 mx-2"></div>
-              <div class="text-right"><div class="text-2xl font-black text-aero-dark">IST</div><div class="text-xs text-slate-500">Стамбул</div></div>
-            </div>
-            <p class="text-xs text-slate-500 mt-4">Прямые рейсы и удобные стыковки</p>
-          </div>
-          <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50/70 border-t border-dashed border-slate-200">
-            <div><div class="text-[10px] font-bold uppercase text-slate-400">Цена билета</div><div class="text-xl font-black text-aero-blue">от 9 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <button type="button" onclick="quickSearchFlight('BZS', 'IST')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
-          </div>
-        </div>
-
-        <!-- Бишкек -> Дубай -->
-        <div class="group relative bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-aero-dark via-aero-blue to-aero-sky"></div>
-          <div class="p-6 flex-1">
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-aero-blue bg-blue-50 px-3 py-1 rounded-full">Авиарейс</span>
-              <span class="text-[11px] font-semibold text-slate-500">Популярный</span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <div><div class="text-2xl font-black text-aero-dark">BZS</div><div class="text-xs text-slate-500">Бишкек</div></div>
-              <div class="flex-1 border-b-2 border-dashed border-slate-200 mx-2"></div>
-              <div class="text-right"><div class="text-2xl font-black text-aero-dark">DXB</div><div class="text-xs text-slate-500">Дубай</div></div>
-            </div>
-            <p class="text-xs text-slate-500 mt-4">Выгодные тарифы с ручной кладью и багажом</p>
-          </div>
-          <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50/70 border-t border-dashed border-slate-200">
-            <div><div class="text-[10px] font-bold uppercase text-slate-400">Цена билета</div><div class="text-xl font-black text-aero-blue">от 18 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <button type="button" onclick="quickSearchFlight('BZS', 'DXB')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
-          </div>
-        </div>
-
-        <!-- Автобус Москва ⇄ Бишкек -->
-        <div class="group relative bg-white rounded-3xl border border-slate-300/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#334155]"></div>
-          <div class="p-6 flex-1">
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-3 py-1 rounded-full">Автобус</span>
-              <span class="text-[11px] font-semibold text-slate-600">Ср, Сб, Вс</span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <div><div class="text-xl font-black text-aero-dark">Москва</div><div class="text-[11px] text-slate-500">Котельники • 19:00</div></div>
-              <div class="flex-1 border-b-2 border-dashed border-slate-300 mx-1"></div>
-              <div class="text-right"><div class="text-xl font-black text-aero-dark">Бишкек</div><div class="text-[11px] text-slate-500">Алма-Атинская • 18:00</div></div>
-            </div>
-            <p class="text-xs text-slate-500 mt-4">Обычное 8 000 сом • Спальное 12 000 сом</p>
-          </div>
-          <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50 border-t border-dashed border-slate-300">
-            <div><div class="text-[10px] font-bold uppercase text-slate-400">Фикс. цена</div><div class="text-xl font-black text-slate-900">от 8 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <a href="#buses" class="btn-shine px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-all">Выбрать дату</a>
-          </div>
-        </div>
-
-        <!-- Автобус СПб ⇄ Бишкек -->
-        <div class="group relative bg-white rounded-3xl border border-slate-300/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#334155]"></div>
-          <div class="p-6 flex-1">
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-3 py-1 rounded-full">Автобус</span>
-              <span class="text-[11px] font-semibold text-slate-600">Ср, Сб, Вс</span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <div><div class="text-xl font-black text-aero-dark">СПб</div><div class="text-[11px] text-slate-500">Автовокзал №2 • 20:00</div></div>
-              <div class="flex-1 border-b-2 border-dashed border-slate-300 mx-1"></div>
-              <div class="text-right"><div class="text-xl font-black text-aero-dark">Бишкек</div><div class="text-[11px] text-slate-500">Алма-Атинская • 18:00</div></div>
-            </div>
-            <p class="text-xs text-slate-500 mt-4">Обычное 10 000 сом • Спальное 14 000 сом</p>
-          </div>
-          <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50 border-t border-dashed border-slate-300">
-            <div><div class="text-[10px] font-bold uppercase text-slate-400">Фикс. цена</div><div class="text-xl font-black text-slate-900">от 10 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <a href="#buses" class="btn-shine px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-all">Выбрать дату</a>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/skyfru.png" data-base="airlines/skyfru.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">SF</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SkyFru</span>
           </div>
         </div>
       </div>
@@ -797,13 +628,13 @@
           </figcaption>
         </figure>
         <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-center">
-          <button type="button" onclick="openCertModal('cert-2.jpg', 'Сертификаты и награды')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
+          <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия и награды')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
             <img src="cert-2.jpg" alt="Сертификат 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/450x600/0f4c81/ffffff?text=Сертификат+2';" />
-            <span class="sr-only">Увеличить сертификаты и награды</span>
+            <span class="sr-only">Увеличить лицензию и награды</span>
           </button>
           <figcaption class="p-5 flex-1 flex flex-col items-center sm:items-start justify-center gap-3 text-center sm:text-left">
-            <div class="text-lg font-black text-aero-dark">Сертификаты и награды</div>
-            <button type="button" onclick="openCertModal('cert-2.jpg', 'Сертификаты и награды')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-aero-blue text-xs font-bold border border-blue-200/80 transition-colors">Открыть для просмотра →</button>
+            <div class="text-lg font-black text-aero-dark">Лицензия и награды</div>
+            <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия и награды')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-aero-blue text-xs font-bold border border-blue-200/80 transition-colors">Открыть для просмотра →</button>
           </figcaption>
         </figure>
       </div>
@@ -1038,7 +869,26 @@
       YK: 'Avia Traffic', TK: 'Turkish Airlines', PC: 'Pegasus Airlines',
       FZ: 'flydubai', KC: 'Air Astana', HY: 'Uzbekistan Airways',
       DP: 'Победа', UT: 'Utair', N4: 'Nordwind', K9: 'Tez Jet', J9: 'Jazeera Airways',
-      DV: 'SCAT Airlines', KA: 'Aero Nomad Airlines'
+      DV: 'SCAT Airlines', KA: 'Aero Nomad Airlines', SF: 'SkyFru'
+    };
+    const AIRLINE_LOGOS = {
+      SU: 'airlines/aeroflot.png',
+      S7: 'airlines/s7.png',
+      YK: 'airlines/aviatraffic.png',
+      TK: 'airlines/turkish.png',
+      PC: 'airlines/pegasus.png',
+      FZ: 'airlines/flydubai.png',
+      KC: 'airlines/airastana.png',
+      HY: 'airlines/uzbekistan.png',
+      K9: 'airlines/tezjet.png',
+      U6: 'airlines/ural.png',
+      UT: 'airlines/utair.png',
+      DP: 'airlines/pobeda.png',
+      N4: 'airlines/nordwind.png',
+      J9: 'airlines/jazeera.png',
+      DV: 'airlines/scat.png',
+      KA: 'airlines/aeronomad.png',
+      SF: 'airlines/skyfru.png'
     };
     const AIRLINE_LOGOS = {
       SU: 'airlines/aeroflot.png',
