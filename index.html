@@ -235,7 +235,7 @@
                 <option value="SVO">Москва — Шереметьево (SVO)</option>
                 <option value="VKO">Москва — Внуково (VKO)</option>
                 <option value="ZIA">Москва — Жуковский (ZIA)</option>
-                <option value="BSZ">Бишкек — Манас (BSZ)</option>
+                <option value="BZS">Бишкек — Манас (BZS)</option>
                 <option value="OSS">Ош (OSS)</option>
                 <option value="LED">Санкт-Петербург (LED)</option>
                 <option value="IST">Стамбул (IST)</option>
@@ -252,7 +252,7 @@
             <div class="flex-1 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70">
               <label for="flight-to" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Куда</label>
               <select id="flight-to" class="w-full bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer">
-                <option value="BSZ" selected>Бишкек — Манас (BSZ)</option>
+                <option value="BZS" selected>Бишкек — Манас (BZS)</option>
                 <option value="OSS">Ош (OSS)</option>
                 <option value="MOW">Москва (все аэропорты)</option>
                 <option value="DME">Москва — Домодедово (DME)</option>
@@ -343,138 +343,138 @@
         <div id="flight-results" class="space-y-3"></div>
       </div>
     </div>
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-10 bg-[#f4f7fb] rounded-t-[32px] sm:rounded-t-[44px]"></div>
-</section>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-10 bg-[#f4f7fb] rounded-t-[32px] sm:rounded-t-[44px]"></div>
+  </section>
 
-<!-- ==================== AIRLINES MARQUEE ==================== -->
-<section aria-label="Авиакомпании-партнёры" class="bg-white border-b border-slate-200/70 py-4 sm:py-5">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-2.5 flex items-center justify-between gap-3">
-    <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Авиакомпании-партнёры</span>
-    <span class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Наведите, чтобы поставить на паузу</span>
-  </div>
-  <div class="marquee-wrap">
-    <div class="marquee-track gap-3 sm:gap-4 px-4">
-      <div class="flex items-center gap-3 sm:gap-4">
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/aeroflot.png" data-base="airlines/aeroflot.png" alt="Аэрофлот" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">SU</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Аэрофлот</span>
+  <!-- ==================== AIRLINES MARQUEE ==================== -->
+  <section aria-label="Авиакомпании-партнёры" class="bg-white border-b border-slate-200/70 py-4 sm:py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-2.5 flex items-center justify-between gap-3">
+      <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Авиакомпании-партнёры</span>
+      <span class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Наведите, чтобы поставить на паузу</span>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-track gap-3 sm:gap-4 px-4">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/aeroflot.png" data-base="airlines/aeroflot.png" alt="Аэрофлот" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">SU</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Аэрофлот</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/ural.png" data-base="airlines/ural.png" alt="Уральские авиалинии" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">U6</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Уральские авиалинии</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/s7.png" data-base="airlines/s7.png" alt="S7 Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">S7</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">S7 Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/pobeda.png" data-base="airlines/pobeda.png" alt="Победа" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">DP</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Победа</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/scat.png" data-base="airlines/scat.png" alt="SCAT Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">DV</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SCAT Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/nordwind.png" data-base="airlines/nordwind.png" alt="Nordwind" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">N4</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Nordwind</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/aviatraffic.png" data-base="airlines/aviatraffic.png" alt="Avia Traffic" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">YK</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Avia Traffic</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/turkish.png" data-base="airlines/turkish.png" alt="Turkish Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">TK</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Turkish Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/pegasus.png" data-base="airlines/pegasus.png" alt="Pegasus Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">PC</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Pegasus Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/flydubai.png" data-base="airlines/flydubai.png" alt="flydubai" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">FZ</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">flydubai</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/aeronomad.png" data-base="airlines/aeronomad.png" alt="Aero Nomad Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">KA</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
+          </div>
         </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/ural.png" data-base="airlines/ural.png" alt="Уральские авиалинии" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">U6</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Уральские авиалинии</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/s7.png" data-base="airlines/s7.png" alt="S7 Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">S7</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">S7 Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/pobeda.png" data-base="airlines/pobeda.png" alt="Победа" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">DP</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Победа</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/scat.png" data-base="airlines/scat.png" alt="SCAT Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">DV</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SCAT Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/nordwind.png" data-base="airlines/nordwind.png" alt="Nordwind" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">N4</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Nordwind</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/aviatraffic.png" data-base="airlines/aviatraffic.png" alt="Avia Traffic" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">YK</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Avia Traffic</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/turkish.png" data-base="airlines/turkish.png" alt="Turkish Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">TK</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Turkish Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/pegasus.png" data-base="airlines/pegasus.png" alt="Pegasus Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">PC</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Pegasus Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/flydubai.png" data-base="airlines/flydubai.png" alt="flydubai" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">FZ</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">flydubai</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/aeronomad.png" data-base="airlines/aeronomad.png" alt="Aero Nomad Airlines" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">KA</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
-        </div>
-      </div>
 
-      <!-- Дубликат для бесшовной прокрутки -->
-      <div class="flex items-center gap-3 sm:gap-4" aria-hidden="true">
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/aeroflot.png" data-base="airlines/aeroflot.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">SU</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Аэрофлот</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/ural.png" data-base="airlines/ural.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">U6</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Уральские авиалинии</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/s7.png" data-base="airlines/s7.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">S7</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">S7 Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/pobeda.png" data-base="airlines/pobeda.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">DP</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Победа</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/scat.png" data-base="airlines/scat.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">DV</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SCAT Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/nordwind.png" data-base="airlines/nordwind.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">N4</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Nordwind</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/aviatraffic.png" data-base="airlines/aviatraffic.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">YK</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Avia Traffic</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/turkish.png" data-base="airlines/turkish.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">TK</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Turkish Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/pegasus.png" data-base="airlines/pegasus.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">PC</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Pegasus Airlines</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/flydubai.png" data-base="airlines/flydubai.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">FZ</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">flydubai</span>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-          <img src="airlines/aeronomad.png" data-base="airlines/aeronomad.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-          <span class="hidden text-xs font-black text-aero-blue">KA</span>
-          <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
+        <!-- Дубликат для бесшовной прокрутки -->
+        <div class="flex items-center gap-3 sm:gap-4" aria-hidden="true">
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/aeroflot.png" data-base="airlines/aeroflot.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">SU</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Аэрофлот</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/ural.png" data-base="airlines/ural.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">U6</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Уральские авиалинии</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/s7.png" data-base="airlines/s7.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">S7</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">S7 Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/pobeda.png" data-base="airlines/pobeda.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">DP</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Победа</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/scat.png" data-base="airlines/scat.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">DV</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SCAT Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/nordwind.png" data-base="airlines/nordwind.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">N4</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Nordwind</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/aviatraffic.png" data-base="airlines/aviatraffic.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">YK</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Avia Traffic</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/turkish.png" data-base="airlines/turkish.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">TK</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Turkish Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/pegasus.png" data-base="airlines/pegasus.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">PC</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Pegasus Airlines</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/flydubai.png" data-base="airlines/flydubai.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">FZ</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">flydubai</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
+            <img src="airlines/aeronomad.png" data-base="airlines/aeronomad.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <span class="hidden text-xs font-black text-aero-blue">KA</span>
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ==================== BUSES SECTION (единый графитовый стиль) ==================== -->
+  <!-- ==================== BUSES SECTION (единый графитовый стиль) ==================== -->
   <section id="buses" class="py-12 sm:py-16 bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8">
@@ -488,10 +488,10 @@
           <div>
             <label for="bus-route" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Маршрут</label>
             <select id="bus-route" class="w-full h-12 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-aero-dark outline-none focus:border-slate-700">
-              <option value="MOW-BSZ">Москва → Бишкек</option>
-              <option value="BSZ-MOW">Бишкек → Москва</option>
-              <option value="LED-BSZ">Санкт-Петербург → Бишкек</option>
-              <option value="BSZ-LED">Бишкек → Санкт-Петербург</option>
+              <option value="MOW-BZS">Москва → Бишкек</option>
+              <option value="BZS-MOW">Бишкек → Москва</option>
+              <option value="LED-BZS">Санкт-Петербург → Бишкек</option>
+              <option value="BZS-LED">Бишкек → Санкт-Петербург</option>
             </select>
           </div>
           <div>
@@ -535,13 +535,13 @@
             <div class="flex items-center justify-between gap-3">
               <div><div class="text-2xl font-black text-aero-dark">MOW</div><div class="text-xs text-slate-500">Москва</div></div>
               <div class="flex-1 border-b-2 border-dashed border-slate-200 mx-2"></div>
-              <div class="text-right"><div class="text-2xl font-black text-aero-dark">BSZ</div><div class="text-xs text-slate-500">Бишкек</div></div>
+              <div class="text-right"><div class="text-2xl font-black text-aero-dark">BZS</div><div class="text-xs text-slate-500">Бишкек</div></div>
             </div>
             <p class="text-xs text-slate-500 mt-4">Прямые рейсы из SVO, DME, VKO</p>
           </div>
           <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50/70 border-t border-dashed border-slate-200">
             <div><div class="text-[10px] font-bold uppercase text-slate-400">Цена билета</div><div class="text-xl font-black text-aero-blue">от 18 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <button type="button" onclick="quickSearchFlight('MOW', 'BSZ')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
+            <button type="button" onclick="quickSearchFlight('MOW', 'BZS')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
           </div>
         </div>
 
@@ -575,7 +575,7 @@
               <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Хит</span>
             </div>
             <div class="flex items-center justify-between gap-3">
-              <div><div class="text-2xl font-black text-aero-dark">BSZ</div><div class="text-xs text-slate-500">Бишкек</div></div>
+              <div><div class="text-2xl font-black text-aero-dark">BZS</div><div class="text-xs text-slate-500">Бишкек</div></div>
               <div class="flex-1 border-b-2 border-dashed border-slate-200 mx-2"></div>
               <div class="text-right"><div class="text-2xl font-black text-aero-dark">IST</div><div class="text-xs text-slate-500">Стамбул</div></div>
             </div>
@@ -583,7 +583,7 @@
           </div>
           <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50/70 border-t border-dashed border-slate-200">
             <div><div class="text-[10px] font-bold uppercase text-slate-400">Цена билета</div><div class="text-xl font-black text-aero-blue">от 9 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <button type="button" onclick="quickSearchFlight('BSZ', 'IST')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
+            <button type="button" onclick="quickSearchFlight('BZS', 'IST')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
           </div>
         </div>
 
@@ -596,7 +596,7 @@
               <span class="text-[11px] font-semibold text-slate-500">Популярный</span>
             </div>
             <div class="flex items-center justify-between gap-3">
-              <div><div class="text-2xl font-black text-aero-dark">BSZ</div><div class="text-xs text-slate-500">Бишкек</div></div>
+              <div><div class="text-2xl font-black text-aero-dark">BZS</div><div class="text-xs text-slate-500">Бишкек</div></div>
               <div class="flex-1 border-b-2 border-dashed border-slate-200 mx-2"></div>
               <div class="text-right"><div class="text-2xl font-black text-aero-dark">DXB</div><div class="text-xs text-slate-500">Дубай</div></div>
             </div>
@@ -604,7 +604,7 @@
           </div>
           <div class="px-6 py-4 flex items-center justify-between gap-3 bg-slate-50/70 border-t border-dashed border-slate-200">
             <div><div class="text-[10px] font-bold uppercase text-slate-400">Цена билета</div><div class="text-xl font-black text-aero-blue">от 18 000 <span class="text-xs font-bold text-slate-500">сом</span></div></div>
-            <button type="button" onclick="quickSearchFlight('BSZ', 'DXB')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
+            <button type="button" onclick="quickSearchFlight('BZS', 'DXB')" class="btn-shine px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Смотреть рейсы</button>
           </div>
         </div>
 
@@ -764,7 +764,7 @@
         <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 flex flex-col justify-between gap-4">
           <div>
             <h3 class="text-base font-extrabold text-aero-dark">Офис в Бишкеке №1</h3>
-            <p class="text-sm text-slate-600 mt-1.5">г. Бишкек, ул. Ахунбаева 195</p>
+            <p class="text-sm text-slate-600 mt-1.5">г. Бишкек, ул. Ахунбаева, 195</p>
             <p class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Ежедневно · без выходных</p>
           </div>
           <a href="tel:+996999008842" class="text-xs font-bold text-aero-blue hover:underline">+996 (999) 00-88-42</a>
@@ -772,7 +772,7 @@
         <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 flex flex-col justify-between gap-4">
           <div>
             <h3 class="text-base font-extrabold text-aero-dark">Офис в Бишкеке №2</h3>
-            <p class="text-sm text-slate-600 mt-1.5">г. Бишкек, ул. Абдрахманова 150</p>
+            <p class="text-sm text-slate-600 mt-1.5">г. Бишкек, ул. Абдрахманова, 150</p>
             <p class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Ежедневно · без выходных</p>
           </div>
           <a href="tel:+996990792306" class="text-xs font-bold text-aero-blue hover:underline">+996 (990) 79-23-06</a>
@@ -787,26 +787,31 @@
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-aero-blue bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">Официальная авиакасса</span>
         <h2 class="text-2xl sm:text-4xl font-black text-aero-dark mt-3">Награды и сертификаты</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">Нажмите на сертификат, чтобы открыть его крупно для чтения.</p>
       </div>
       <div class="max-w-2xl mx-auto grid grid-cols-1 gap-5">
-        <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm flex flex-col sm:flex-row items-center">
-          <div class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100">
-            <img src="cert-1.jpg" alt="Сертификат 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/450x600/0b192c/ffffff?text=Сертификат+1';" />
-          </div>
+        <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-center">
+          <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
+            <img src="cert-1.jpg" alt="Сертификат 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/450x600/0b192c/ffffff?text=Сертификат+1';" />
+            <span class="sr-only">Увеличить сертификат аккредитации</span>
+          </button>
           <figcaption class="p-5 text-center sm:text-left">
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-aero-blue">Документ 01</div>
             <div class="text-lg font-black text-aero-dark mt-1">Сертификат аккредитации</div>
             <p class="text-xs text-slate-500 mt-1.5">Подтверждает официальный статус авиакассы и право на оформление авиабилетов.</p>
+            <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-aero-blue hover:underline">Открыть крупно →</button>
           </figcaption>
         </figure>
-        <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm flex flex-col sm:flex-row items-center">
-          <div class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100">
-            <img src="cert-2.jpg" alt="Сертификат 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/450x600/0f4c81/ffffff?text=Сертификат+2';" />
-          </div>
+        <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-center">
+          <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия / Свидетельство')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
+            <img src="cert-2.jpg" alt="Сертификат 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/450x600/0f4c81/ffffff?text=Сертификат+2';" />
+            <span class="sr-only">Увеличить лицензию / свидетельство</span>
+          </button>
           <figcaption class="p-5 text-center sm:text-left">
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-aero-blue">Документ 02</div>
             <div class="text-lg font-black text-aero-dark mt-1">Лицензия / Свидетельство</div>
             <p class="text-xs text-slate-500 mt-1.5">Официальная регистрация компании и соответствие требованиям перевозок.</p>
+            <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия / Свидетельство')" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-aero-blue hover:underline">Открыть крупно →</button>
           </figcaption>
         </figure>
       </div>
@@ -884,18 +889,90 @@
   </section>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer id="contacts" class="bg-aero-dark text-slate-300 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-4">
-      <div class="text-xl font-black text-white">AERO<span class="text-sky-400">.KG</span></div>
-      <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold">
-        <a href="tel:+996999008842" class="hover:text-white">+996 (999) 00-88-42</a>
-        <a href="tel:+996990792306" class="hover:text-white">+996 (990) 79-23-06</a>
-        <a href="https://wa.me/996999008842" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300">WhatsApp 24/7</a>
+  <footer id="contacts" class="bg-aero-dark text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div class="space-y-2">
+          <div class="text-xl font-black text-white">AERO<span class="text-sky-400">.KG</span></div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <strong class="text-slate-200">Юр. лицо:</strong> ОсОО «Авиа-Комбитур»<br />
+            <strong class="text-slate-200">ИНН:</strong> <span class="text-slate-200 font-semibold">00608200310179</span><br />
+            <strong class="text-slate-200">Юр. адрес:</strong> г. Бишкек, ул. Абдрахманова, 150
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Юридические контакты и офисы</div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Офис №1: г. Бишкек, ул. Ахунбаева, 195<br />
+            Офис №2: г. Бишкек, ул. Абдрахманова, 150<br />
+            Тел.: <a href="tel:+996999008842" class="text-slate-200 hover:text-white">+996 (999) 00-88-42</a>, <a href="tel:+996990792306" class="text-slate-200 hover:text-white">+996 (990) 79-23-06</a><br />
+            WhatsApp: <a href="https://wa.me/996999008842" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300">WhatsApp 24/7</a>
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Правовая информация</div>
+          <div class="flex flex-col items-start gap-2.5 text-xs font-bold">
+            <button type="button" onclick="openLegalModal('privacy-modal')" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 transition-colors">
+              Политика конфиденциальности
+            </button>
+            <button type="button" onclick="openLegalModal('offer-modal')" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 transition-colors">
+              Условия / возврат (Оферта)
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="text-xs text-slate-400">г. Бишкек, ул. Ахунбаева 195 • ул. Абдрахманова 150</div>
-      <div class="text-xs text-slate-500 pt-4 border-t border-slate-800">© 2026 AERO.KG. Все права защищены.</div>
+
+      <div class="text-xs text-slate-500 pt-6 mt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>© 2026 AERO.KG / ОсОО «Авиа-Комбитур». Все права защищены.</span>
+        <span>Авиабилеты и междугородние автобусные туры</span>
+      </div>
     </div>
   </footer>
+
+  <!-- ==================== LEGAL MODAL: PRIVACY ==================== -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeBackdrop(event, 'privacy-modal')">
+    <div class="bg-white rounded-[24px] w-full max-w-2xl max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+        <h3 class="text-lg font-black text-aero-dark">Политика конфиденциальности</h3>
+        <button type="button" onclick="closeLegalModal('privacy-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3 leading-relaxed">
+        <p><strong>1. Общие положения.</strong> Настоящая Политика конфиденциальности регулирует порядок сбора, хранения, обработки и защиты персональных данных пользователей сайта AERO.KG (оператор: ОсОО «Авиа-Комбитур», ИНН: 00608200310179, юр. адрес: г. Бишкек, ул. Абдрахманова, 150).</p>
+        <p><strong>2. Какие данные мы обрабатываем.</strong> При оформлении заявки на покупку авиабилета или автобусного билета пользователь добровольно предоставляет: фамилию, имя и отчество, дату рождения, серию и номер документа (паспорта), номер телефона / WhatsApp и адрес электронной почты (Email).</p>
+        <p><strong>3. Цели обработки данных.</strong> Персональные данные используются исключительно для поиска, бронирования, выписки электронных билетов, информирования об изменениях расписания или статуса рейса, а также для клиентской поддержки 24/7.</p>
+        <p><strong>4. Передача третьим лицам.</strong> Данные передаются только авиакомпаниям, автобусным перевозчикам, системам бронирования (GDS/консолидаторам) и уполномоченным государственным органам в случаях, предусмотренных законодательством Кыргызской Республики.</p>
+        <p><strong>5. Защита и права пользователя.</strong> Оператор принимает необходимые организационные и технические меры для защиты персональных данных от неправомерного доступа. Пользователь вправе запросить уточнение или удаление своих данных, обратившись по телефонам +996 (999) 00-88-42, +996 (990) 79-23-06 или в WhatsApp 24/7.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL MODAL: OFFER & REFUND ==================== -->
+  <div id="offer-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeBackdrop(event, 'offer-modal')">
+    <div class="bg-white rounded-[24px] w-full max-w-2xl max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+        <h3 class="text-lg font-black text-aero-dark">Условия, возврат и публичная оферта</h3>
+        <button type="button" onclick="closeLegalModal('offer-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3 leading-relaxed">
+        <p><strong>1. Предмет оферты.</strong> ОсОО «Авиа-Комбитур» (бренд AERO.KG, юр. адрес: г. Бишкек, ул. Абдрахманова, 150) оказывает агентские услуги по подбору, бронированию и оформлению авиабилетов и междугородних автобусных перевозок для физических и юридических лиц.</p>
+        <p><strong>2. Динамические тарифы и подтверждение.</strong> Указанные в поиске цены носят информационный характер. Итоговая стоимость билета и наличие мест фиксируются в момент подтверждения бронирования менеджером и выписки маршрутной квитанции (PDF) с номером брони (PNR).</p>
+        <p><strong>3. Оплата и валюта расчётов.</strong> Расчёты на территории Кыргызской Республики производятся в сомах (KGS) через MBank, Элкарт, банковские карты VISA / Mastercard или наличными в офисах продаж (ул. Ахунбаева, 195 и ул. Абдрахманова, 150).</p>
+        <p><strong>4. Добровольный обмен и возврат.</strong> Обмен и возврат билетов выполняются строго до вылета/отправления рейса согласно правилам выбранного тарифа перевозчика. При возврате могут удерживаться штрафы авиакомпании/перевозчика и невозвратные сервисные сборы агентства.</p>
+        <p><strong>5. Вынужденный возврат.</strong> В случае отмены или существенной задержки рейса по вине перевозчика возврат денежных средств осуществляется тем же способом оплаты в сроки, установленные правилами перевозчика и банка.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CERTIFICATE LIGHTBOX MODAL ==================== -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeBackdrop(event, 'cert-modal')">
+    <div class="relative max-w-3xl w-full flex flex-col items-center">
+      <button type="button" onclick="closeLegalModal('cert-modal')" class="self-end mb-2.5 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">Закрыть ✕</button>
+      <img id="cert-modal-img" src="" alt="" class="max-h-[82vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl bg-white" />
+      <div id="cert-modal-caption" class="mt-3 text-xs sm:text-sm font-bold text-slate-200 text-center"></div>
+    </div>
+  </div>
 
   <!-- ==================== TWO-STEP BOOKING MODAL ==================== -->
   <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1023,19 +1100,19 @@
     };
     const AIRPORT_NAMES = {
       MOW: 'Москва', DME: 'Домодедово', SVO: 'Шереметьево', VKO: 'Внуково', ZIA: 'Жуковский',
-      FRU: 'Манас', BSZ: 'Манас', BZS: 'Манас', OSS: 'Ош',
+      FRU: 'Манас', BZS: 'Манас', OSS: 'Ош',
       LED: 'Пулково', IST: 'Стамбул', SAW: 'Сабиха Гёкчен', DXB: 'Дубай', OVB: 'Толмачёво'
     };
     const BUS_STATIONS = {
       MOW: 'Автовокзал «Котельники», Новорязанское шоссе 3 • 19:00',
       LED: 'Автовокзал №2, Набережная Обводного канала 36 • 20:00',
-      BSZ: 'г. Бишкек, ул. Алма-Атинская 1/1 • 18:00'
+      BZS: 'г. Бишкек, ул. Алма-Атинская 1/1 • 18:00'
     };
     const BUS_PRICES = {
-      'MOW-BSZ': { standard: 8000, sleeper: 12000, from: 'Москва', to: 'Бишкек', station: BUS_STATIONS.MOW },
-      'BSZ-MOW': { standard: 8000, sleeper: 12000, from: 'Бишкек', to: 'Москва', station: BUS_STATIONS.BSZ },
-      'LED-BSZ': { standard: 10000, sleeper: 14000, from: 'Санкт-Петербург', to: 'Бишкек', station: BUS_STATIONS.LED },
-      'BSZ-LED': { standard: 10000, sleeper: 14000, from: 'Бишкек', to: 'Санкт-Петербург', station: BUS_STATIONS.BSZ }
+      'MOW-BZS': { standard: 8000, sleeper: 12000, from: 'Москва', to: 'Бишкек', station: BUS_STATIONS.MOW },
+      'BZS-MOW': { standard: 8000, sleeper: 12000, from: 'Бишкек', to: 'Москва', station: BUS_STATIONS.BZS },
+      'LED-BZS': { standard: 10000, sleeper: 14000, from: 'Санкт-Петербург', to: 'Бишкек', station: BUS_STATIONS.LED },
+      'BZS-LED': { standard: 10000, sleeper: 14000, from: 'Бишкек', to: 'Санкт-Петербург', station: BUS_STATIONS.BZS }
     };
 
     let tripType = 'oneway';
@@ -1043,23 +1120,34 @@
     let passengerDraft = null;
     const paxState = { adults: 1, children: 0, infants: 0 };
 
-    function toggleSectionsDropdown(e) {
-      if (e) e.stopPropagation();
-      const menu = document.getElementById('sections-dropdown-menu');
-      const btn = document.getElementById('sections-dropdown-btn');
-      const arrow = document.getElementById('sections-dropdown-arrow');
-      if (!menu) return;
-      const isHidden = menu.classList.toggle('hidden');
-      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
-      if (arrow) arrow.classList.toggle('rotate-180', !isHidden);
+    // Модальные окна (Политика конфиденциальности, Оферта, Сертификаты)
+    function openLegalModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
-    function closeSectionsDropdown() {
-      const menu = document.getElementById('sections-dropdown-menu');
-      const btn = document.getElementById('sections-dropdown-btn');
-      const arrow = document.getElementById('sections-dropdown-arrow');
-      if (menu) menu.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-      if (arrow) arrow.classList.remove('rotate-180');
+    function closeLegalModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      const anyOpen = ['privacy-modal', 'offer-modal', 'cert-modal'].some((modalId) => {
+        const m = document.getElementById(modalId);
+        return m && !m.classList.contains('hidden');
+      });
+      if (!anyOpen) document.body.style.overflow = '';
+    }
+    function closeBackdrop(e, id) {
+      if (e.target.id === id) closeLegalModal(id);
+    }
+    function openCertModal(src, caption) {
+      const img = document.getElementById('cert-modal-img');
+      const cap = document.getElementById('cert-modal-caption');
+      if (!img) return;
+      img.src = src;
+      img.alt = caption || 'Сертификат';
+      if (cap) cap.textContent = caption || '';
+      openLegalModal('cert-modal');
     }
 
     function toggleHeaderMenu(e) {
@@ -1080,22 +1168,6 @@
       if (btn) btn.setAttribute('aria-expanded', 'false');
       if (chevron) chevron.classList.remove('rotate-180');
     }
-    document.addEventListener('click', (e) => {
-      const sectionsWrap = document.getElementById('sections-dropdown-wrap');
-      if (sectionsWrap && !sectionsWrap.contains(e.target)) closeSectionsDropdown();
-      const menuWrap = document.getElementById('header-menu-wrap');
-      if (menuWrap && !menuWrap.contains(e.target)) closeHeaderMenu();
-      const wrap = document.getElementById('pax-picker-wrap');
-      if (wrap && !wrap.contains(e.target)) closePaxDropdown();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeSectionsDropdown();
-        closeHeaderMenu();
-        closePaxDropdown();
-      }
-    });
-
     function togglePaxDropdown(e) {
       if (e) e.stopPropagation();
       document.getElementById('pax-dropdown').classList.toggle('hidden');
@@ -1104,26 +1176,18 @@
       document.getElementById('pax-dropdown').classList.add('hidden');
     }
 
-    function toggleHeaderMenu(e) {
-      if (e) e.stopPropagation();
-      const dropdown = document.getElementById('header-menu-dropdown');
-      const chevron = document.getElementById('header-menu-chevron');
-      const isHidden = dropdown.classList.contains('hidden');
-      dropdown.classList.toggle('hidden', !isHidden);
-      if (chevron) chevron.classList.toggle('rotate-180', isHidden);
-    }
-    function closeHeaderMenu() {
-      const dropdown = document.getElementById('header-menu-dropdown');
-      const chevron = document.getElementById('header-menu-chevron');
-      if (dropdown) dropdown.classList.add('hidden');
-      if (chevron) chevron.classList.remove('rotate-180');
-    }
-
     document.addEventListener('click', (e) => {
-      const wrap = document.getElementById('pax-picker-wrap');
-      if (wrap && !wrap.contains(e.target)) closePaxDropdown();
       const menuWrap = document.getElementById('header-menu-wrap');
       if (menuWrap && !menuWrap.contains(e.target)) closeHeaderMenu();
+      const wrap = document.getElementById('pax-picker-wrap');
+      if (wrap && !wrap.contains(e.target)) closePaxDropdown();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHeaderMenu();
+        closePaxDropdown();
+        ['privacy-modal', 'offer-modal', 'cert-modal'].forEach(closeLegalModal);
+      }
     });
 
     function getPaxDetailText() {
@@ -1152,23 +1216,6 @@
       if (paxState.children > 0) summaryParts.push(`${paxState.children} дет.`);
       if (paxState.infants > 0) summaryParts.push(`${paxState.infants} мл.`);
       document.getElementById('pax-summary-label').textContent = summaryParts.join(', ');
-    }
-
-    function handleAirlineLogoError(img) {
-      const step = Number(img.dataset.fallbackStep || '0');
-      const base = (img.dataset.base || '').replace(/\.(png|svg|webp)$/i, '');
-      if (base && step === 0) {
-        img.dataset.fallbackStep = '1';
-        img.src = `${base}.svg`;
-        return;
-      }
-      if (base && step === 1) {
-        img.dataset.fallbackStep = '2';
-        img.src = `${base}.webp`;
-        return;
-      }
-      img.style.display = 'none';
-      if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
     }
 
     const defaultDate = new Date();
@@ -1275,7 +1322,6 @@
             : `<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-aero-dark to-aero-blue text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">${airlineCode || '✈'}</div>`;
           return `
             <div class="group relative rounded-3xl border border-slate-200/90 bg-white shadow-sm hover:shadow-xl hover:border-slate-300 transition-all overflow-hidden flex flex-col lg:flex-row">
-              <!-- Левая основная часть талона -->
               <div class="flex-1 p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div class="flex items-center gap-3">
@@ -1293,7 +1339,6 @@
                   </div>
                 </div>
 
-                <!-- Маршрут с пунктирной линией и самолётом -->
                 <div class="flex items-center justify-between gap-2 sm:gap-5">
                   <div class="min-w-[62px] sm:min-w-[84px] shrink-0">
                     <div class="text-lg sm:text-2xl font-black text-aero-dark leading-none">${depTime}</div>
@@ -1321,7 +1366,6 @@
                 </div>
               </div>
 
-              <!-- Правая отрывная часть с ценой -->
               <div class="lg:w-56 bg-slate-50/90 border-t lg:border-t-0 lg:border-l border-dashed border-slate-300 p-4 sm:p-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3">
                 <div class="text-left lg:text-right">
                   <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${paxDetails}</div>
@@ -1342,7 +1386,7 @@
       }
     });
 
-    // Поиск автобусов строго по выбранной дате (без автопоказа при загрузке)
+    // Поиск автобусов строго по выбранной дате
     function renderBusResults() {
       const route = BUS_PRICES[document.getElementById('bus-route').value];
       const seatKey = document.getElementById('bus-seat').value;
