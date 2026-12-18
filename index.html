@@ -1026,14 +1026,28 @@
           const destName = AIRPORT_NAMES[destCode] || destCode;
           const depDate = (item.departure_at || departureAt).slice(0, 10);
           const depTime = (item.departure_at || '').length >= 16 ? item.departure_at.slice(11, 16) : '—:—';
+          let arrTime = '—:—';
+          let arrDayBadge = '';
+          if (item.departure_at && item.duration && item.departure_at.length >= 16) {
+            const depDt = new Date(item.departure_at.slice(0, 16).replace('T', ' '));
+            if (!Number.isNaN(depDt.getTime())) {
+              const arrDt = new Date(depDt.getTime() + Number(item.duration) * 60000);
+              const hh = String(arrDt.getHours()).padStart(2, '0');
+              const mm = String(arrDt.getMinutes()).padStart(2, '0');
+              arrTime = `${hh}:${mm}`;
+              const dayDiff = Math.floor((new Date(arrDt.getFullYear(), arrDt.getMonth(), arrDt.getDate()) - new Date(depDt.getFullYear(), depDt.getMonth(), depDt.getDate())) / 86400000);
+              if (dayDiff > 0) arrDayBadge = `<sup class="text-[10px] font-bold text-amber-600 ml-0.5">+${dayDiff}</sup>`;
+            }
+          }
           const isDirect = item.transfers === 0;
           const transfers = isDirect ? 'Прямой рейс' : `Пересадок: ${item.transfers}`;
-          const totalPrice = (item.price || 0) * pax;
+          const baseTotalPrice = (item.price || 0) * pax;
+          const totalPrice = Math.round(baseTotalPrice * 0.9);
           const paxDetails = getPaxDetailText();
           const payload = encodeURIComponent(JSON.stringify({
             title: `${origName} (${origCode}) → ${destName} (${destCode})`,
-            meta: `${airline} (${flightNum}) • ${depDate} ${depTime}${returnAt ? ' / обратно: ' + returnAt : ''} • ${transfers} • ${paxDetails}`,
-            price: `${formatPrice(totalPrice)} KGS`
+            meta: `${airline} (${flightNum}) • ${depDate} ${depTime}${returnAt ? ' / обратно: ' + returnAt : ''} • ${transfers} • ${paxDetails} • Скидка 10%`,
+            price: `${formatPrice(totalPrice)} KGS (вместо ${formatPrice(baseTotalPrice)} KGS)`
           }));
           const logoBlock = logoSrc
             ? `<div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-sm">
@@ -1082,9 +1096,9 @@
                     <div class="text-[10px] font-semibold text-slate-400 mt-1">${isDirect ? 'Без пересадок' : 'Со стыковкой'}</div>
                   </div>
                   <div class="min-w-[84px] text-right">
-                    <div class="text-xl sm:text-2xl font-black text-aero-dark leading-none">${destCode}</div>
-                    <div class="text-xs font-bold text-slate-500 mt-1">${destName}</div>
-                    <div class="text-[11px] text-slate-400">Мест: ${pax}</div>
+                    <div class="text-xl sm:text-2xl font-black text-aero-dark leading-none">${arrTime}${arrDayBadge}</div>
+                    <div class="text-xs font-extrabold text-aero-blue mt-1">${destCode}</div>
+                    <div class="text-[11px] text-slate-500 truncate">${destName}</div>
                   </div>
                 </div>
               </div>
@@ -1093,7 +1107,11 @@
               <div class="lg:w-56 bg-slate-50/90 border-t lg:border-t-0 lg:border-l border-dashed border-slate-300 p-4 sm:p-5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
                 <div class="text-left lg:text-right">
                   <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${paxDetails}</div>
-                  <div class="text-2xl font-black text-aero-dark leading-tight">${formatPrice(totalPrice)} <span class="text-xs font-bold text-slate-500">KGS</span></div>
+                  <div class="flex items-center lg:justify-end gap-1.5 mt-1">
+                    <span class="text-xs font-semibold text-slate-400 line-through">${formatPrice(baseTotalPrice)} KGS</span>
+                    <span class="text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">-10%</span>
+                  </div>
+                  <div class="text-2xl font-black text-aero-dark leading-tight mt-0.5">${formatPrice(totalPrice)} <span class="text-xs font-bold text-slate-500">KGS</span></div>
                 </div>
                 <button type="button" onclick="openBooking('${payload}')" class="btn-shine lg:w-full bg-gradient-to-r from-aero-blue to-aero-sky hover:brightness-110 text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-sm transition-all whitespace-nowrap">
                   Оформить билет →
