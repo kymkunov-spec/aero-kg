@@ -1,27 +1,23 @@
+const CACHE_NAME = 'samolyot-kg-v5';
 
-{
-"name": "SAMOLYOT.KG — Авиабилеты и автобусы",
-"short_name": "SAMOLYOT.KG",
-"description": "Поиск и бронирование авиабилетов и междугородних автобусных рейсов из Кыргызстана.",
-"start_url": "/",
-"scope": "/",
-"display": "standalone",
-"orientation": "portrait-primary",
-"background_color": "#0a1628",
-"theme_color": "#0c4a82",
-"lang": "ru",
-"icons": [
-{
-"src": "/logo.png",
-"sizes": "192x192",
-"type": "image/png",
-"purpose": "any"
-},
-{
-"src": "/logo.png",
-"sizes": "512x512",
-"type": "image/png",
-"purpose": "maskable"
-}
-]
-}
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match('/index.html'))
+    );
+  }
+});
