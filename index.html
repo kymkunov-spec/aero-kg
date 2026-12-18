@@ -1088,8 +1088,17 @@
         const params = new URLSearchParams({ origin, destination, departure_at: departureAt, currency: 'kgs' });
         if (returnAt) params.set('return_at', returnAt);
         const res = await fetch(`/api/search?${params.toString()}`);
-        const data = await res.json();
-        if (!res.ok || !data.results || !data.results.length) {
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`API вернул не JSON (HTTP ${res.status})`);
+        }
+        if (!res.ok) {
+          throw new Error(data.error || data.details || `Ошибка сервера (HTTP ${res.status})`);
+        }
+        if (!data.results || !data.results.length) {
           countEl.textContent = '0 рейсов';
           box.innerHTML = '<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">На выбранную дату рейсов не найдено.</div>';
           wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1210,8 +1219,9 @@
             </div>`;
         }).join('');
         wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch {
-        box.innerHTML = '<div class="p-6 rounded-2xl bg-red-50 text-center text-sm text-red-700">Ошибка загрузки рейсов.</div>';
+      } catch (err) {
+        countEl.textContent = 'Ошибка';
+        box.innerHTML = `<div class="p-6 rounded-2xl bg-red-50 border border-red-200 text-center text-sm text-red-700">Ошибка загрузки рейсов: <b>${(err && err.message) ? err.message : 'неизвестная ошибка'}</b></div>`;
       }
     });
 
