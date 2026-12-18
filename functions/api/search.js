@@ -67,46 +67,43 @@ export async function onRequest(context) {
     }
 
     const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
-    const isMoscow = (code) => code === 'MOW' || code === 'DME' || code === 'SVO' || code === 'VKO' || code === 'ZIA';
 
-    // Опрашиваем все аэропорты Москвы и оба рабочих кода Бишкека
+    // Если выбран конкретный аэропорт (DME, SVO, VKO, ZIA) — ищем СТРОГО его.
+    // Все аэропорты Москвы опрашиваем только если выбрано MOW («все аэропорты»).
     const originCandidates = isBishkek(origin)
       ? ['FRU', 'BSZ']
-      : isMoscow(origin)
+      : origin === 'MOW'
         ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
         : [origin];
 
     const destCandidates = isBishkek(rawDest)
       ? ['FRU', 'BSZ']
-      : isMoscow(rawDest)
+      : rawDest === 'MOW'
         ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
         : [rawDest];
 
-    // Формируем задачи на точную дату: отдельно прямые и отдельно с пересадками
+    // Формируем задачи на точную дату: отдельно прямые (с разными сортировками) и отдельно с пересадками
     const tasks = [];
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
-        tasks.push(() => fetchPrices(orig, dest, departureAt, 100, true, 'price'));
-        tasks.push(() => fetchPrices(orig, dest, departureAt, 100, false, 'price'));
+        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'price'));
+        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'route'));
+        tasks.push(fetchPrices(orig, dest, departureAt, 100, false, 'price'));
       }
     }
 
-    // Выполняем запросы небольшими группами по 6, чтобы не ловить 429 Too Many Requests
-    let allResults = [];
-    const CHUNK_SIZE = 6;
-    for (let i = 0; i < tasks.length; i += CHUNK_SIZE) {
-      const chunk = tasks.slice(i, i + CHUNK_SIZE).map((fn) => fn());
-      const batches = await Promise.all(chunk);
-      for (const batch of batches) {
-        if (batch.length > 0) allResults.push(...batch);
-      }
-    }
+    // Выполняем все запросы сразу параллельно
+    const batches = await Promise.all(tasks);
+    const allResults = batches.flat();
 
     // Строго оставляем только выбранную дату вылета (и возврата, если указан)
+    // и только выбранный аэропорт (если не выбран MOW и не Бишкек)
     const exactDateFiltered = allResults.filter((item) => {
       const depOk = !departureAt || (item.departure_at || '').startsWith(departureAt);
       const retOk = !returnAt || !item.return_at || item.return_at.startsWith(returnAt);
-      return depOk && retOk;
+      const origOk = isBishkek(origin) || origin === 'MOW' || !item.origin_airport || item.origin_airport === origin;
+      const destOk = isBishkek(rawDest) || rawDest === 'MOW' || !item.destination_airport || item.destination_airport === rawDest;
+      return depOk && retOk && origOk && destOk;
     });
 
     // Убираем только полные дубликаты
