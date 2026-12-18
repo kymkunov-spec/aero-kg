@@ -66,19 +66,6 @@ export async function onRequest(context) {
       return Array.isArray(json.data) ? json.data : [];
     }
 
-    // Собираем все возможные коды для Бишкека: FRU (старый), BSZ (новый официальный), BZS (резервный)
-    const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
-    const isMoscow = (code) => code === 'MOW';
-
-    const originCandidates = isBishkek(origin)
-      ? ['FRU', 'BSZ', 'BZS']
-      : isMoscow(origin)
-      ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
-      : [origin];
-
-    const destCandidates = isBishkek(rawDest)
-      ? ['FRU', 'BSZ', 'BZS']
-      : isMoscow(rawDest)
     // Используем только основные коды (MOW / FRU / BSZ), чтобы не упираться в лимит запросов API (429)
     const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
 
