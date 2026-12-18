@@ -76,15 +76,12 @@ export async function onRequest(context) {
     let usedOrigin = origin;
     let usedDest = rawDest;
     // Делаем компактный набор параллельных запросов без превышения лимитов Cloudflare и Travelpayouts
-    const monthParam = departureAt ? departureAt.slice(0, 7) : '';
     const tasks = [];
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
         tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'price'));
+        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'route'));
         tasks.push(fetchPrices(orig, dest, departureAt, 100, false, 'price'));
-        if (monthParam) {
-          tasks.push(fetchPrices(orig, dest, monthParam, 100, true, 'price'));
-        }
       }
     }
 
@@ -95,29 +92,16 @@ export async function onRequest(context) {
       }
     }
 
-    // Сначала фильтруем по выбранной дате вылета (и возврата, если указан)
+    // Строго оставляем только выбранную дату вылета (и возврата, если указан)
     const exactDateFiltered = allResults.filter((item) => {
       const depOk = !departureAt || (item.departure_at || '').startsWith(departureAt);
       const retOk = !returnAt || !item.return_at || item.return_at.startsWith(returnAt);
       return depOk && retOk;
     });
 
-    // Если на точную дату в кэше API нашёлся только 1 рейс (или 0),
-    // добираем варианты за тот же месяц, чтобы пользователь видел выбор
-    let workingResults = exactDateFiltered;
-    let usedFallbackMonth = false;
-    if (departureAt && workingResults.length <= 1) {
-      const monthPrefix = departureAt.slice(0, 7);
-      const monthFiltered = allResults.filter((item) => (item.departure_at || '').startsWith(monthPrefix));
-      if (monthFiltered.length > workingResults.length) {
-        workingResults = monthFiltered;
-        usedFallbackMonth = true;
-      }
-    }
-
     // Убираем только полные дубликаты
     const seen = new Set();
-    const combined = workingResults.filter((item) => {
+    const combined = exactDateFiltered.filter((item) => {
       const key = `${item.airline || ''}_${item.flight_number || ''}_${(item.departure_at || '').slice(0, 16)}_${item.origin_airport || ''}_${item.destination_airport || ''}_${item.price}_${item.transfers}`;
       if (seen.has(key)) return false;
       seen.add(key);
@@ -129,15 +113,12 @@ export async function onRequest(context) {
       usedDest = combined[0].destination_airport || rawDest;
     }
 
-    // Сортируем: сначала точная дата, затем прямые рейсы, затем по возрастанию цены
+    // Сортируем: строго сначала все прямые рейсы, затем с пересадками, внутри групп — по цене
     combined.sort((a, b) => {
-      const aExact = departureAt && (a.departure_at || '').startsWith(departureAt) ? 0 : 1;
-      const bExact = departureAt && (b.departure_at || '').startsWith(departureAt) ? 0 : 1;
-      if (aExact !== bExact) return aExact - bExact;
-      const aDirect = a.transfers === 0 ? 0 : 1;
-      const bDirect = b.transfers === 0 ? 0 : 1;
+      const aDirect = Number(a.transfers) === 0 ? 0 : 1;
+      const bDirect = Number(b.transfers) === 0 ? 0 : 1;
       if (aDirect !== bDirect) return aDirect - bDirect;
-      return (a.price || 0) - (b.price || 0);
+      return (Number(a.price) || 0) - (Number(b.price) || 0);
     });
 
     return new Response(
@@ -146,7 +127,7 @@ export async function onRequest(context) {
         origin: usedOrigin,
         destination: usedDest,
         currency: currency.toUpperCase(),
-        fallback_month: usedFallbackMonth,
+        fallback_month: false,
         results: combined.slice(0, 100)
       }),
       { status: 200, headers }
