@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAMOLYOT.KG — Авиабилеты и автобусные туры</title>
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0c4a82" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SAMOLYOT.KG" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -107,7 +108,7 @@
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <a href="#" class="group flex items-center gap-2 sm:gap-3 shrink-0">
           <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
-            <img src="logo.png" alt="SAMOLYOT.KG" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-aero-dark','via-aero-blue','to-aero-sky'); this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/logo.png" alt="SAMOLYOT.KG" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-aero-dark','via-aero-blue','to-aero-sky'); this.nextElementSibling.classList.remove('hidden');" />
             <svg class="hidden w-5 h-5 text-white -rotate-45" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/>
             </svg>
@@ -131,18 +132,11 @@
 
           <div id="header-menu-dropdown" class="hidden fixed sm:absolute left-3 right-3 sm:left-0 sm:right-auto top-16 sm:top-[calc(100%+10px)] sm:w-64 max-h-[75vh] overflow-y-auto bg-white rounded-2xl border border-sky-100 shadow-2xl p-2 z-50">
             <a href="#flights" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-sky-50 hover:text-aero-blue transition-colors">
-              <span class="inline-flex items-center gap-2">
-                <svg class="w-3.5 h-3.5 text-aero-sky -rotate-45" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg>
-                <span>Авиабилеты</span>
-              </span>
+              <span>Авиабилеты</span>
               <span class="text-xs text-sky-400">→</span>
             </a>
             <a href="#buses" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-sky-50 hover:text-aero-blue transition-colors">
               <span>Автобусы</span>
-              <span class="text-xs text-slate-400">→</span>
-            </a>
-            <a href="#routes" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-aero-blue transition-colors">
-              <span>Популярные рейсы</span>
               <span class="text-xs text-slate-400">→</span>
             </a>
             <a href="#gallery" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-aero-blue transition-colors">
@@ -159,7 +153,7 @@
             </a>
             <div class="my-1.5 border-t border-slate-100"></div>
             <a href="#contacts" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-aero-blue transition-colors">
-              <span>Контакты и офисы</span>
+              <span>Контакты и офис</span>
               <span class="text-xs text-slate-400">→</span>
             </a>
             <a href="https://wa.me/996999008842" target="_blank" rel="noopener" onclick="closeHeaderMenu()" class="mt-1 flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold transition-colors">
@@ -171,15 +165,21 @@
 
       <div class="hidden lg:flex items-center gap-3 text-xs font-bold text-slate-600">
         <a href="tel:+996999008842" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-aero-dark transition-colors">+996 (999) 00-88-42</a>
-        <a href="#offices" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 transition-colors">Офисы в Бишкеке</a>
+        <a href="#offices" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 transition-colors">Офис в Бишкеке</a>
       </div>
 
-      <a href="https://wa.me/996999008842" target="_blank" rel="noopener"
-         class="btn-shine inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">
-        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-        <span class="hidden sm:inline">WhatsApp 24/7</span>
-        <span class="sm:hidden">WA</span>
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://wa.me/996999008842" target="_blank" rel="noopener"
+           class="btn-shine inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span class="hidden sm:inline">WhatsApp 24/7</span>
+          <span class="sm:hidden">WA</span>
+        </a>
+        <button type="button" id="pwa-install-btn" onclick="installPwaApp()"
+                class="hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-aero-blue hover:bg-aero-sky text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">
+          <span>Скачать</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -288,7 +288,6 @@
             </button>
             <input type="hidden" id="flight-pax" value="1" />
 
-            <!-- Выпадающая панель -->
             <div id="pax-dropdown" class="hidden absolute right-0 top-[calc(100%+8px)] w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-30 space-y-3.5">
               <div class="flex items-center justify-between gap-3">
                 <div>
@@ -418,70 +417,6 @@
             <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SkyFru</span>
           </div>
         </div>
-
-        <!-- Дубликат для бесшовной прокрутки -->
-        <div class="flex items-center gap-3 sm:gap-4" aria-hidden="true">
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/aeroflot.png" data-base="airlines/aeroflot.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">SU</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Аэрофлот</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/ural.png" data-base="airlines/ural.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">U6</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Уральские авиалинии</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/s7.png" data-base="airlines/s7.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">S7</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">S7 Airlines</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/pobeda.png" data-base="airlines/pobeda.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">DP</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Победа</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/scat.png" data-base="airlines/scat.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">DV</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SCAT Airlines</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/nordwind.png" data-base="airlines/nordwind.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">N4</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Nordwind</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/aviatraffic.png" data-base="airlines/aviatraffic.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">YK</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Avia Traffic</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/turkish.png" data-base="airlines/turkish.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">TK</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Turkish Airlines</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/pegasus.png" data-base="airlines/pegasus.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">PC</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Pegasus Airlines</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/flydubai.png" data-base="airlines/flydubai.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">FZ</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">flydubai</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/aeronomad.png" data-base="airlines/aeronomad.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">KA</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
-          </div>
-          <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/SkyFru.png" data-base="airlines/SkyFru.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
-            <span class="hidden text-xs font-black text-aero-blue">SF</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SkyFru</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -562,55 +497,8 @@
     </div>
   </section>
 
-  <!-- ==================== HOW TO BUY & PAYMENT STRIP ==================== -->
-  <section id="how-to-buy" class="py-12 sm:py-16 bg-[#f4f7fb] border-t border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-8">
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-aero-dark">Как купить билет</h2>
-        <p class="text-sm text-slate-500 mt-2">Покупка занимает несколько минут — помощь менеджера доступна на каждом шаге.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm flex items-start gap-4">
-          <span class="w-9 h-9 rounded-full bg-aero-blue text-white text-sm font-black flex items-center justify-center shrink-0">1</span>
-          <div><h3 class="text-base font-extrabold text-aero-dark">Найдите рейс</h3><p class="text-xs sm:text-sm text-slate-600 mt-1">Укажите города, даты и пассажиров — покажем все доступные варианты.</p></div>
-        </div>
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm flex items-start gap-4">
-          <span class="w-9 h-9 rounded-full bg-aero-blue text-white text-sm font-black flex items-center justify-center shrink-0">2</span>
-          <div><h3 class="text-base font-extrabold text-aero-dark">Оформите бронь</h3><p class="text-xs sm:text-sm text-slate-600 mt-1">Введите данные пассажиров и перейдите к выбору способа оплаты.</p></div>
-        </div>
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm flex items-start gap-4">
-          <span class="w-9 h-9 rounded-full bg-aero-blue text-white text-sm font-black flex items-center justify-center shrink-0">3</span>
-          <div><h3 class="text-base font-extrabold text-aero-dark">Оплатите удобным способом</h3><p class="text-xs sm:text-sm text-slate-600 mt-1">После оплаты маршрутная квитанция (PDF) придёт на email и в WhatsApp.</p></div>
-        </div>
-      </div>
-
-      <div class="mt-5 bg-white rounded-2xl border border-slate-200/80 px-5 py-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="text-xs font-extrabold text-aero-dark mr-1">Способы оплаты:</span>
-          <div class="h-10 px-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center"><span class="font-black italic text-[#1A1F71] text-sm tracking-tight">VISA</span></div>
-          <div class="h-10 px-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-1.5">
-            <span class="inline-flex"><span class="w-4 h-4 rounded-full bg-[#EB001B]"></span><span class="w-4 h-4 -ml-2 rounded-full bg-[#F79E1B]/90"></span></span>
-            <span class="text-[11px] font-extrabold text-slate-700 hidden sm:inline">Mastercard</span>
-          </div>
-          <div class="h-10 px-3 rounded-xl bg-white border border-slate-200/80 flex items-center gap-1.5">
-            <img src="mbank.jfif" alt="MBank" class="h-6 w-6 rounded object-contain" onerror="this.style.display='none'" />
-            <span class="text-xs font-black text-emerald-800">MBank</span>
-          </div>
-          <div class="h-10 px-3 rounded-xl bg-white border border-slate-200/80 flex items-center gap-1.5">
-            <img src="elkart.png" alt="Элкарт" class="h-6 w-auto object-contain" onerror="this.style.display='none'" />
-            <span class="text-xs font-black text-sky-700">Элкарт</span>
-          </div>
-          <div class="h-10 px-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-1.5 text-slate-700">
-            <span class="text-xs font-bold">Наличные в офисе</span>
-          </div>
-        </div>
-        <span class="text-xs font-semibold text-slate-400">Без скрытых комиссий</span>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== OFFICES ==================== -->
-  <section id="offices" class="py-12 sm:py-16 bg-white border-t border-slate-200/70">
+  <section id="offices" class="py-12 sm:py-16 bg-[#f4f7fb] border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl mb-8">
         <h2 class="text-2xl sm:text-4xl font-extrabold text-aero-dark">Наш офис</h2>
@@ -625,7 +513,7 @@
           </div>
           <a href="https://wa.me/996999008842" target="_blank" rel="noopener" class="text-xs font-bold text-amber-300 hover:underline">Написать в WhatsApp →</a>
         </div>
-        <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 flex flex-col justify-between gap-4">
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 flex flex-col justify-between gap-4">
           <div>
             <h3 class="text-base font-extrabold text-aero-dark">Офис в Бишкеке</h3>
             <p class="text-sm text-slate-600 mt-1.5">г. Бишкек, ул. Юнусалиева, 177/2</p>
@@ -638,32 +526,20 @@
   </section>
 
   <!-- ==================== AWARDS & CERTIFICATES ==================== -->
-  <section id="certificates" class="py-12 sm:py-16 bg-[#f4f7fb] border-t border-slate-200/70">
+  <section id="certificates" class="py-12 sm:py-16 bg-white border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-aero-blue bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">Официальная авиакасса</span>
         <h2 class="text-2xl sm:text-4xl font-black text-aero-dark mt-3">Награды и сертификаты</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-2">Нажмите на сертификат, чтобы открыть его крупно для чтения.</p>
       </div>
       <div class="max-w-2xl mx-auto grid grid-cols-1 gap-5">
-        <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-center">
-          <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
-            <img src="cert-1.jpg" alt="Сертификат 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/450x600/0b192c/ffffff?text=Сертификат+1';" />
-            <span class="sr-only">Увеличить сертификат аккредитации</span>
+        <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-slate-50 shadow-sm flex flex-col sm:flex-row items-center">
+          <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in">
+            <img src="cert-1.jpg" alt="Сертификат 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/450x600/0b192c/ffffff?text=Сертификат+1';" />
           </button>
-          <figcaption class="p-5 flex-1 flex flex-col items-center sm:items-start justify-center gap-3 text-center sm:text-left">
+          <figcaption class="p-5 flex-1 text-center sm:text-left">
             <div class="text-lg font-black text-aero-dark">Сертификат аккредитации</div>
-            <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-aero-blue text-xs font-bold border border-blue-200/80 transition-colors">Открыть для просмотра →</button>
-          </figcaption>
-        </figure>
-        <figure class="group overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-center">
-          <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия и награды')" class="w-full sm:w-44 aspect-[3/4] shrink-0 overflow-hidden bg-slate-100 cursor-zoom-in relative">
-            <img src="cert-2.jpg" alt="Сертификат 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/450x600/0f4c81/ffffff?text=Сертификат+2';" />
-            <span class="sr-only">Увеличить лицензию и награды</span>
-          </button>
-          <figcaption class="p-5 flex-1 flex flex-col items-center sm:items-start justify-center gap-3 text-center sm:text-left">
-            <div class="text-lg font-black text-aero-dark">Лицензия и награды</div>
-            <button type="button" onclick="openCertModal('cert-2.jpg', 'Лицензия и награды')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-aero-blue text-xs font-bold border border-blue-200/80 transition-colors">Открыть для просмотра →</button>
+            <button type="button" onclick="openCertModal('cert-1.jpg', 'Сертификат аккредитации')" class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 text-aero-blue text-xs font-bold border border-blue-200/80">Открыть для просмотра →</button>
           </figcaption>
         </figure>
       </div>
@@ -671,52 +547,25 @@
   </section>
 
   <!-- ==================== FAQ ==================== -->
-  <section id="faq" class="py-12 sm:py-16 bg-white border-t border-slate-200/70">
+  <section id="faq" class="py-12 sm:py-16 bg-[#f4f7fb] border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-aero-blue bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">Полезная информация</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-aero-dark mt-3">Частые вопросы</h2>
-        <p class="text-sm text-slate-500 mt-2">Официальные разъяснения по покупке, оплате, багажу и возврату билетов.</p>
+        <h2 class="text-2xl sm:text-4xl font-black text-aero-dark">Частые вопросы</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-5 hover:border-slate-300 transition-colors">
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5">
           <summary class="flex items-center justify-between gap-3 font-bold text-sm text-aero-dark cursor-pointer list-none">
             <span>Как и когда я получу свой электронный билет?</span>
             <svg class="w-5 h-5 text-aero-blue shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70 leading-relaxed">После подтверждения оплаты маршрутная квитанция (PDF) с официальным номером брони (PNR) поступает на ваш Email и дублируется в WhatsApp. Для регистрации в аэропорту достаточно предъявить паспорт.</p>
+          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70">После оплаты маршрутная квитанция (PDF) приходит на Email и в WhatsApp.</p>
         </details>
-
-        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-5 hover:border-slate-300 transition-colors">
-          <summary class="flex items-center justify-between gap-3 font-bold text-sm text-aero-dark cursor-pointer list-none">
-            <span>Каков порядок обмена или возврата авиабилета?</span>
-            <svg class="w-5 h-5 text-aero-blue shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70 leading-relaxed">Добровольный обмен и возврат выполняются строго до вылета рейса по правилам выбранного тарифа авиакомпании. При вынужденном возврате (отмена или задержка рейса перевозчиком) сумма возвращается в полном объёме.</p>
-        </details>
-
-        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-5 hover:border-slate-300 transition-colors">
-          <summary class="flex items-center justify-between gap-3 font-bold text-sm text-aero-dark cursor-pointer list-none">
-            <span>Что входит в норму багажа и ручной клади?</span>
-            <svg class="w-5 h-5 text-aero-blue shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70 leading-relaxed">Норма багажа зависит от тарифа: «Без багажа» включает только ручную кладь (обычно 5–10 кг), а тариф «Стандарт» — ручную кладь и сдаваемый багаж (20–23 кг). Менеджер обязательно уточнит норму перед оплатой.</p>
-        </details>
-
-        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-5 hover:border-slate-300 transition-colors">
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5">
           <summary class="flex items-center justify-between gap-3 font-bold text-sm text-aero-dark cursor-pointer list-none">
             <span>Какими способами можно оплатить билет?</span>
             <svg class="w-5 h-5 text-aero-blue shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70 leading-relaxed">Принимаем переводы через MBank и Элкарт, банковские карты VISA / Mastercard, а также наличные в нашем офисе в Бишкеке (ул. Юнусалиева, 177/2) без скрытых комиссий.</p>
-        </details>
-
-        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-5 hover:border-slate-300 transition-colors">
-          <summary class="flex items-center justify-between gap-3 font-bold text-sm text-aero-dark cursor-pointer list-none">
-            <span>Как проходят автобусные рейсы и есть ли спальные места?</span>
-            <svg class="w-5 h-5 text-aero-blue shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70 leading-relaxed">Междугородние автобусы отправляются по средам, субботам и воскресеньям. Доступны обычные и комфортабельные спальные места по фиксированной цене: Москва ⇄ Бишкек — 8 000 / 12 000 сом, СПб ⇄ Бишкек — 10 000 / 14 000 сом.</p>
+          <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200/70">MBank, Элкарт, VISA / Mastercard и наличные в офисе (ул. Юнусалиева, 177/2).</p>
         </details>
       </div>
     </div>
@@ -734,29 +583,22 @@
             <strong class="text-slate-200">Юр. адрес:</strong> г. Бишкек, ул. Юнусалиева, 177/2
           </p>
         </div>
-
         <div class="space-y-2">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Юридические контакты и офис</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Контакты и офис</div>
           <p class="text-xs text-slate-400 leading-relaxed">
             Офис: г. Бишкек, ул. Юнусалиева, 177/2<br />
-            Тел.: <a href="tel:+996999008842" class="text-slate-200 hover:text-white">+996 (999) 00-88-42</a>, <a href="tel:+996990792306" class="text-slate-200 hover:text-white">+996 (990) 79-23-06</a><br />
+            Тел.: <a href="tel:+996999008842" class="text-slate-200 hover:text-white">+996 (999) 00-88-42</a><br />
             WhatsApp: <a href="https://wa.me/996999008842" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300">WhatsApp 24/7</a>
           </p>
         </div>
-
         <div class="space-y-2">
           <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Правовая информация</div>
-          <div class="flex flex-col items-start gap-2.5 text-xs font-bold">
-            <button type="button" onclick="openLegalModal('privacy-modal')" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 transition-colors">
-              Политика конфиденциальности
-            </button>
-            <button type="button" onclick="openLegalModal('offer-modal')" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 transition-colors">
-              Условия / возврат (Оферта)
-            </button>
+          <div class="flex flex-col items-start gap-2 text-xs font-bold">
+            <button type="button" onclick="openLegalModal('privacy-modal')" class="text-sky-400 hover:text-sky-300 underline underline-offset-4">Политика конфиденциальности</button>
+            <button type="button" onclick="openLegalModal('offer-modal')" class="text-sky-400 hover:text-sky-300 underline underline-offset-4">Условия / возврат (Оферта)</button>
           </div>
         </div>
       </div>
-
       <div class="text-xs text-slate-500 pt-6 mt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2">
         <span>© 2026 SAMOLYOT.KG / ИП «Самолёт КГ». Все права защищены.</span>
         <span>Авиабилеты и междугородние автобусные туры</span>
@@ -764,131 +606,80 @@
     </div>
   </footer>
 
-  <!-- ==================== LEGAL MODAL: PRIVACY ==================== -->
+  <!-- ==================== MODALS ==================== -->
   <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeBackdrop(event, 'privacy-modal')">
     <div class="bg-white rounded-[24px] w-full max-w-2xl max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
         <h3 class="text-lg font-black text-aero-dark">Политика конфиденциальности</h3>
-        <button type="button" onclick="closeLegalModal('privacy-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Закрыть">✕</button>
+        <button type="button" onclick="closeLegalModal('privacy-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">✕</button>
       </div>
-      <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3 leading-relaxed">
-        <p><strong>1. Общие положения.</strong> Настоящая Политика конфиденциальности регулирует порядок сбора, хранения, обработки и защиты персональных данных пользователей сайта SAMOLYOT.KG (оператор: ИП «Самолёт КГ», ИНН: 10508199901380, юр. адрес: г. Бишкек, ул. Юнусалиева, 177/2).</p>
-        <p><strong>2. Какие данные мы обрабатываем.</strong> При оформлении заявки на покупку авиабилета или автобусного билета пользователь добровольно предоставляет: фамилию, имя и отчество, дату рождения, серию и номер документа (паспорта), номер телефона / WhatsApp и адрес электронной почты (Email).</p>
-        <p><strong>3. Цели обработки данных.</strong> Персональные данные используются исключительно для поиска, бронирования, выписки электронных билетов, информирования об изменениях расписания или статуса рейса, а также для клиентской поддержки 24/7.</p>
-        <p><strong>4. Передача третьим лицам.</strong> Данные передаются только авиакомпаниям, автобусным перевозчикам, системам бронирования (GDS/консолидаторам) и уполномоченным государственным органам в случаях, предусмотренных законодательством Кыргызской Республики.</p>
-        <p><strong>5. Защита и права пользователя.</strong> Оператор принимает необходимые организационные и технические меры для защиты персональных данных от неправомерного доступа. Пользователь вправе запросить уточнение или удаление своих данных, обратившись по телефонам +996 (999) 00-88-42, +996 (990) 79-23-06 или в WhatsApp 24/7.</p>
+      <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3">
+        <p>Оператор: ИП «Самолёт КГ», ИНН: 10508199901380, юр. адрес: г. Бишкек, ул. Юнусалиева, 177/2. Персональные данные используются только для бронирования и выписки билетов.</p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LEGAL MODAL: OFFER & REFUND ==================== -->
   <div id="offer-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeBackdrop(event, 'offer-modal')">
     <div class="bg-white rounded-[24px] w-full max-w-2xl max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
         <h3 class="text-lg font-black text-aero-dark">Условия, возврат и публичная оферта</h3>
-        <button type="button" onclick="closeLegalModal('offer-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Закрыть">✕</button>
+        <button type="button" onclick="closeLegalModal('offer-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">✕</button>
       </div>
-      <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3 leading-relaxed">
-        <p><strong>1. Предмет оферты.</strong> ИП «Самолёт КГ» (бренд SAMOLYOT.KG, ИНН: 10508199901380, юр. адрес: г. Бишкек, ул. Юнусалиева, 177/2) оказывает агентские услуги по подбору, бронированию и оформлению авиабилетов и междугородних автобусных перевозок для физических и юридических лиц.</p>
-        <p><strong>2. Динамические тарифы и подтверждение.</strong> Указанные в поиске цены носят информационный характер. Итоговая стоимость билета и наличие мест фиксируются в момент подтверждения бронирования менеджером и выписки маршрутной квитанции (PDF) с номером брони (PNR).</p>
-        <p><strong>3. Оплата и валюта расчётов.</strong> Расчёты на территории Кыргызской Республики производятся в сомах (KGS) через MBank, Элкарт, банковские карты VISA / Mastercard или наличными в офисе продаж (г. Бишкек, ул. Юнусалиева, 177/2).</p>
-        <p><strong>4. Добровольный обмен и возврат.</strong> Обмен и возврат билетов выполняются строго до вылета/отправления рейса согласно правилам выбранного тарифа перевозчика. При возврате могут удерживаться штрафы авиакомпании/перевозчика и невозвратные сервисные сборы агентства.</p>
-        <p><strong>5. Вынужденный возврат.</strong> В случае отмены или существенной задержки рейса по вине перевозчика возврат денежных средств осуществляется тем же способом оплаты в сроки, установленные правилами перевозчика и банка.</p>
+      <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3">
+        <p>ИП «Самолёт КГ» (SAMOLYOT.KG, ИНН: 10508199901380) оказывает услуги по подбору и оформлению авиа- и автобусных билетов. Обмен и возврат выполняются по правилам перевозчика.</p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== CERTIFICATE LIGHTBOX MODAL ==================== -->
   <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeBackdrop(event, 'cert-modal')">
     <div class="relative max-w-3xl w-full flex flex-col items-center">
-      <button type="button" onclick="closeLegalModal('cert-modal')" class="self-end mb-2.5 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">Закрыть ✕</button>
+      <button type="button" onclick="closeLegalModal('cert-modal')" class="self-end mb-2.5 px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold">Закрыть ✕</button>
       <img id="cert-modal-img" src="" alt="" class="max-h-[82vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl bg-white" />
       <div id="cert-modal-caption" class="mt-3 text-xs sm:text-sm font-bold text-slate-200 text-center"></div>
     </div>
   </div>
 
-  <!-- ==================== TWO-STEP BOOKING MODAL ==================== -->
   <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-[24px] w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
-      <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+      <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">✕</button>
       <h3 class="text-xl font-black text-aero-dark mb-1">Оформление билета</h3>
-      <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider mt-2 mb-3">
-        <span id="step-badge-1" class="px-2.5 py-1 rounded-full bg-slate-900 text-white">1. Данные пассажира</span>
-        <span class="text-slate-300">→</span>
-        <span id="step-badge-2" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-400">2. Оплата</span>
-      </div>
-      <div id="modal-flight-summary" class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4"></div>
-
-      <!-- Шаг 1: Ввод данных -->
+      <div id="modal-flight-summary" class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3 my-4"></div>
       <form id="passenger-form" class="space-y-3">
         <div>
-          <label for="pax-name" class="block text-xs font-bold text-slate-600 mb-1">ФИО пассажира (как в паспорте)</label>
-          <input type="text" id="pax-name" required placeholder="IVANOV IVAN" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
+          <label for="pax-name" class="block text-xs font-bold text-slate-600 mb-1">ФИО пассажира</label>
+          <input type="text" id="pax-name" required placeholder="IVANOV IVAN" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none" />
         </div>
         <div>
           <label for="pax-phone" class="block text-xs font-bold text-slate-600 mb-1">Телефон / WhatsApp</label>
-          <input type="tel" id="pax-phone" required placeholder="+996 999 00 88 42" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
+          <input type="tel" id="pax-phone" required placeholder="+996 999 00 88 42" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none" />
         </div>
-        <button type="submit" class="btn-shine w-full h-12 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-lg transition-all">
-          Далее к оплате →
-        </button>
+        <button type="submit" class="btn-shine w-full h-12 rounded-xl bg-slate-900 text-white text-sm font-extrabold">Далее к оплате →</button>
       </form>
-
-      <!-- Шаг 2: Выбор способа оплаты -->
       <div id="payment-step" class="hidden space-y-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Выберите удобный способ оплаты:</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50">
             <input type="radio" name="pay-method" value="MBank" checked class="accent-slate-900" />
-            <span class="text-sm font-bold text-slate-800">MBank (перевод)</span>
+            <span class="text-sm font-bold text-slate-800">MBank</span>
           </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50">
             <input type="radio" name="pay-method" value="Элкарт" class="accent-slate-900" />
             <span class="text-sm font-bold text-slate-800">Элкарт</span>
           </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50">
             <input type="radio" name="pay-method" value="VISA / Mastercard" class="accent-slate-900" />
             <span class="text-sm font-bold text-slate-800">VISA / Mastercard</span>
           </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50">
             <input type="radio" name="pay-method" value="Наличные в офисе" class="accent-slate-900" />
             <span class="text-sm font-bold text-slate-800">Наличные в офисе</span>
           </label>
         </div>
         <div class="flex items-center gap-2.5 pt-2">
-          <button type="button" onclick="backToPassengerStep()" class="px-4 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-all">← Назад</button>
-          <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-shine flex-1 h-12 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:brightness-110 text-white text-sm font-extrabold shadow-lg transition-all">
-            Подтвердить и перейти в WhatsApp
-          </button>
+          <button type="button" onclick="backToPassengerStep()" class="px-4 h-12 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">← Назад</button>
+          <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-shine flex-1 h-12 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">Подтвердить и перейти в WhatsApp</button>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- ==================== FLOATING CONTACT WIDGET ==================== -->
-  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-    <div id="floating-contact-menu" class="hidden flex flex-col gap-2.5 w-72 bg-white rounded-3xl border border-slate-200 shadow-2xl p-4">
-      <div class="flex items-center justify-between px-1 pb-2 border-b border-slate-100">
-        <div>
-          <div class="text-sm font-black text-aero-dark">SAMOLYOT.KG Поддержка</div>
-          <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 mt-0.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span>Онлайн 24/7 • Отвечаем сразу</span>
-          </div>
-        </div>
-        <button type="button" onclick="document.getElementById('floating-contact-menu').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 text-xs font-black">✕</button>
-      </div>
-      <a href="https://wa.me/996999008842" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Написать в WhatsApp</a>
-      <a href="tel:+996999008842" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-blue-50 text-aero-blue text-xs font-bold">+996 (999) 00-88-42</a>
-      <a href="tel:+996990792306" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-800 text-xs font-bold">+996 (990) 79-23-06</a>
-    </div>
-    <button type="button" onclick="document.getElementById('floating-contact-menu').classList.toggle('hidden')"
-            class="btn-shine h-14 px-5 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold text-sm shadow-2xl ring-4 ring-emerald-500/20 flex items-center gap-2.5">
-      <div class="text-left leading-tight">
-        <div class="text-sm font-black">Связаться</div>
-        <div class="text-[10px] font-semibold text-emerald-100">Онлайн 24/7</div>
-      </div>
-    </button>
   </div>
 
   <script>
@@ -900,29 +691,16 @@
       DV: 'SCAT Airlines', KA: 'Aero Nomad Airlines', SF: 'SkyFru', R8: 'SkyFru'
     };
     const AIRLINE_LOGOS = {
-      SU: 'airlines/aeroflot.png',
-      S7: 'airlines/s7.png',
-      YK: 'airlines/aviatraffic.png',
-      TK: 'airlines/turkish.png',
-      PC: 'airlines/pegasus.png',
-      FZ: 'airlines/flydubai.png',
-      KC: 'airlines/airastana.png',
-      HY: 'airlines/uzbekistan.png',
-      K9: 'airlines/tezjet.png',
-      U6: 'airlines/ural.png',
-      UT: 'airlines/utair.png',
-      DP: 'airlines/pobeda.png',
-      N4: 'airlines/nordwind.png',
-      J9: 'airlines/jazeera.png',
-      DV: 'airlines/scat.png',
-      KA: 'airlines/aeronomad.png',
-      SF: 'airlines/SkyFru.png',
-      R8: 'airlines/SkyFru.png'
+      SU: 'airlines/aeroflot.png', S7: 'airlines/s7.png', YK: 'airlines/aviatraffic.png',
+      TK: 'airlines/turkish.png', PC: 'airlines/pegasus.png', FZ: 'airlines/flydubai.png',
+      KC: 'airlines/airastana.png', HY: 'airlines/uzbekistan.png', K9: 'airlines/tezjet.png',
+      U6: 'airlines/ural.png', UT: 'airlines/utair.png', DP: 'airlines/pobeda.png',
+      N4: 'airlines/nordwind.png', J9: 'airlines/jazeera.png', DV: 'airlines/scat.png',
+      KA: 'airlines/aeronomad.png', SF: 'airlines/SkyFru.png', R8: 'airlines/SkyFru.png'
     };
     const AIRPORT_NAMES = {
       MOW: 'Москва', DME: 'Домодедово', SVO: 'Шереметьево', VKO: 'Внуково', ZIA: 'Жуковский',
-      FRU: 'Манас', BZS: 'Манас', OSS: 'Ош',
-      LED: 'Пулково', IST: 'Стамбул', SAW: 'Сабиха Гёкчен', DXB: 'Дубай', OVB: 'Толмачёво'
+      FRU: 'Манас', BZS: 'Манас', OSS: 'Ош', LED: 'Пулково', IST: 'Стамбул', DXB: 'Дубай', OVB: 'Толмачёво'
     };
     const BUS_STATIONS = {
       MOW: 'Автовокзал «Котельники», Новорязанское шоссе 3 • 19:00',
@@ -941,33 +719,23 @@
     let passengerDraft = null;
     const paxState = { adults: 1, children: 0, infants: 0 };
 
-    // Модальные окна (Политика конфиденциальности, Оферта, Сертификаты)
     function openLegalModal(id) {
       const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      if (el) { el.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
     }
     function closeLegalModal(id) {
       const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.add('hidden');
-      const anyOpen = ['privacy-modal', 'offer-modal', 'cert-modal'].some((modalId) => {
-        const m = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+      const anyOpen = ['privacy-modal', 'offer-modal', 'cert-modal'].some((mId) => {
+        const m = document.getElementById(mId);
         return m && !m.classList.contains('hidden');
       });
       if (!anyOpen) document.body.style.overflow = '';
     }
-    function closeBackdrop(e, id) {
-      if (e.target.id === id) closeLegalModal(id);
-    }
+    function closeBackdrop(e, id) { if (e.target.id === id) closeLegalModal(id); }
     function openCertModal(src, caption) {
-      const img = document.getElementById('cert-modal-img');
-      const cap = document.getElementById('cert-modal-caption');
-      if (!img) return;
-      img.src = src;
-      img.alt = caption || 'Сертификат';
-      if (cap) cap.textContent = caption || '';
+      document.getElementById('cert-modal-img').src = src;
+      document.getElementById('cert-modal-caption').textContent = caption || '';
       openLegalModal('cert-modal');
     }
 
@@ -983,32 +751,19 @@
     }
     function closeHeaderMenu() {
       const dropdown = document.getElementById('header-menu-dropdown');
-      const btn = document.getElementById('header-menu-btn');
-      const chevron = document.getElementById('header-menu-chevron');
       if (dropdown) dropdown.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-      if (chevron) chevron.classList.remove('rotate-180');
     }
     function togglePaxDropdown(e) {
       if (e) e.stopPropagation();
       document.getElementById('pax-dropdown').classList.toggle('hidden');
     }
-    function closePaxDropdown() {
-      document.getElementById('pax-dropdown').classList.add('hidden');
-    }
+    function closePaxDropdown() { document.getElementById('pax-dropdown').classList.add('hidden'); }
 
     document.addEventListener('click', (e) => {
       const menuWrap = document.getElementById('header-menu-wrap');
       if (menuWrap && !menuWrap.contains(e.target)) closeHeaderMenu();
       const wrap = document.getElementById('pax-picker-wrap');
       if (wrap && !wrap.contains(e.target)) closePaxDropdown();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeHeaderMenu();
-        closePaxDropdown();
-        ['privacy-modal', 'offer-modal', 'cert-modal'].forEach(closeLegalModal);
-      }
     });
 
     function getPaxDetailText() {
@@ -1017,7 +772,6 @@
       if (paxState.infants > 0) parts.push(`Младенцы (до 2): ${paxState.infants}`);
       return parts.join(', ');
     }
-
     function changePax(type, delta) {
       const next = paxState[type] + delta;
       if (type === 'adults' && (next < 1 || next > 9)) return;
@@ -1025,27 +779,21 @@
       if (type === 'infants' && (next < 0 || next > paxState.adults)) return;
       paxState[type] = next;
       if (paxState.infants > paxState.adults) paxState.infants = paxState.adults;
-
       document.getElementById('pax-adults-val').textContent = paxState.adults;
       document.getElementById('pax-children-val').textContent = paxState.children;
       document.getElementById('pax-infants-val').textContent = paxState.infants;
-
-      const totalSeats = paxState.adults + paxState.children;
-      document.getElementById('flight-pax').value = String(totalSeats);
-
-      const summaryParts = [`${paxState.adults} взр.`];
-      if (paxState.children > 0) summaryParts.push(`${paxState.children} дет.`);
-      if (paxState.infants > 0) summaryParts.push(`${paxState.infants} мл.`);
-      document.getElementById('pax-summary-label').textContent = summaryParts.join(', ');
+      document.getElementById('flight-pax').value = String(paxState.adults + paxState.children);
+      const summary = [`${paxState.adults} взр.`];
+      if (paxState.children > 0) summary.push(`${paxState.children} дет.`);
+      if (paxState.infants > 0) summary.push(`${paxState.infants} мл.`);
+      document.getElementById('pax-summary-label').textContent = summary.join(', ');
     }
 
     const defaultDate = new Date();
     defaultDate.setDate(defaultDate.getDate() + 2);
     const defaultStr = defaultDate.toISOString().split('T')[0];
-    const flightDateInput = document.getElementById('flight-date');
-    if (flightDateInput) flightDateInput.value = defaultStr;
-    const busDateInput = document.getElementById('bus-date');
-    if (busDateInput) busDateInput.value = defaultStr;
+    document.getElementById('flight-date').value = defaultStr;
+    document.getElementById('bus-date').value = defaultStr;
 
     function setTripType(type) {
       tripType = type;
@@ -1058,24 +806,14 @@
         ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aero-blue shadow-sm transition-all'
         : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white/90 hover:text-white transition-all';
     }
-
     function swapAirports() {
       const f = document.getElementById('flight-from');
       const t = document.getElementById('flight-to');
       const tmp = f.value; f.value = t.value; t.value = tmp;
     }
-
-    function formatDuration(m) { return m ? `${Math.floor(m/60)}ч ${m%60}м` : '—'; }
+    function formatDuration(m) { return m ? `${Math.floor(m / 60)}ч ${m % 60}м` : '—'; }
     function formatPrice(v) { return Number(v || 0).toLocaleString('ru-RU'); }
 
-    function quickSearchFlight(from, to) {
-      document.getElementById('flight-from').value = from;
-      document.getElementById('flight-to').value = to;
-      document.getElementById('flights').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('flight-form').dispatchEvent(new Event('submit'));
-    }
-
-    // Поиск авиабилетов
     document.getElementById('flight-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const origin = document.getElementById('flight-from').value;
@@ -1096,142 +834,46 @@
         const res = await fetch(`/api/search?${params.toString()}`);
         const rawText = await res.text();
         let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          throw new Error(`API вернул не JSON (HTTP ${res.status})`);
-        }
-        if (!res.ok) {
-          throw new Error(data.error || data.details || `Ошибка сервера (HTTP ${res.status})`);
-        }
+        try { data = JSON.parse(rawText); } catch { throw new Error(`API вернул не JSON (HTTP ${res.status})`); }
+        if (!res.ok) throw new Error(data.error || data.details || `Ошибка сервера (HTTP ${res.status})`);
         if (!data.results || !data.results.length) {
           countEl.textContent = '0 рейсов';
           box.innerHTML = '<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">На выбранную дату рейсов не найдено.</div>';
-          wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
-        countEl.textContent = data.fallback_month
-          ? `Найдено: ${data.results.length} (за месяц)`
-          : `Найдено: ${data.results.length}`;
-        // Гарантированно поднимаем в топ все прямые рейсы на выбранную дату, затем рейсы с пересадками
-        const sortedResults = [...data.results].sort((a, b) => {
-          const aExact = departureAt && (a.departure_at || '').startsWith(departureAt) ? 0 : 1;
-          const bExact = departureAt && (b.departure_at || '').startsWith(departureAt) ? 0 : 1;
-          if (aExact !== bExact) return aExact - bExact;
-          const aDirect = Number(a.transfers) === 0 ? 0 : 1;
-          const bDirect = Number(b.transfers) === 0 ? 0 : 1;
-          if (aDirect !== bDirect) return aDirect - bDirect;
-          return (Number(a.price) || 0) - (Number(b.price) || 0);
-        });
-        box.innerHTML = sortedResults.map((item) => {
-          const airlineCode = (item.airline || '').toUpperCase();
-          const airline = AIRLINE_NAMES[airlineCode] || item.airline || 'Авиакомпания';
-          const logoSrc = AIRLINE_LOGOS[airlineCode] || '';
-          const flightNum = item.flight_number ? `${airlineCode} ${item.flight_number}` : airlineCode || 'Рейс';
+        countEl.textContent = `Найдено: ${data.results.length}`;
+        box.innerHTML = data.results.map((item) => {
+          const code = (item.airline || '').toUpperCase();
+          const airline = AIRLINE_NAMES[code] || item.airline || 'Авиакомпания';
           const origCode = item.origin_airport || origin;
           const destCode = item.destination_airport || destination;
-          const origName = AIRPORT_NAMES[origCode] || origCode;
-          const destName = AIRPORT_NAMES[destCode] || destCode;
           const depDate = (item.departure_at || departureAt).slice(0, 10);
           const depTime = (item.departure_at || '').length >= 16 ? item.departure_at.slice(11, 16) : '—:—';
-          let arrTime = '—:—';
-          let arrDayBadge = '';
-          if (item.departure_at && item.duration && item.departure_at.length >= 16) {
-            const depDt = new Date(item.departure_at.slice(0, 16).replace('T', ' '));
-            if (!Number.isNaN(depDt.getTime())) {
-              const arrDt = new Date(depDt.getTime() + Number(item.duration) * 60000);
-              const hh = String(arrDt.getHours()).padStart(2, '0');
-              const mm = String(arrDt.getMinutes()).padStart(2, '0');
-              arrTime = `${hh}:${mm}`;
-              const dayDiff = Math.floor((new Date(arrDt.getFullYear(), arrDt.getMonth(), arrDt.getDate()) - new Date(depDt.getFullYear(), depDt.getMonth(), depDt.getDate())) / 86400000);
-              if (dayDiff > 0) arrDayBadge = `<sup class="text-[10px] font-bold text-amber-600 ml-0.5">+${dayDiff}</sup>`;
-            }
-          }
-          const isDirect = item.transfers === 0;
-          const transfers = isDirect ? 'Прямой рейс' : `Пересадок: ${item.transfers}`;
-          const baseTotalPrice = (item.price || 0) * pax;
-          const totalPrice = Math.round(baseTotalPrice * 0.80);
-          const paxDetails = getPaxDetailText();
+          const basePrice = (item.price || 0) * pax;
+          const finalPrice = Math.round(basePrice * 0.8);
           const payload = encodeURIComponent(JSON.stringify({
-            title: `${origName} (${origCode}) → ${destName} (${destCode})`,
-            meta: `${airline} (${flightNum}) • ${depDate} ${depTime}${returnAt ? ' / обратно: ' + returnAt : ''} • ${transfers} • ${paxDetails} • Скидка 20%`,
-            price: `${formatPrice(totalPrice)} KGS (вместо ${formatPrice(baseTotalPrice)} KGS)`
+            title: `${origCode} → ${destCode}`,
+            meta: `${airline} • ${depDate} ${depTime} • ${getPaxDetailText()}`,
+            price: `${formatPrice(finalPrice)} KGS`
           }));
-          const logoBlock = logoSrc
-            ? `<div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-sm">
-                 <img src="${logoSrc}" data-base="${logoSrc}" alt="${airline}" class="w-full h-full object-contain" onerror="handleAirlineLogoError(this)" />
-                 <span class="hidden text-xs font-black text-aero-blue">${airlineCode || '✈'}</span>
-               </div>`
-            : `<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-aero-dark to-aero-blue text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">${airlineCode || '✈'}</div>`;
           return `
-            <div class="group relative rounded-3xl border border-slate-200/90 bg-white shadow-sm hover:shadow-xl hover:border-slate-300 transition-all overflow-hidden flex flex-col lg:flex-row">
-              <div class="flex-1 p-4 sm:p-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div class="flex items-center gap-3">
-                    ${logoBlock}
-                    <div class="leading-tight">
-                      <div class="text-sm font-extrabold text-aero-dark">${airline}</div>
-                      <div class="text-[11px] font-semibold text-slate-400">${flightNum}</div>
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full ${isDirect ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-amber-50 text-amber-700 border border-amber-200/70'}">
-                      ${isDirect ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' : ''}${transfers}
-                    </span>
-                    <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">В пути: ${formatDuration(item.duration)}</span>
-                  </div>
-                </div>
-
-                <div class="flex items-center justify-between gap-2 sm:gap-5">
-                  <div class="min-w-[62px] sm:min-w-[84px] shrink-0">
-                    <div class="text-lg sm:text-2xl font-black text-aero-dark leading-none">${depTime}</div>
-                    <div class="text-xs font-extrabold text-aero-blue mt-1">${origCode}</div>
-                    <div class="text-[10px] sm:text-[11px] text-slate-500 truncate">${origName}</div>
-                  </div>
-                  <div class="flex-1 min-w-[70px] flex flex-col items-center px-0.5 sm:px-1">
-                    <div class="text-[9px] sm:text-[10px] font-bold text-slate-400 mb-1 whitespace-nowrap">${depDate}</div>
-                    <div class="w-full flex items-center gap-1 sm:gap-1.5">
-                      <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border-2 border-aero-blue bg-white shrink-0"></span>
-                      <div class="flex-1 border-b-2 border-dashed border-slate-200"></div>
-                      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-aero-blue rotate-90 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/>
-                      </svg>
-                      <div class="flex-1 border-b-2 border-dashed border-slate-200"></div>
-                      <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-aero-blue shrink-0"></span>
-                    </div>
-                    <div class="text-[9px] sm:text-[10px] font-semibold text-slate-400 mt-1 text-center leading-tight">${isDirect ? 'Без пересадок' : 'Со стыковкой'}</div>
-                  </div>
-                  <div class="min-w-[62px] sm:min-w-[84px] text-right shrink-0">
-                    <div class="text-lg sm:text-2xl font-black text-aero-dark leading-none whitespace-nowrap">${arrTime}${arrDayBadge}</div>
-                    <div class="text-xs font-extrabold text-aero-blue mt-1">${destCode}</div>
-                    <div class="text-[10px] sm:text-[11px] text-slate-500 truncate">${destName}</div>
-                  </div>
-                </div>
+            <div class="rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-sm font-extrabold text-aero-dark">${airline} (${code}) • ${origCode} → ${destCode}</div>
+                <div class="text-xs text-slate-500 mt-1">${depDate} ${depTime} • В пути: ${formatDuration(item.duration)} • Пересадок: ${item.transfers || 0}</div>
               </div>
-
-              <div class="lg:w-56 bg-slate-50/90 border-t lg:border-t-0 lg:border-l border-dashed border-slate-300 p-4 sm:p-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3">
-                <div class="text-left lg:text-right">
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${paxDetails}</div>
-                  <div class="flex flex-wrap items-center lg:justify-end gap-1.5 mt-1">
-                    <span class="text-xs font-semibold text-slate-400 line-through">${formatPrice(baseTotalPrice)} KGS</span>
-                    <span class="text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap">-20%</span>
-                  </div>
-                  <div class="text-xl sm:text-2xl font-black text-aero-dark leading-tight mt-0.5">${formatPrice(totalPrice)} <span class="text-xs font-bold text-slate-500">KGS</span></div>
-                </div>
-                <button type="button" onclick="openBooking('${payload}')" class="btn-shine w-full sm:w-auto lg:w-full bg-gradient-to-r from-aero-blue to-aero-sky hover:brightness-110 text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-sm transition-all whitespace-nowrap text-center">
-                  Оформить билет →
-                </button>
+              <div class="flex items-center gap-3">
+                <div class="text-xl font-black text-aero-dark">${formatPrice(finalPrice)} KGS</div>
+                <button type="button" onclick="openBooking('${payload}')" class="px-4 py-2.5 rounded-xl bg-aero-blue text-white text-xs font-bold">Оформить</button>
               </div>
             </div>`;
         }).join('');
-        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
         countEl.textContent = 'Ошибка';
-        box.innerHTML = `<div class="p-6 rounded-2xl bg-red-50 border border-red-200 text-center text-sm text-red-700">Ошибка загрузки рейсов: <b>${(err && err.message) ? err.message : 'неизвестная ошибка'}</b></div>`;
+        box.innerHTML = `<div class="p-6 rounded-2xl bg-red-50 border border-red-200 text-center text-sm text-red-700">Ошибка загрузки рейсов: <b>${err.message}</b></div>`;
       }
     });
 
-    // Поиск автобусов строго по выбранной дате
     function renderBusResults() {
       const route = BUS_PRICES[document.getElementById('bus-route').value];
       const seatKey = document.getElementById('bus-seat').value;
@@ -1239,62 +881,33 @@
       const stationEl = document.getElementById('bus-station-info');
       const resultsEl = document.getElementById('bus-results');
       if (!route || !selectedDate) return;
-
       stationEl.classList.remove('hidden');
       stationEl.textContent = `Отправление: ${route.station}`;
-
       const price = route[seatKey];
-      const seatName = seatKey === 'sleeper' ? 'Спальное место' : 'Обычное место (стандарт)';
-      const targetDays = [3, 6, 0];
-      const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-      const dt = new Date(selectedDate + 'T12:00:00');
-      const dayIdx = dt.getDay();
-
-      if (!targetDays.includes(dayIdx)) {
-        const nextDt = new Date(dt);
-        while (!targetDays.includes(nextDt.getDay())) nextDt.setDate(nextDt.getDate() + 1);
-        const nextIso = nextDt.toISOString().split('T')[0];
-        resultsEl.innerHTML = `
-          <div class="col-span-full rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>На <b>${selectedDate} (${dayNames[dayIdx]})</b> автобусного рейса нет. Выезды выполняются по <b>Ср, Сб, Вс</b>. Ближайший рейс: <b>${nextIso} (${dayNames[nextDt.getDay()]})</b>.</div>
-            <button type="button" onclick="document.getElementById('bus-date').value='${nextIso}'; renderBusResults();" class="shrink-0 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Показать ${nextIso}</button>
-          </div>`;
-        return;
-      }
-
+      const seatName = seatKey === 'sleeper' ? 'Спальное место' : 'Обычное место';
       const payload = encodeURIComponent(JSON.stringify({
         title: `Автобус: ${route.from} → ${route.to}`,
-        meta: `${selectedDate} (${dayNames[dayIdx]}) • ${seatName} • ${route.station}`,
+        meta: `${selectedDate} • ${seatName}`,
         price: `${formatPrice(price)} сом`
       }));
-
       resultsEl.innerHTML = `
-        <div class="col-span-full rounded-2xl border border-slate-300 bg-slate-50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="text-xs font-extrabold text-slate-700 uppercase">${selectedDate} (${dayNames[dayIdx]})</div>
-            <div class="text-lg font-black text-slate-900 mt-1">${route.from} → ${route.to}</div>
-            <div class="text-xs text-slate-600 mt-1">${seatName} • ${route.station}</div>
+            <div class="text-base font-black text-slate-900">${route.from} → ${route.to}</div>
+            <div class="text-xs text-slate-600 mt-1">${selectedDate} • ${seatName}</div>
           </div>
-          <div class="flex items-center gap-4 shrink-0">
-            <div class="text-2xl font-black text-slate-900">${formatPrice(price)} сом</div>
-            <button type="button" onclick="openBooking('${payload}')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Оформить</button>
+          <div class="flex items-center gap-3">
+            <div class="text-xl font-black text-slate-900">${formatPrice(price)} сом</div>
+            <button type="button" onclick="openBooking('${payload}')" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Оформить</button>
           </div>
         </div>`;
     }
+    document.getElementById('bus-form').addEventListener('submit', (e) => { e.preventDefault(); renderBusResults(); });
 
-    const busForm = document.getElementById('bus-form');
-    if (busForm) {
-      busForm.addEventListener('submit', (e) => { e.preventDefault(); renderBusResults(); });
-    }
-
-    // Двухшаговая модалка оформления
     function openBooking(encodedPayload) {
       selectedBooking = JSON.parse(decodeURIComponent(encodedPayload));
       passengerDraft = null;
-      document.getElementById('modal-flight-summary').innerHTML = `
-        <div class="font-black text-aero-dark">${selectedBooking.title}</div>
-        <div class="mt-0.5">${selectedBooking.meta}</div>
-        <div class="mt-1 font-extrabold text-slate-900">Итого: ${selectedBooking.price}</div>`;
+      document.getElementById('modal-flight-summary').innerHTML = `<div class="font-black">${selectedBooking.title}</div><div>${selectedBooking.meta}</div><div class="font-bold mt-1">${selectedBooking.price}</div>`;
       backToPassengerStep();
       document.getElementById('booking-modal').classList.remove('hidden');
     }
@@ -1302,35 +915,45 @@
     function backToPassengerStep() {
       document.getElementById('passenger-form').classList.remove('hidden');
       document.getElementById('payment-step').classList.add('hidden');
-      document.getElementById('step-badge-1').className = 'px-2.5 py-1 rounded-full bg-slate-900 text-white';
-      document.getElementById('step-badge-2').className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-400';
     }
     document.getElementById('passenger-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      passengerDraft = {
-        name: document.getElementById('pax-name').value.trim(),
-        phone: document.getElementById('pax-phone').value.trim()
-      };
+      passengerDraft = { name: document.getElementById('pax-name').value.trim(), phone: document.getElementById('pax-phone').value.trim() };
       document.getElementById('passenger-form').classList.add('hidden');
       document.getElementById('payment-step').classList.remove('hidden');
-      document.getElementById('step-badge-1').className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700';
-      document.getElementById('step-badge-2').className = 'px-2.5 py-1 rounded-full bg-slate-900 text-white';
     });
     function confirmAndSendWhatsApp() {
       if (!selectedBooking || !passengerDraft) return;
-      const checked = document.querySelector('input[name="pay-method"]:checked');
-      const method = checked ? checked.value : 'MBank';
-      const msg = encodeURIComponent(
-        `Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nСпособ оплаты: ${method}\n\nПассажир: ${passengerDraft.name}\nТелефон / WhatsApp: ${passengerDraft.phone}`
-      );
+      const method = (document.querySelector('input[name="pay-method"]:checked') || {}).value || 'MBank';
+      const msg = encodeURIComponent(`Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nОплата: ${method}\nПассажир: ${passengerDraft.name}\nТелефон: ${passengerDraft.phone}`);
       window.open(`https://wa.me/996999008842?text=${msg}`, '_blank', 'noopener');
       closeBookingModal();
     }
 
-    // Регистрация Service Worker для установки как приложение (PWA)
+    // PWA установка и Service Worker
+    let deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.add('hidden');
+    });
+    async function installPwaApp() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      await deferredPwaPrompt.userChoice.catch(() => {});
+      deferredPwaPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.add('hidden');
+    }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       });
     }
   </script>
