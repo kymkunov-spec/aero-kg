@@ -66,29 +66,39 @@ export async function onRequest(context) {
       return Array.isArray(json.data) ? json.data : [];
     }
 
-    // Используем только основные коды (MOW / FRU / BSZ), чтобы не упираться в лимит запросов API (429)
     const isBishkek = (code) => code === 'FRU' || code === 'BSZ' || code === 'BZS';
+    const isMoscow = (code) => code === 'MOW' || code === 'DME' || code === 'SVO' || code === 'VKO' || code === 'ZIA';
 
-    const originCandidates = isBishkek(origin) ? ['FRU', 'BSZ'] : [origin];
-    const destCandidates = isBishkek(rawDest) ? ['FRU', 'BSZ'] : [rawDest];
+    // Опрашиваем все аэропорты Москвы и оба рабочих кода Бишкека
+    const originCandidates = isBishkek(origin)
+      ? ['FRU', 'BSZ']
+      : isMoscow(origin)
+        ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
+        : [origin];
 
-    let allResults = [];
-    let usedOrigin = origin;
-    let usedDest = rawDest;
-    // Делаем компактный набор параллельных запросов без превышения лимитов Cloudflare и Travelpayouts
+    const destCandidates = isBishkek(rawDest)
+      ? ['FRU', 'BSZ']
+      : isMoscow(rawDest)
+        ? ['MOW', 'DME', 'SVO', 'VKO', 'ZIA']
+        : [rawDest];
+
+    // Формируем задачи на точную дату: отдельно прямые и отдельно с пересадками
     const tasks = [];
     for (const orig of originCandidates) {
       for (const dest of destCandidates) {
-        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'price'));
-        tasks.push(fetchPrices(orig, dest, departureAt, 100, true, 'route'));
-        tasks.push(fetchPrices(orig, dest, departureAt, 100, false, 'price'));
+        tasks.push(() => fetchPrices(orig, dest, departureAt, 100, true, 'price'));
+        tasks.push(() => fetchPrices(orig, dest, departureAt, 100, false, 'price'));
       }
     }
 
-    const batches = await Promise.all(tasks);
-    for (const batch of batches) {
-      if (batch.length > 0) {
-        allResults.push(...batch);
+    // Выполняем запросы небольшими группами по 6, чтобы не ловить 429 Too Many Requests
+    let allResults = [];
+    const CHUNK_SIZE = 6;
+    for (let i = 0; i < tasks.length; i += CHUNK_SIZE) {
+      const chunk = tasks.slice(i, i + CHUNK_SIZE).map((fn) => fn());
+      const batches = await Promise.all(chunk);
+      for (const batch of batches) {
+        if (batch.length > 0) allResults.push(...batch);
       }
     }
 
@@ -108,6 +118,8 @@ export async function onRequest(context) {
       return true;
     });
 
+    let usedOrigin = origin;
+    let usedDest = rawDest;
     if (combined.length > 0) {
       usedOrigin = combined[0].origin_airport || origin;
       usedDest = combined[0].destination_airport || rawDest;
