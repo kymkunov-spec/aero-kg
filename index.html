@@ -407,7 +407,7 @@
             <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
           </div>
           <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/skyfru.png" data-base="airlines/skyfru.png" alt="SkyFru" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <img src="airlines/SkyFru.png" data-base="airlines/SkyFru.png" alt="SkyFru" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
             <span class="hidden text-xs font-black text-aero-blue">SF</span>
             <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SkyFru</span>
           </div>
@@ -471,7 +471,7 @@
             <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Aero Nomad</span>
           </div>
           <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
-            <img src="airlines/skyfru.png" data-base="airlines/skyfru.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
+            <img src="airlines/SkyFru.png" data-base="airlines/SkyFru.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
             <span class="hidden text-xs font-black text-aero-blue">SF</span>
             <span class="text-xs font-bold text-slate-700 whitespace-nowrap">SkyFru</span>
           </div>
@@ -888,7 +888,7 @@
       J9: 'airlines/jazeera.png',
       DV: 'airlines/scat.png',
       KA: 'airlines/aeronomad.png',
-      SF: 'airlines/skyfru.png'
+      SF: 'airlines/SkyFru.png'
     };
     const AIRPORT_NAMES = {
       MOW: 'Москва', DME: 'Домодедово', SVO: 'Шереметьево', VKO: 'Внуково', ZIA: 'Жуковский',
@@ -1075,7 +1075,17 @@
         countEl.textContent = data.fallback_month
           ? `Найдено: ${data.results.length} (за месяц)`
           : `Найдено: ${data.results.length}`;
-        box.innerHTML = data.results.map((item) => {
+        // Гарантированно поднимаем в топ все прямые рейсы на выбранную дату, затем рейсы с пересадками
+        const sortedResults = [...data.results].sort((a, b) => {
+          const aExact = departureAt && (a.departure_at || '').startsWith(departureAt) ? 0 : 1;
+          const bExact = departureAt && (b.departure_at || '').startsWith(departureAt) ? 0 : 1;
+          if (aExact !== bExact) return aExact - bExact;
+          const aDirect = Number(a.transfers) === 0 ? 0 : 1;
+          const bDirect = Number(b.transfers) === 0 ? 0 : 1;
+          if (aDirect !== bDirect) return aDirect - bDirect;
+          return (Number(a.price) || 0) - (Number(b.price) || 0);
+        });
+        box.innerHTML = sortedResults.map((item) => {
           const airlineCode = (item.airline || '').toUpperCase();
           const airline = AIRLINE_NAMES[airlineCode] || item.airline || 'Авиакомпания';
           const logoSrc = AIRLINE_LOGOS[airlineCode] || '';
