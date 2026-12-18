@@ -480,6 +480,48 @@
     </div>
   </section>
 
+  <!-- ==================== BUSES SECTION ==================== -->
+  <section id="buses" class="py-12 sm:py-16 bg-gradient-to-br from-slate-900 via-[#0d2238] to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-300 bg-white/10 border border-white/15 px-3.5 py-1 rounded-full">Регулярные рейсы • Ср, Сб, Вс</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-3">Автобусные туры</h2>
+        <p class="text-sm text-sky-100/85 mt-2">Фиксированные цены на обычные и комфортабельные спальные места.</p>
+      </div>
+
+      <div class="max-w-5xl mx-auto bg-white text-slate-900 rounded-[24px] p-4 sm:p-6 shadow-2xl border border-white/20">
+        <form id="bus-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+          <div>
+            <label for="bus-route" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Маршрут</label>
+            <select id="bus-route" class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer">
+              <option value="MOW-BZS">Москва → Бишкек</option>
+              <option value="BZS-MOW">Бишкек → Москва</option>
+              <option value="LED-BZS">Санкт-Петербург → Бишкек</option>
+              <option value="BZS-LED">Бишкек → Санкт-Петербург</option>
+            </select>
+          </div>
+          <div>
+            <label for="bus-seat" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Тип места</label>
+            <select id="bus-seat" class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer">
+              <option value="standard">Обычное место (стандарт)</option>
+              <option value="sleeper">Спальное место</option>
+            </select>
+          </div>
+          <div>
+            <label for="bus-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Дата отправления</label>
+            <input type="date" id="bus-date" required class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer" />
+          </div>
+          <button type="submit" class="btn-shine h-12 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-105 text-white text-sm font-extrabold shadow-md px-5 transition-all">
+            Найти автобус
+          </button>
+        </form>
+
+        <div id="bus-station-info" class="hidden mt-4 px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200/80 text-xs font-semibold text-aero-blue"></div>
+        <div id="bus-results" class="grid grid-cols-1 gap-3 mt-4"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== PHOTO GALLERY ==================== -->
   <section id="gallery" class="py-12 sm:py-16 bg-white border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
