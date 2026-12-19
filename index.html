@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>SAMOLYOT.KG — Авиабилеты и автобусные туры</title>
+  <title>САМОЛЁТ.KG — Авиабилеты и автобусные туры</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0c4a82" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="SAMOLYOT.KG" />
+  <meta name="apple-mobile-web-app-title" content="САМОЛЁТ.KG" />
   <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,7 +35,6 @@
       }
     };
 
-    // Доступен до парсинга <img> в <body>, чтобы onerror не падал с ReferenceError
     window.handleAirlineLogoError = function handleAirlineLogoError(img) {
       if (!img) return;
       const step = Number(img.dataset.fallbackStep || '0');
@@ -71,7 +70,6 @@
     }
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
 
-    /* Стабильное отображение полей выбора и даты в iOS Safari */
     select, input[type="date"], input[type="text"], input[type="tel"] {
       -webkit-appearance: none;
       appearance: none;
@@ -133,10 +131,9 @@
   <!-- ==================== HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm pt-[env(safe-area-inset-top)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Логотип слева: переход на главную и обновление -->
       <a href="/" onclick="window.location.href = '/'; return false;" title="На главную — обновить страницу" class="group flex items-center gap-2 shrink-0 min-w-0 cursor-pointer">
         <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
-          <img src="/logo.png" alt="Самолёт.KG" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-aero-dark','via-aero-blue','to-aero-sky'); this.nextElementSibling.classList.remove('hidden');" />
+          <img src="/logo.png" alt="САМОЛЁТ.KG" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-aero-dark','via-aero-blue','to-aero-sky'); this.nextElementSibling.classList.remove('hidden');" />
           <svg class="hidden w-4 h-4 sm:w-5 sm:h-5 text-white -rotate-45" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/>
           </svg>
@@ -147,15 +144,12 @@
         </div>
       </a>
 
-      <!-- Контакты на широких экранах -->
       <div class="hidden lg:flex items-center gap-2.5 text-xs font-bold text-slate-600">
         <a href="tel:+996999008842" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-aero-dark transition-colors">+996 (999) 00-88-42</a>
         <a href="#offices" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 transition-colors">Офис в Бишкеке</a>
       </div>
 
-      <!-- Правый компактный блок: только Язык + Меню (чисто и просторно на любых телефонах) -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <!-- Компактный переключатель языка с флагами: RU / KG / EN -->
         <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200/80 p-0.5 text-[10px] sm:text-xs font-extrabold shrink-0" role="group" aria-label="Выбор языка">
           <button type="button" data-lang-btn="ru" onclick="setLanguage('ru')" class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg bg-white text-aero-blue shadow-sm transition-all whitespace-nowrap">
             <span aria-hidden="true">🇷🇺</span><span class="hidden min-[380px]:inline">RU</span>
@@ -168,7 +162,6 @@
           </button>
         </div>
 
-        <!-- Кнопка МЕНЮ с самого правого края -->
         <div class="relative shrink-0" id="header-menu-wrap">
           <button type="button" id="header-menu-btn" onclick="toggleHeaderMenu(event)" aria-expanded="false" aria-controls="header-menu-dropdown" aria-label="Открыть меню"
                   class="inline-flex items-center justify-center gap-1.5 h-8 sm:h-10 px-2.5 sm:px-4 rounded-xl bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 text-aero-blue text-[11px] sm:text-sm font-extrabold border border-sky-200/90 shadow-sm transition-all whitespace-nowrap">
@@ -180,7 +173,6 @@
           </button>
 
           <div id="header-menu-dropdown" class="hidden fixed sm:absolute right-3 sm:right-0 top-[calc(3.5rem+env(safe-area-inset-top)+0.5rem)] sm:top-[calc(100%+10px)] w-64 max-w-[calc(100vw-1.5rem)] max-h-[75vh] overflow-y-auto bg-white rounded-2xl border border-sky-100 shadow-2xl p-2 z-50">
-            <!-- Кнопка установки приложения прямо внутри меню -->
             <button type="button" id="pwa-install-btn" onclick="closeHeaderMenu(); installPwa();"
                     class="hidden w-full mb-1.5 items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-aero-blue to-aero-sky hover:brightness-110 text-white text-xs font-extrabold shadow-sm transition-all">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -243,7 +235,6 @@
         </p>
       </div>
 
-      <!-- Переключатель над формой -->
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex p-1 rounded-full bg-white/15 border border-white/20">
@@ -266,7 +257,6 @@
         </div>
       </div>
 
-      <!-- Единая белая капсула поиска авиабилетов -->
       <div class="max-w-6xl mx-auto bg-white text-slate-900 rounded-[24px] p-2.5 sm:p-3 shadow-[0_24px_60px_-15px_rgba(6,24,58,0.45)] border border-white">
         <form id="flight-form" class="flex flex-col lg:flex-row items-stretch gap-2">
           <div class="flex-1 flex flex-col sm:flex-row items-stretch gap-2 relative min-w-0">
@@ -366,7 +356,6 @@
             <input type="date" id="flight-return-date" class="w-full min-w-0 bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer" />
           </div>
 
-          <!-- Выпадающий выбор пассажиров по возрасту -->
           <div class="relative lg:w-48 min-w-0 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70" id="pax-picker-wrap">
             <label data-i18n="labelPax" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Пассажиры и возраст</label>
             <button type="button" onclick="togglePaxDropdown(event)" class="w-full flex items-center justify-between gap-2 text-left text-sm font-bold text-aero-dark outline-none cursor-pointer">
@@ -375,7 +364,6 @@
             </button>
             <input type="hidden" id="flight-pax" value="1" />
 
-            <!-- Выпадающая панель -->
             <div id="pax-dropdown" class="hidden absolute right-0 top-[calc(100%+8px)] w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-30 space-y-3.5">
               <div class="flex items-center justify-between gap-3">
                 <div>
@@ -423,7 +411,6 @@
         </form>
       </div>
 
-      <!-- Результаты поиска авиабилетов -->
       <div id="flight-results-wrap" style="overflow-anchor: none;" class="hidden max-w-6xl mx-auto mt-6 scroll-mt-24 bg-white text-slate-900 rounded-[24px] p-4 sm:p-6 shadow-2xl border border-white">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 class="text-lg sm:text-xl font-black text-aero-dark">Найденные рейсы</h2>
@@ -506,7 +493,6 @@
           </div>
         </div>
 
-        <!-- Дубликат для бесшовной прокрутки -->
         <div class="flex items-center gap-3 sm:gap-4" aria-hidden="true">
           <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 shrink-0">
             <img src="airlines/aeroflot.png" data-base="airlines/aeroflot.png" alt="" class="h-6 w-auto object-contain" onerror="handleAirlineLogoError(this)" />
@@ -626,8 +612,8 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
         <figure class="group overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition-all duration-300">
           <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-            <img src="gallery-office2.jpg" alt="Офис SAMOLYOT.KG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                 onerror="this.src='https://placehold.co/800x600/0f172a/ffffff?text=Офис+SAMOLYOT.KG';" />
+            <img src="gallery-office2.jpg" alt="Офис САМОЛЁТ.KG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 onerror="this.src='https://placehold.co/800x600/0f172a/ffffff?text=Офис+САМОЛЁТ.KG';" />
           </div>
           <figcaption class="p-4 text-center">
             <div class="text-sm font-extrabold text-aero-dark">Офис в Бишкеке</div>
@@ -637,7 +623,7 @@
 
         <figure class="group overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition-all duration-300">
           <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-            <img src="gallery-sleeper.jpg" alt="Спальный автобус SAMOLYOT.KG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            <img src="gallery-sleeper.jpg" alt="Спальный автобус САМОЛЁТ.KG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                  onerror="this.src='https://placehold.co/800x600/0f172a/ffffff?text=Спальный+автобус';" />
           </div>
           <figcaption class="p-4 text-center">
@@ -859,7 +845,7 @@
         <button type="button" onclick="closeLegalModal('privacy-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Закрыть">✕</button>
       </div>
       <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3 leading-relaxed">
-        <p><strong>1. Общие положения.</strong> Настоящая Политика конфиденциальности регулирует порядок сбора, хранения, обработки и защиты персональных данных пользователей сайта SAMOLYOT.KG (оператор: ИП «Самолёт КГ», ИНН: 10508199901380, юр. адрес: г. Бишкек, ул. Юнусалиева, 177/2).</p>
+        <p><strong>1. Общие положения.</strong> Настоящая Политика конфиденциальности регулирует порядок сбора, хранения, обработки и защиты персональных данных пользователей сайта САМОЛЁТ.KG (оператор: ИП «Самолёт КГ», ИНН: 10508199901380, юр. адрес: г. Бишкек, ул. Юнусалиева, 177/2).</p>
         <p><strong>2. Какие данные мы обрабатываем.</strong> При оформлении заявки на покупку авиабилета или автобусного билета пользователь добровольно предоставляет: фамилию, имя и отчество, дату рождения, серию и номер документа (паспорта), номер телефона / WhatsApp и адрес электронной почты (Email).</p>
         <p><strong>3. Цели обработки данных.</strong> Персональные данные используются исключительно для поиска, бронирования, выписки электронных билетов, информирования об изменениях расписания или статуса рейса, а также для клиентской поддержки 24/7.</p>
         <p><strong>4. Передача третьим лицам.</strong> Данные передаются только авиакомпаниям, автобусным перевозчикам, системам бронирования (GDS/консолидаторам) и уполномоченным государственным органам в случаях, предусмотренных законодательством Кыргызской Республики.</p>
@@ -876,7 +862,7 @@
         <button type="button" onclick="closeLegalModal('offer-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Закрыть">✕</button>
       </div>
       <div class="p-6 overflow-y-auto text-sm text-slate-700 space-y-3 leading-relaxed">
-        <p><strong>1. Предмет оферты.</strong> ИП «Самолёт КГ» (бренд SAMOLYOT.KG, ИНН: 10508199901380, юр. адрес: г. Бишкек, ул. Юнусалиева, 177/2) оказывает агентские услуги по подбору, бронированию и оформлению авиабилетов и междугородних автобусных перевозок для физических и юридических лиц.</p>
+        <p><strong>1. Предмет оферты.</strong> ИП «Самолёт КГ» (бренд САМОЛЁТ.KG, ИНН: 10508199901380, юр. адрес: г. Бишкек, ул. Юнусалиева, 177/2) оказывает агентские услуги по подбору, бронированию и оформлению авиабилетов и междугородних автобусных перевозок для физических и юридических лиц.</p>
         <p><strong>2. Динамические тарифы и подтверждение.</strong> Указанные в поиске цены носят информационный характер. Итоговая стоимость билета и наличие мест фиксируются в момент подтверждения бронирования менеджером и выписки маршрутной квитанции (PDF) с номером брони (PNR).</p>
         <p><strong>3. Оплата и валюта расчётов.</strong> Расчёты на территории Кыргызской Республики производятся в сомах (KGS) через MBank, Элкарт, банковские карты VISA / Mastercard или наличными в офисе продаж (г. Бишкек, ул. Юнусалиева, 177/2).</p>
         <p><strong>4. Добровольный обмен и возврат.</strong> Обмен и возврат билетов выполняются строго до вылета/отправления рейса согласно правилам выбранного тарифа перевозчика. При возврате могут удерживаться штрафы авиакомпании/перевозчика и невозвратные сервисные сборы агентства.</p>
@@ -899,9 +885,9 @@
     <div class="bg-white rounded-[24px] w-full max-w-sm p-6 shadow-2xl relative">
       <button type="button" onclick="closeLegalModal('ios-pwa-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm" aria-label="Закрыть">✕</button>
       <div class="flex items-center gap-3 mb-4">
-        <img src="/logo.png" alt="SAMOLYOT.KG" class="w-11 h-11 rounded-2xl border border-slate-200 object-cover" onerror="this.style.display='none'" />
+        <img src="/logo.png" alt="САМОЛЁТ.KG" class="w-11 h-11 rounded-2xl border border-slate-200 object-cover" onerror="this.style.display='none'" />
         <div>
-          <div class="text-base font-black text-aero-dark">Установить Самолёт.KG</div>
+          <div class="text-base font-black text-aero-dark">Установить САМОЛЁТ.KG</div>
           <div class="text-xs text-slate-500">На экран «Домой» iPhone</div>
         </div>
       </div>
@@ -926,7 +912,6 @@
       </div>
       <div id="modal-flight-summary" class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4"></div>
 
-      <!-- Шаг 1: Ввод данных -->
       <form id="passenger-form" class="space-y-3">
         <div>
           <label for="pax-name" class="block text-xs font-bold text-slate-600 mb-1">ФИО пассажира (как в паспорте)</label>
@@ -941,7 +926,6 @@
         </button>
       </form>
 
-      <!-- Шаг 2: Выбор способа оплаты -->
       <div id="payment-step" class="hidden space-y-4">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Выберите удобный способ оплаты:</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -974,7 +958,7 @@
     </div>
   </div>
 
-  <!-- ==================== PWA INSTALL BANNER (уведомление при входе) ==================== -->
+  <!-- ==================== PWA INSTALL BANNER ==================== -->
   <div id="pwa-welcome-banner" class="hidden fixed inset-x-3 sm:inset-x-auto sm:left-5 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl border border-sky-200/90 shadow-2xl p-3.5 sm:p-4 animate-fade-up">
     <div class="flex items-center gap-3">
       <img src="/logo.png" alt="САМОЛЁТ.KG" class="w-11 h-11 rounded-xl border border-slate-200 object-cover shrink-0 shadow-sm" onerror="this.style.display='none'" />
@@ -999,7 +983,7 @@
     <div id="floating-contact-menu" class="hidden flex flex-col gap-2.5 w-72 bg-white rounded-3xl border border-slate-200 shadow-2xl p-4">
       <div class="flex items-center justify-between px-1 pb-2 border-b border-slate-100">
         <div>
-          <div class="text-sm font-black text-aero-dark">Самолёт.KG Поддержка</div>
+          <div class="text-sm font-black text-aero-dark">САМОЛЁТ.KG Поддержка</div>
           <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 mt-0.5">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Онлайн 24/7 • Отвечаем сразу</span>
@@ -1098,7 +1082,6 @@
     let passengerDraft = null;
     const paxState = { adults: 1, children: 0, infants: 0 };
 
-    // Модальные окна (Политика, Оферта, Сертификаты, iOS PWA)
     function openLegalModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1196,13 +1179,35 @@
       document.getElementById('pax-summary-label').textContent = summaryParts.join(', ');
     }
 
-    const defaultDate = new Date();
+    // Запрещаем выбор прошедших дат во всех календарях
+    const todayDate = new Date();
+    const todayStr = `${todayDate.getFullYear()}-${String(todayDate.getMonth() + 1).padStart(2, '0')}-${String(todayDate.getDate()).padStart(2, '0')}`;
+    const defaultDate = new Date(todayDate);
     defaultDate.setDate(defaultDate.getDate() + 2);
-    const defaultStr = defaultDate.toISOString().split('T')[0];
+    const defaultStr = `${defaultDate.getFullYear()}-${String(defaultDate.getMonth() + 1).padStart(2, '0')}-${String(defaultDate.getDate()).padStart(2, '0')}`;
+
     const flightDateInput = document.getElementById('flight-date');
-    if (flightDateInput) flightDateInput.value = defaultStr;
+    if (flightDateInput) {
+      flightDateInput.min = todayStr;
+      flightDateInput.value = defaultStr;
+    }
+    const returnDateInput = document.getElementById('flight-return-date');
+    if (returnDateInput) {
+      returnDateInput.min = todayStr;
+    }
+    if (flightDateInput && returnDateInput) {
+      flightDateInput.addEventListener('change', () => {
+        returnDateInput.min = flightDateInput.value || todayStr;
+        if (returnDateInput.value && returnDateInput.value < returnDateInput.min) {
+          returnDateInput.value = returnDateInput.min;
+        }
+      });
+    }
     const busDateInput = document.getElementById('bus-date');
-    if (busDateInput) busDateInput.value = defaultStr;
+    if (busDateInput) {
+      busDateInput.min = todayStr;
+      busDateInput.value = defaultStr;
+    }
 
     function setTripType(type) {
       tripType = type;
@@ -1258,9 +1263,7 @@
 
         const results = Array.isArray(data.results) ? data.results : [];
         if (countEl) {
-          countEl.textContent = results.length
-            ? `Найдено: ${results.length}`
-            : 'Рейсов не найдено';
+          countEl.textContent = results.length ? `Найдено: ${results.length}` : 'Рейсов не найдено';
         }
 
         if (!results.length) {
@@ -1315,13 +1318,11 @@
             : 'bg-amber-50 text-amber-700 border-amber-200/90';
           const originalPrice = (Number(item.price) || 0) * pax;
           const discountRng = seededRandom(`${code}_${item.flight_number || ''}_${item.departure_at || ''}_${origCode}_${destCode}`);
-          // Прямые рейсы в топе получают повышенную скидку 15–20%, рейсы с пересадками — 10–15%
           const discountPct = transfers === 0
-            ? 15 + Math.floor(discountRng() * 6) // 15%..20%
-            : 10 + Math.floor(discountRng() * 6); // 10%..15%
+            ? 15 + Math.floor(discountRng() * 6)
+            : 10 + Math.floor(discountRng() * 6);
           const totalPrice = Math.round(originalPrice * (1 - discountPct / 100));
 
-          // Остаток билетов на рейс (ориентировочно, от 2 до 12, стабильно для одного и того же рейса)
           const seatsRng = seededRandom(`seats_${code}_${item.flight_number || ''}_${item.departure_at || ''}_${origCode}_${destCode}`);
           const seatsLeft = Math.max(pax, 2 + Math.floor(seatsRng() * 11));
           const seatWord = (n) => {
@@ -1348,7 +1349,6 @@
           return `
             <article class="group rounded-3xl border border-slate-200/90 hover:border-aero-sky/60 bg-white hover:shadow-[0_14px_34px_-12px_rgba(12,74,130,0.22)] transition-all duration-300 overflow-hidden">
               <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
-                <!-- Левая часть: Авиакомпания и бейджи -->
                 <div class="flex flex-col gap-3 flex-1 min-w-0">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -1367,7 +1367,6 @@
                       </div>
                     </div>
 
-                    <!-- Компактные дизайнерские бейджи -->
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${transferClass}">
                         <span class="w-1.5 h-1.5 rounded-full ${transfers === 0 ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
@@ -1378,7 +1377,6 @@
                     </div>
                   </div>
 
-                  <!-- Таймлайн: Вылет ── в пути ── Прибытие -->
                   <div class="grid grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-5 pt-1">
                     <div class="text-left">
                       <div class="text-xl sm:text-2xl font-black text-aero-dark leading-none tracking-tight">${depTime}</div>
@@ -1412,7 +1410,6 @@
                   </div>
                 </div>
 
-                <!-- Правая часть: Цена и кнопка -->
                 <div class="flex lg:flex-col items-center lg:items-end justify-between gap-2.5 pt-3 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-slate-100 shrink-0 lg:min-w-[175px]">
                   <div class="flex flex-col lg:items-end">
                     <span class="text-[11px] font-bold text-slate-400 line-through whitespace-nowrap">${formatPrice(originalPrice)} сом</span>
@@ -1434,7 +1431,7 @@
       }
     });
 
-    // Поиск автобусов строго по выбранной дате + интерактивная схема мест
+    // Поиск автобусов строго по выбранной дате + статус отправления + схема мест
     let selectedBusSeat = null;
 
     function seededRandom(seedStr) {
@@ -1504,8 +1501,6 @@
       const seatName = seatKey === 'sleeper' ? 'Спальное место' : 'Обычное место (стандарт)';
       const isSpbRoute = routeKey === 'LED-BZS' || routeKey === 'BZS-LED';
       const isFromBishkek = routeKey === 'BZS-MOW' || routeKey === 'BZS-LED';
-      // Из РФ в Бишкек: Ср (3), Сб (6), Вс (0)
-      // Из Бишкека в РФ (+3 дня): Сб (6), Вт (2), Ср (3)
       const targetDays = isFromBishkek ? [6, 2, 3] : [3, 6, 0];
       const targetDaysLabel = isFromBishkek ? 'Вт, Ср, Сб' : 'Ср, Сб, Вс';
       const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
@@ -1515,7 +1510,7 @@
       if (!targetDays.includes(dayIdx)) {
         const nextDt = new Date(dt);
         while (!targetDays.includes(nextDt.getDay())) nextDt.setDate(nextDt.getDate() + 1);
-        const nextIso = nextDt.toISOString().split('T')[0];
+        const nextIso = `${nextDt.getFullYear()}-${String(nextDt.getMonth() + 1).padStart(2, '0')}-${String(nextDt.getDate()).padStart(2, '0')}`;
         resultsEl.innerHTML = `
           <div class="col-span-full rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>На <b>${selectedDate} (${dayNames[dayIdx]})</b> автобусного рейса нет. Выезды по этому направлению выполняются по <b>${targetDaysLabel}</b>. Ближайший рейс: <b>${nextIso} (${dayNames[nextDt.getDay()]})</b>.</div>
@@ -1524,43 +1519,52 @@
         return;
       }
 
-      // Генерация случайных свободных/занятых мест на каждую дату и маршрут
       const totalSeats = isSpbRoute
         ? (seatKey === 'sleeper' ? 8 : 18)
         : (seatKey === 'sleeper' ? 10 : 24);
 
-      // Определяем час отправления для выбранного маршрута
       const depHour = (routeKey === 'LED-BZS') ? 20 : (routeKey === 'MOW-BZS' ? 19 : 18);
       const now = new Date();
-      // Квантуем текущее время по 2 часа, чтобы схема менялась автоматически каждые 2 часа
-      const twoHourBucket = Math.floor(now.getTime() / (2 * 60 * 60 * 1000));
       const depDateTime = new Date(`${selectedDate}T${String(depHour).padStart(2, '0')}:00:00`);
       const hoursLeft = (depDateTime.getTime() - now.getTime()) / (60 * 60 * 1000);
 
-      // Целевое число свободных мест в зависимости от того, сколько осталось до отправления
+      // Если автобус на выбранную дату и время уже отправился — показываем статус и кнопку ближайшего рейса
+      if (hoursLeft <= 0) {
+        const nextDt = new Date(dt);
+        nextDt.setDate(nextDt.getDate() + 1);
+        while (!targetDays.includes(nextDt.getDay())) nextDt.setDate(nextDt.getDate() + 1);
+        const nextIso = `${nextDt.getFullYear()}-${String(nextDt.getMonth() + 1).padStart(2, '0')}-${String(nextDt.getDate()).padStart(2, '0')}`;
+        resultsEl.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-rose-200 bg-rose-50/80 p-5 text-sm text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-black text-lg">!</div>
+              <div>
+                <div class="font-black text-base text-rose-800">Автобус уже отправился — мест нет</div>
+                <div class="text-xs sm:text-sm text-rose-700 mt-1">Рейс <b>${route.from} → ${route.to}</b> на <b>${selectedDate}</b> (отправление в ${String(depHour).padStart(2, '0')}:00) уже уехал. Ближайший доступный рейс: <b>${nextIso} (${dayNames[nextDt.getDay()]})</b>.</div>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('bus-date').value='${nextIso}'; renderBusResults();" class="shrink-0 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm transition-all">Выбрать ${nextIso}</button>
+          </div>`;
+        return;
+      }
+
+      const twoHourBucket = Math.floor(now.getTime() / (2 * 60 * 60 * 1000));
       let targetOccupiedCount;
       if (hoursLeft <= 2) {
-        // Ближе к отправлению (18:00 при выезде в 19:00) — остаётся ровно 2 свободных места
         targetOccupiedCount = Math.max(0, totalSeats - 2);
       } else if (hoursLeft <= 6) {
-        // За 2–6 часов до выезда — остаётся 3–4 места
         const left = seatKey === 'sleeper' ? 3 : 4;
         targetOccupiedCount = Math.max(0, totalSeats - left);
       } else if (hoursLeft <= 12) {
-        // За 6–12 часов — занято ~75% мест
         targetOccupiedCount = Math.round(totalSeats * 0.75);
       } else if (hoursLeft <= 24) {
-        // За 12–24 часа — занято ~60% мест
         targetOccupiedCount = Math.round(totalSeats * 0.60);
       } else if (hoursLeft <= 72) {
-        // За 1–3 дня — занято ~45% мест
         targetOccupiedCount = Math.round(totalSeats * 0.45);
       } else {
-        // Больше 3 дней — свободно много, занято ~25% мест
         targetOccupiedCount = Math.round(totalSeats * 0.25);
       }
 
-      // Детерминированно перемешиваем номера мест с привязкой к 2-часовому окну
       const rng = seededRandom(`${routeKey}_${seatKey}_${selectedDate}_${twoHourBucket}`);
       const seatOrder = Array.from({ length: totalSeats }, (_, idx) => idx + 1);
       for (let i = seatOrder.length - 1; i > 0; i--) {
@@ -1571,22 +1575,18 @@
       const occupiedSet = new Set(seatOrder.slice(0, targetOccupiedCount));
       const freeCount = totalSeats - occupiedSet.size;
 
-      // Построение сетки мест
       let seatsGridHtml = '';
       if (seatKey === 'sleeper') {
         let rowsHtml = '';
         for (let i = 1; i <= totalSeats; i += 2) {
-          const leftNum = i;
-          const rightNum = i + 1;
           const renderSleeper = (n) => {
             if (n > totalSeats) return '<div></div>';
-            const isOcc = occupiedSet.has(n);
-            if (isOcc) {
+            if (occupiedSet.has(n)) {
               return `<button type="button" disabled title="Место №${n} занято" class="h-11 rounded-xl bg-slate-200 text-slate-400 text-xs font-bold border border-slate-300 cursor-not-allowed line-through">${n} (спал.)</button>`;
             }
             return `<button type="button" data-bus-seat-btn="${n}" onclick="selectBusSeat(${n}, '${routeKey}', '${seatKey}', '${selectedDate}')" class="bus-seat-btn h-11 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold border border-emerald-300 transition-all cursor-pointer">${n} (спал.)</button>`;
           };
-          rowsHtml += `<div class="grid grid-cols-2 gap-3">${renderSleeper(leftNum)}${renderSleeper(rightNum)}</div>`;
+          rowsHtml += `<div class="grid grid-cols-2 gap-3">${renderSleeper(i)}${renderSleeper(i + 1)}</div>`;
         }
         seatsGridHtml = `<div class="space-y-2.5 max-w-sm mx-auto">${rowsHtml}</div>`;
       } else {
@@ -1594,8 +1594,7 @@
         for (let i = 1; i <= totalSeats; i += 4) {
           const renderStd = (n) => {
             if (n > totalSeats) return '<div></div>';
-            const isOcc = occupiedSet.has(n);
-            if (isOcc) {
+            if (occupiedSet.has(n)) {
               return `<button type="button" disabled title="Место №${n} занято" class="h-9 sm:h-10 rounded-xl bg-slate-200 text-slate-400 text-xs font-bold border border-slate-300 cursor-not-allowed line-through">${n}</button>`;
             }
             return `<button type="button" data-bus-seat-btn="${n}" onclick="selectBusSeat(${n}, '${routeKey}', '${seatKey}', '${selectedDate}')" class="bus-seat-btn h-9 sm:h-10 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold border border-emerald-300 transition-all cursor-pointer">${n}</button>`;
@@ -1664,7 +1663,6 @@
       });
     }
 
-    // Двухшаговая модалка оформления
     function openBooking(encodedPayload) {
       selectedBooking = JSON.parse(decodeURIComponent(encodedPayload));
       passengerDraft = null;
@@ -1704,11 +1702,10 @@
       closeBookingModal();
     }
 
-    // PWA: установка приложения (Android Chrome + iOS Safari/Chrome)
+    // PWA
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById('pwa-install-btn');
     const pwaBanner = document.getElementById('pwa-welcome-banner');
-    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
     function showPwaBanner() {
@@ -1722,7 +1719,6 @@
       sessionStorage.setItem('pwa_banner_dismissed', '1');
     }
 
-    // Показываем кнопку в меню и баннер на всех устройствах (если ещё не установлено)
     if (!isStandalone) {
       if (installBtn) {
         installBtn.classList.remove('hidden');
@@ -1765,14 +1761,13 @@
       openLegalModal('ios-pwa-modal');
     }
 
-    // Регистрация Service Worker для установки как приложение (PWA)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       });
     }
 
-    // Мультиязычность: RU / KG (ky) / EN
+    // Мультиязычность: RU / KG / EN
     const I18N = {
       ru: {
         installBtn: 'Скачать приложение',
