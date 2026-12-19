@@ -1415,17 +1415,47 @@
       const totalSeats = isSpbRoute
         ? (seatKey === 'sleeper' ? 8 : 18)
         : (seatKey === 'sleeper' ? 10 : 24);
-      const rng = seededRandom(`${routeKey}_${seatKey}_${selectedDate}`);
-      const occupiedSet = new Set();
-      for (let i = 1; i <= totalSeats; i++) {
-        if (rng() < 0.38) occupiedSet.add(i);
+
+      // Определяем час отправления для выбранного маршрута
+      const depHour = (routeKey === 'LED-BZS') ? 20 : (routeKey === 'MOW-BZS' ? 19 : 18);
+      const now = new Date();
+      // Квантуем текущее время по 2 часа, чтобы схема менялась автоматически каждые 2 часа
+      const twoHourBucket = Math.floor(now.getTime() / (2 * 60 * 60 * 1000));
+      const depDateTime = new Date(`${selectedDate}T${String(depHour).padStart(2, '0')}:00:00`);
+      const hoursLeft = (depDateTime.getTime() - now.getTime()) / (60 * 60 * 1000);
+
+      // Целевое число свободных мест в зависимости от того, сколько осталось до отправления
+      let targetOccupiedCount;
+      if (hoursLeft <= 2) {
+        // Ближе к отправлению (18:00 при выезде в 19:00) — остаётся ровно 2 свободных места
+        targetOccupiedCount = Math.max(0, totalSeats - 2);
+      } else if (hoursLeft <= 6) {
+        // За 2–6 часов до выезда — остаётся 3–4 места
+        const left = seatKey === 'sleeper' ? 3 : 4;
+        targetOccupiedCount = Math.max(0, totalSeats - left);
+      } else if (hoursLeft <= 12) {
+        // За 6–12 часов — занято ~75% мест
+        targetOccupiedCount = Math.round(totalSeats * 0.75);
+      } else if (hoursLeft <= 24) {
+        // За 12–24 часа — занято ~60% мест
+        targetOccupiedCount = Math.round(totalSeats * 0.60);
+      } else if (hoursLeft <= 72) {
+        // За 1–3 дня — занято ~45% мест
+        targetOccupiedCount = Math.round(totalSeats * 0.45);
+      } else {
+        // Больше 3 дней — свободно много, занято ~25% мест
+        targetOccupiedCount = Math.round(totalSeats * 0.25);
       }
-      // Гарантируем минимум 3 свободных места
-      if (occupiedSet.size >= totalSeats - 2) {
-        occupiedSet.delete(1);
-        occupiedSet.delete(2);
-        occupiedSet.delete(3);
+
+      // Детерминированно перемешиваем номера мест с привязкой к 2-часовому окну
+      const rng = seededRandom(`${routeKey}_${seatKey}_${selectedDate}_${twoHourBucket}`);
+      const seatOrder = Array.from({ length: totalSeats }, (_, idx) => idx + 1);
+      for (let i = seatOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [seatOrder[i], seatOrder[j]] = [seatOrder[j], seatOrder[i]];
       }
+
+      const occupiedSet = new Set(seatOrder.slice(0, targetOccupiedCount));
       const freeCount = totalSeats - occupiedSet.size;
 
       // Построение сетки мест
