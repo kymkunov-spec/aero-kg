@@ -1271,12 +1271,15 @@
           const transferClass = transfers === 0
             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
             : 'bg-amber-50 text-amber-700 border-amber-200';
-          const totalPrice = (Number(item.price) || 0) * pax;
+          const originalPrice = (Number(item.price) || 0) * pax;
+          const discountRng = seededRandom(`${code}_${item.flight_number || ''}_${item.departure_at || ''}_${origCode}_${destCode}`);
+          const discountPct = 10 + Math.floor(discountRng() * 6); // от 10% до 15%
+          const totalPrice = Math.round(originalPrice * (1 - discountPct / 100));
           const paxText = getPaxDetailText();
           const payload = encodeURIComponent(JSON.stringify({
             title: `${airlineName}: ${origName} (${origCode}) → ${destName} (${destCode})`,
-            meta: `${depDay}, ${depTime} • ${transferLabel} • ${formatDuration(item.duration_to || item.duration)} • ${paxText}`,
-            price: `${formatPrice(totalPrice)} сом`
+            meta: `${depDay}, ${depTime} • ${transferLabel} • ${formatDuration(item.duration_to || item.duration)} • ${paxText} • Скидка −${discountPct}%`,
+            price: `${formatPrice(totalPrice)} сом (вместо ${formatPrice(originalPrice)} сом)`
           }));
 
           return `
@@ -1293,6 +1296,7 @@
                     <span class="text-sm font-extrabold text-aero-dark truncate">${airlineName}</span>
                     ${item.flight_number ? `<span class="text-[11px] font-bold text-slate-400">${code} ${item.flight_number}</span>` : ''}
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${transferClass}">${transferLabel}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-600 border border-rose-200">−${discountPct}%</span>
                   </div>
                   <div class="text-xs sm:text-sm font-bold text-slate-700 mt-1">
                     ${depTime} <span class="text-slate-400 font-medium">(${origCode})</span> → <span class="text-slate-400 font-medium">(${destCode})</span>
@@ -1301,7 +1305,10 @@
                 </div>
               </div>
               <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70">
-                <div class="text-xl font-black text-aero-dark whitespace-nowrap">${formatPrice(totalPrice)} сом</div>
+                <div class="flex flex-col sm:items-end">
+                  <div class="text-xs font-bold text-slate-400 line-through whitespace-nowrap">${formatPrice(originalPrice)} сом</div>
+                  <div class="text-xl font-black text-aero-dark whitespace-nowrap">${formatPrice(totalPrice)} сом</div>
+                </div>
                 <button type="button" onclick="openBooking('${payload}')" class="btn-shine px-4 py-2 rounded-xl bg-aero-blue hover:bg-aero-sky text-white text-xs font-extrabold shadow-sm transition-all whitespace-nowrap">
                   Оформить
                 </button>
