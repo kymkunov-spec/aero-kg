@@ -1454,11 +1454,13 @@
       sessionStorage.setItem('pwa_banner_dismissed', '1');
     }
 
-    if (installBtn && isIos && !isStandalone) {
-      installBtn.classList.remove('hidden');
-      installBtn.classList.add('inline-flex');
-      // Показываем уведомление с небольшой задержкой при входе
-      setTimeout(showPwaBanner, 1800);
+    // Показываем кнопку в меню и баннер на всех устройствах (если ещё не установлено)
+    if (!isStandalone) {
+      if (installBtn) {
+        installBtn.classList.remove('hidden');
+        installBtn.classList.add('inline-flex');
+      }
+      setTimeout(showPwaBanner, 1500);
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1467,8 +1469,8 @@
       if (installBtn && !isStandalone) {
         installBtn.classList.remove('hidden');
         installBtn.classList.add('inline-flex');
-        setTimeout(showPwaBanner, 1500);
       }
+      showPwaBanner();
     });
 
     window.addEventListener('appinstalled', () => {
@@ -1492,9 +1494,7 @@
         dismissPwaBanner();
         return;
       }
-      if (isIos && !isStandalone) {
-        openLegalModal('ios-pwa-modal');
-      }
+      openLegalModal('ios-pwa-modal');
     }
 
     // Регистрация Service Worker для установки как приложение (PWA)
@@ -1507,7 +1507,7 @@
     // Мультиязычность: RU / KG (ky) / EN
     const I18N = {
       ru: {
-        installBtn: 'Скачать',
+        installBtn: 'Скачать приложение',
         heroBadge: 'Официальная авиакасса • 24/7',
         heroTitle: 'Дешёвые авиабилеты<br class="hidden sm:block" /> из Кыргызстана',
         heroSubtitle: 'Сравниваем цены авиакомпаний и продаём без скрытых комиссий. Электронный билет приходит на почту и в WhatsApp.',
@@ -1530,7 +1530,7 @@
         btnFindBus: 'Найти автобус'
       },
       ky: {
-        installBtn: 'Жүктөө',
+        installBtn: 'Тиркемени жүктөө',
         heroBadge: 'Расмий авиакасса • 24/7',
         heroTitle: 'Кыргызстандан<br class="hidden sm:block" /> арзан авиабилеттер',
         heroSubtitle: 'Авиакомпаниялардын бааларын салыштырып, жашыруун комиссиясыз сатабыз. Электрондук билет почтага жана WhatsAppка келет.',
@@ -1553,7 +1553,7 @@
         btnFindBus: 'Автобус издөө'
       },
       en: {
-        installBtn: 'Install',
+        installBtn: 'Install app',
         heroBadge: 'Official Ticket Office • 24/7',
         heroTitle: 'Cheap flights<br class="hidden sm:block" /> from Kyrgyzstan',
         heroSubtitle: 'We compare airline fares and sell with no hidden fees. Your e-ticket arrives via email and WhatsApp.',
