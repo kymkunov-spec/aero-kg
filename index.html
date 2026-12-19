@@ -952,6 +952,28 @@
           <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
             <input type="radio" name="pay-method" value="Элкарт" class="accent-slate-900" />
             <span class="text-sm font-bold text-slate-800">Элкарт</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
+            <input type="radio" name="pay-method" value="VISA / Mastercard" class="accent-slate-900" />
+            <span class="text-sm font-bold text-slate-800">VISA / Mastercard</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
+            <input type="radio" name="pay-method" value="Наличные в офисе" class="accent-slate-900" />
+            <span class="text-sm font-bold text-slate-800">Наличные в офисе</span>
+          </label>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="backToPassengerStep()" class="h-12 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+            ← Назад
+          </button>
+          <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-shine flex-1 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-lg transition-all">
+            Подтвердить в WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== PWA INSTALL BANNER (уведомление при входе) ==================== -->
   <div id="pwa-welcome-banner" class="hidden fixed inset-x-3 sm:inset-x-auto sm:left-5 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl border border-sky-200/90 shadow-2xl p-3.5 sm:p-4 animate-fade-up">
     <div class="flex items-center gap-3">
