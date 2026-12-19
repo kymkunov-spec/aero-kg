@@ -1063,6 +1063,24 @@
       BJS: 'Пекин', PEK: 'Шоуду', PKX: 'Дасин',
       TYO: 'Токио', HND: 'Ханэда', NRT: 'Нарита'
     };
+    const AIRPORT_TZ = {
+      MOW: 'Europe/Moscow', DME: 'Europe/Moscow', SVO: 'Europe/Moscow', VKO: 'Europe/Moscow', ZIA: 'Europe/Moscow',
+      LED: 'Europe/Moscow', KZN: 'Europe/Moscow',
+      FRU: 'Asia/Bishkek', BZS: 'Asia/Bishkek', BSZ: 'Asia/Bishkek', OSS: 'Asia/Bishkek',
+      TAL: 'Asia/Bishkek', NRN: 'Asia/Bishkek', BAX: 'Asia/Bishkek',
+      SVX: 'Asia/Yekaterinburg', TJM: 'Asia/Yekaterinburg',
+      OVB: 'Asia/Novosibirsk', KJA: 'Asia/Krasnoyarsk', IKT: 'Asia/Irkutsk', YKS: 'Asia/Yakutsk',
+      IST: 'Europe/Istanbul', SAW: 'Europe/Istanbul', ESB: 'Europe/Istanbul', ADB: 'Europe/Istanbul',
+      DXB: 'Asia/Dubai',
+      ALA: 'Asia/Almaty', NQZ: 'Asia/Almaty',
+      TAS: 'Asia/Tashkent', FEG: 'Asia/Tashkent', AZN: 'Asia/Tashkent',
+      DYU: 'Asia/Dushanbe', LBD: 'Asia/Dushanbe',
+      PAR: 'Europe/Paris', CDG: 'Europe/Paris', ORY: 'Europe/Paris',
+      MIL: 'Europe/Rome', MXP: 'Europe/Rome', LIN: 'Europe/Rome',
+      SEL: 'Asia/Seoul', ICN: 'Asia/Seoul',
+      BJS: 'Asia/Shanghai', PEK: 'Asia/Shanghai', PKX: 'Asia/Shanghai',
+      TYO: 'Asia/Tokyo', HND: 'Asia/Tokyo', NRT: 'Asia/Tokyo'
+    };
     const BUS_STATIONS = {
       MOW: 'Международный автовокзал «Южные Ворота», Адрес: Москва, 19-й км МКАД, вл. 20, стр. 2 (территория ТК «Южные Ворота»). Отправление в 19:00',
       LED: 'Автовокзал №2, Набережная Обводного канала 36 • 20:00',
@@ -1258,25 +1276,35 @@
           const destCode = (item.destination_airport || destination || '').toUpperCase();
           const origName = AIRPORT_NAMES[origCode] || origCode;
           const destName = AIRPORT_NAMES[destCode] || destCode;
+          const depTz = AIRPORT_TZ[origCode] || undefined;
+          const arrTz = AIRPORT_TZ[destCode] || undefined;
           const depDate = item.departure_at ? new Date(item.departure_at) : null;
           const depTime = depDate && !isNaN(depDate)
-            ? depDate.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+            ? depDate.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: depTz })
             : '--:--';
           const depDay = depDate && !isNaN(depDate)
-            ? depDate.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
+            ? depDate.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', timeZone: depTz })
             : departureAt;
           const durMinutes = Number(item.duration_to || item.duration || 0);
           const arrDate = (depDate && !isNaN(depDate) && durMinutes > 0)
             ? new Date(depDate.getTime() + durMinutes * 60000)
             : null;
           const arrTime = arrDate && !isNaN(arrDate)
-            ? arrDate.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+            ? arrDate.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: arrTz })
             : '--:--';
           const arrDay = arrDate && !isNaN(arrDate)
-            ? arrDate.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
+            ? arrDate.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', timeZone: arrTz })
             : '';
-          const dayDiff = (depDate && arrDate)
-            ? Math.round((new Date(arrDate.getFullYear(), arrDate.getMonth(), arrDate.getDate()) - new Date(depDate.getFullYear(), depDate.getMonth(), depDate.getDate())) / 86400000)
+          const toIsoLocalDay = (d, tz) => {
+            if (!d || isNaN(d)) return '';
+            const parts = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz }).formatToParts(d);
+            const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+            return `${map.year}-${map.month}-${map.day}`;
+          };
+          const depLocalIso = toIsoLocalDay(depDate, depTz);
+          const arrLocalIso = toIsoLocalDay(arrDate, arrTz);
+          const dayDiff = (depLocalIso && arrLocalIso)
+            ? Math.round((new Date(arrLocalIso + 'T12:00:00Z') - new Date(depLocalIso + 'T12:00:00Z')) / 86400000)
             : 0;
           const transfers = Number(item.transfers || 0);
           const transferLabel = transfers === 0
