@@ -1274,7 +1274,10 @@
             : 'bg-amber-50 text-amber-700 border-amber-200';
           const originalPrice = (Number(item.price) || 0) * pax;
           const discountRng = seededRandom(`${code}_${item.flight_number || ''}_${item.departure_at || ''}_${origCode}_${destCode}`);
-          const discountPct = 10 + Math.floor(discountRng() * 6); // от 10% до 15%
+          // Прямые рейсы в топе получают повышенную скидку 15–20%, рейсы с пересадками — 10–15%
+          const discountPct = transfers === 0
+            ? 15 + Math.floor(discountRng() * 6) // 15%..20%
+            : 10 + Math.floor(discountRng() * 6); // 10%..15%
           const totalPrice = Math.round(originalPrice * (1 - discountPct / 100));
           const paxText = getPaxDetailText();
           const payload = encodeURIComponent(JSON.stringify({
