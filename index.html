@@ -1279,6 +1279,24 @@
             ? 15 + Math.floor(discountRng() * 6) // 15%..20%
             : 10 + Math.floor(discountRng() * 6); // 10%..15%
           const totalPrice = Math.round(originalPrice * (1 - discountPct / 100));
+
+          // Остаток билетов на рейс (от 2 до 12, стабильно для одного и того же рейса)
+          const seatsRng = seededRandom(`seats_${code}_${item.flight_number || ''}_${item.departure_at || ''}_${origCode}_${destCode}`);
+          const seatsLeft = Math.max(pax, 2 + Math.floor(seatsRng() * 11));
+          const seatWord = (n) => {
+            const mod10 = n % 10;
+            const mod100 = n % 100;
+            if (mod10 === 1 && mod100 !== 11) return 'билет';
+            if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'билета';
+            return 'билетов';
+          };
+          const seatsBadgeClass = seatsLeft <= 3
+            ? 'bg-rose-50 text-rose-700 border-rose-200'
+            : seatsLeft <= 5
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-sky-50 text-aero-blue border-sky-200';
+          const seatsText = `Осталось ${seatsLeft} ${seatWord(seatsLeft)}`;
+
           const paxText = getPaxDetailText();
           const payload = encodeURIComponent(JSON.stringify({
             title: `${airlineName}: ${origName} (${origCode}) → ${destName} (${destCode})`,
@@ -1301,6 +1319,7 @@
                     ${item.flight_number ? `<span class="text-[11px] font-bold text-slate-400">${code} ${item.flight_number}</span>` : ''}
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${transferClass}">${transferLabel}</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-600 border border-rose-200">−${discountPct}%</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${seatsBadgeClass}">${seatsText}</span>
                   </div>
                   <div class="text-xs sm:text-sm font-bold text-slate-700 mt-1">
                     ${depTime} <span class="text-slate-400 font-medium">(${origCode})</span> → <span class="text-slate-400 font-medium">(${destCode})</span>
