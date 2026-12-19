@@ -267,9 +267,77 @@
                 <option value="BZS">Бишкек — Манас (BZS)</option>
                 <option value="OSS">Ош (OSS)</option>
                 <option value="LED">Санкт-Петербург (LED)</option>
-                <option value="IST">Стамбул (IST)</option>
-                <option value="DXB">Дубай (DXB)</option>
+                <option value="SVX">Екатеринбург (SVX)</option>
                 <option value="OVB">Новосибирск (OVB)</option>
+                <option value="KJA">Красноярск (KJA)</option>
+                <option value="IKT">Иркутск (IKT)</option>
+                <option value="TJM">Тюмень (TJM)</option>
+                <option value="KZN">Казань (KZN)</option>
+                <option value="YKS">Якутск (YKS)</option>
+                <option value="IST">Стамбул (IST)</option>
+                <option value="ESB">Анкара (ESB)</option>
+                <option value="ADB">Измир (ADB)</option>
+                <option value="DXB">Дубай (DXB)</option>
+                <option value="ALA">Алматы (ALA)</option>
+                <option value="NQZ">Астана (NQZ)</option>
+                <option value="TAS">Ташкент (TAS)</option>
+                <option value="FEG">Фергана (FEG)</option>
+                <option value="AZN">Андижан (AZN)</option>
+                <option value="DYU">Душанбе (DYU)</option>
+                <option value="LBD">Худжанд (LBD)</option>
+                <option value="TAL">Талас (TAL)</option>
+                <option value="NRN">Нарын (NRN)</option>
+                <option value="BAX">Баткен (BAX)</option>
+                <option value="PAR">Париж (PAR)</option>
+                <option value="MIL">Милан (MIL)</option>
+                <option value="SEL">Сеул (SEL)</option>
+                <option value="BJS">Пекин (BJS)</option>
+                <option value="TYO">Токио (TYO)</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="swapAirports()" title="Поменять города местами"
+                    class="self-center sm:my-auto -my-3 z-10 w-9 h-9 rounded-full bg-white border border-slate-200 shadow-sm hover:border-aero-blue hover:text-aero-blue text-slate-500 flex items-center justify-center shrink-0 transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+            </button>
+
+            <div class="flex-1 min-w-0 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70">
+              <label for="flight-to" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Куда</label>
+              <select id="flight-to" class="w-full min-w-0 bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer">
+                <option value="BZS" selected>Бишкек — Манас (BZS)</option>
+                <option value="OSS">Ош (OSS)</option>
+                <option value="MOW">Москва (все аэропорты)</option>
+                <option value="DME">Москва — Домодедово (DME)</option>
+                <option value="SVO">Москва — Шереметьево (SVO)</option>
+                <option value="VKO">Москва — Внуково (VKO)</option>
+                <option value="ZIA">Москва — Жуковский (ZIA)</option>
+                <option value="LED">Санкт-Петербург (LED)</option>
+                <option value="SVX">Екатеринбург (SVX)</option>
+                <option value="OVB">Новосибирск (OVB)</option>
+                <option value="KJA">Красноярск (KJA)</option>
+                <option value="IKT">Иркутск (IKT)</option>
+                <option value="TJM">Тюмень (TJM)</option>
+                <option value="KZN">Казань (KZN)</option>
+                <option value="YKS">Якутск (YKS)</option>
+                <option value="IST">Стамбул (IST)</option>
+                <option value="ESB">Анкара (ESB)</option>
+                <option value="ADB">Измир (ADB)</option>
+                <option value="DXB">Дубай (DXB)</option>
+                <option value="ALA">Алматы (ALA)</option>
+                <option value="NQZ">Астана (NQZ)</option>
+                <option value="TAS">Ташкент (TAS)</option>
+                <option value="FEG">Фергана (FEG)</option>
+                <option value="AZN">Андижан (AZN)</option>
+                <option value="DYU">Душанбе (DYU)</option>
+                <option value="LBD">Худжанд (LBD)</option>
+                <option value="TAL">Талас (TAL)</option>
+                <option value="NRN">Нарын (NRN)</option>
+                <option value="BAX">Баткен (BAX)</option>
+                <option value="PAR">Париж (PAR)</option>
+                <option value="MIL">Милан (MIL)</option>
+                <option value="SEL">Сеул (SEL)</option>
+                <option value="BJS">Пекин (BJS)</option>
+                <option value="TYO">Токио (TYO)</option>
               </select>
             </div>
 
@@ -968,8 +1036,18 @@
     };
     const AIRPORT_NAMES = {
       MOW: 'Москва', DME: 'Домодедово', SVO: 'Шереметьево', VKO: 'Внуково', ZIA: 'Жуковский',
-      FRU: 'Манас', BZS: 'Манас', OSS: 'Ош',
-      LED: 'Пулково', IST: 'Стамбул', SAW: 'Сабиха Гёкчен', DXB: 'Дубай', OVB: 'Толмачёво'
+      FRU: 'Манас', BZS: 'Манас', BSZ: 'Манас', OSS: 'Ош',
+      LED: 'Пулково', SVX: 'Екатеринбург', OVB: 'Новосибирск', KJA: 'Красноярск', IKT: 'Иркутск',
+      TJM: 'Тюмень', KZN: 'Казань', YKS: 'Якутск',
+      IST: 'Стамбул', SAW: 'Сабиха Гёкчен', ESB: 'Анкара', ADB: 'Измир', DXB: 'Дубай',
+      ALA: 'Алматы', NQZ: 'Астана', TAS: 'Ташкент', FEG: 'Фергана', AZN: 'Андижан',
+      DYU: 'Душанбе', LBD: 'Худжанд',
+      TAL: 'Талас', NRN: 'Нарын', BAX: 'Баткен',
+      PAR: 'Париж', CDG: 'Шарль де Голль', ORY: 'Орли',
+      MIL: 'Милан', MXP: 'Мальпенса', LIN: 'Линате',
+      SEL: 'Сеул', ICN: 'Инчхон',
+      BJS: 'Пекин', PEK: 'Шоуду', PKX: 'Дасин',
+      TYO: 'Токио', HND: 'Ханэда', NRT: 'Нарита'
     };
     const BUS_STATIONS = {
       MOW: 'Автовокзал «Котельники», Новорязанское шоссе 3 • 19:00',
