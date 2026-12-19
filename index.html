@@ -1221,6 +1221,7 @@
       const countEl = document.getElementById('flight-results-count');
       wrap.classList.remove('hidden');
       box.innerHTML = '<div class="p-6 text-center text-sm font-semibold text-slate-500">Ищем рейсы...</div>';
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       try {
         const params = new URLSearchParams({ origin, destination, departure_at: departureAt, currency: 'kgs' });
@@ -1315,6 +1316,9 @@
               </div>
             </div>`;
         }).join('');
+        requestAnimationFrame(() => {
+          wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       } catch (err) {
         if (countEl) countEl.textContent = 'Ошибка';
         box.innerHTML = `<div class="p-6 text-center text-sm font-semibold text-rose-600">Не удалось загрузить рейсы: ${err.message}</div>`;
