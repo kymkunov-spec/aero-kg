@@ -133,16 +133,16 @@
   <!-- ==================== HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm pt-[env(safe-area-inset-top)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Логотип слева -->
-      <a href="#" class="group flex items-center gap-2 shrink-0 min-w-0">
-        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
+      <!-- Логотип слева: переход на главную и обновление -->
+      <a href="/" onclick="window.location.href = '/'; return false;" title="На главную — обновить страницу" class="group flex items-center gap-2 shrink-0 min-w-0 cursor-pointer">
+        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
           <img src="/logo.png" alt="SAMOLYOT.KG" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-aero-dark','via-aero-blue','to-aero-sky'); this.nextElementSibling.classList.remove('hidden');" />
           <svg class="hidden w-4 h-4 sm:w-5 sm:h-5 text-white -rotate-45" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/>
           </svg>
         </div>
         <div class="leading-tight min-w-0">
-          <div class="text-[13px] sm:text-xl font-black tracking-tight text-aero-dark whitespace-nowrap">SAMOLYOT<span class="text-aero-blue">.KG</span></div>
+          <div class="text-[14px] sm:text-xl font-black tracking-tight text-aero-dark whitespace-nowrap">SAMOLYOT<span class="text-aero-blue">.KG</span></div>
           <div class="hidden sm:block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Авиабилеты и автобусные туры</div>
         </div>
       </a>
@@ -153,32 +153,25 @@
         <a href="#offices" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 transition-colors">Офис в Бишкеке</a>
       </div>
 
-      <!-- Правый компактный блок: Язык + Скачать + Меню с краю -->
+      <!-- Правый компактный блок: только Язык + Меню (чисто и просторно на любых телефонах) -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <!-- Компактный переключатель языка с флагами: RU / KG / EN -->
         <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200/80 p-0.5 text-[10px] sm:text-xs font-extrabold shrink-0" role="group" aria-label="Выбор языка">
-          <button type="button" data-lang-btn="ru" onclick="setLanguage('ru')" class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1 rounded-lg bg-white text-aero-blue shadow-sm transition-all whitespace-nowrap">
+          <button type="button" data-lang-btn="ru" onclick="setLanguage('ru')" class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg bg-white text-aero-blue shadow-sm transition-all whitespace-nowrap">
             <span aria-hidden="true">🇷🇺</span><span class="hidden min-[380px]:inline">RU</span>
           </button>
-          <button type="button" data-lang-btn="ky" onclick="setLanguage('ky')" class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1 rounded-lg text-slate-500 hover:text-aero-dark transition-all whitespace-nowrap">
+          <button type="button" data-lang-btn="ky" onclick="setLanguage('ky')" class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all whitespace-nowrap">
             <span aria-hidden="true">🇰🇬</span><span class="hidden min-[380px]:inline">KG</span>
           </button>
-          <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1 rounded-lg text-slate-500 hover:text-aero-dark transition-all whitespace-nowrap">
+          <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-slate-500 hover:text-aero-dark transition-all whitespace-nowrap">
             <span aria-hidden="true">🇬🇧</span><span class="hidden min-[380px]:inline">EN</span>
           </button>
         </div>
 
-        <!-- Кнопка установки PWA (на узких телефонах иконка, на экранах пошире — с текстом) -->
-        <button type="button" id="pwa-install-btn" onclick="installPwa()" aria-label="Скачать приложение" title="Скачать приложение"
-                class="hidden items-center justify-center gap-1.5 h-8 sm:h-9 px-2 sm:px-3.5 rounded-xl bg-aero-blue hover:bg-aero-sky text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition-all whitespace-nowrap shrink-0">
-          <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          <span data-i18n="installBtn" class="hidden sm:inline">Скачать</span>
-        </button>
-
         <!-- Кнопка МЕНЮ с самого правого края -->
         <div class="relative shrink-0" id="header-menu-wrap">
           <button type="button" id="header-menu-btn" onclick="toggleHeaderMenu(event)" aria-expanded="false" aria-controls="header-menu-dropdown" aria-label="Открыть меню"
-                  class="inline-flex items-center justify-center gap-1.5 h-8 sm:h-9 px-2 sm:px-3.5 rounded-xl bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 text-aero-blue text-[11px] sm:text-sm font-extrabold border border-sky-200/90 shadow-sm transition-all whitespace-nowrap">
+                  class="inline-flex items-center justify-center gap-1.5 h-8 sm:h-10 px-2.5 sm:px-4 rounded-xl bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 text-aero-blue text-[11px] sm:text-sm font-extrabold border border-sky-200/90 shadow-sm transition-all whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16"/>
             </svg>
@@ -187,6 +180,13 @@
           </button>
 
           <div id="header-menu-dropdown" class="hidden fixed sm:absolute right-3 sm:right-0 top-[calc(3.5rem+env(safe-area-inset-top)+0.5rem)] sm:top-[calc(100%+10px)] w-64 max-w-[calc(100vw-1.5rem)] max-h-[75vh] overflow-y-auto bg-white rounded-2xl border border-sky-100 shadow-2xl p-2 z-50">
+            <!-- Кнопка установки приложения прямо внутри меню -->
+            <button type="button" id="pwa-install-btn" onclick="closeHeaderMenu(); installPwa();"
+                    class="hidden w-full mb-1.5 items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-aero-blue to-aero-sky hover:brightness-110 text-white text-xs font-extrabold shadow-sm transition-all">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span data-i18n="installBtn">Скачать приложение</span>
+            </button>
+
             <a href="#flights" onclick="closeHeaderMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-sky-50 hover:text-aero-blue transition-colors">
               <span class="inline-flex items-center gap-2">
                 <svg class="w-3.5 h-3.5 text-aero-sky -rotate-45" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg>
@@ -952,23 +952,23 @@
           <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
             <input type="radio" name="pay-method" value="Элкарт" class="accent-slate-900" />
             <span class="text-sm font-bold text-slate-800">Элкарт</span>
-          </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
-            <input type="radio" name="pay-method" value="VISA / Mastercard" class="accent-slate-900" />
-            <span class="text-sm font-bold text-slate-800">VISA / Mastercard</span>
-          </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
-            <input type="radio" name="pay-method" value="Наличные в офисе" class="accent-slate-900" />
-            <span class="text-sm font-bold text-slate-800">Наличные в офисе</span>
-          </label>
-        </div>
-        <div class="flex items-center gap-2.5 pt-2">
-          <button type="button" onclick="backToPassengerStep()" class="px-4 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-all">← Назад</button>
-          <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-shine flex-1 h-12 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:brightness-110 text-white text-sm font-extrabold shadow-lg transition-all">
-            Подтвердить и перейти в WhatsApp
-          </button>
-        </div>
+  <!-- ==================== PWA INSTALL BANNER (уведомление при входе) ==================== -->
+  <div id="pwa-welcome-banner" class="hidden fixed inset-x-3 sm:inset-x-auto sm:left-5 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl border border-sky-200/90 shadow-2xl p-3.5 sm:p-4 animate-fade-up">
+    <div class="flex items-center gap-3">
+      <img src="/logo.png" alt="SAMOLYOT.KG" class="w-11 h-11 rounded-xl border border-slate-200 object-cover shrink-0 shadow-sm" onerror="this.style.display='none'" />
+      <div class="flex-1 min-w-0">
+        <div class="text-xs sm:text-sm font-black text-aero-dark truncate">Приложение SAMOLYOT.KG</div>
+        <div class="text-[11px] text-slate-500 leading-snug mt-0.5">Установите на телефон — билеты всегда под рукой!</div>
       </div>
+      <button type="button" onclick="dismissPwaBanner()" aria-label="Закрыть" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-black flex items-center justify-center shrink-0">✕</button>
+    </div>
+    <div class="flex items-center gap-2 mt-3">
+      <button type="button" onclick="dismissPwaBanner(); installPwa();" class="btn-shine flex-1 h-9 rounded-xl bg-gradient-to-r from-aero-blue to-aero-sky hover:brightness-110 text-white text-xs font-extrabold shadow-sm transition-all">
+        Скачать приложение
+      </button>
+      <button type="button" onclick="dismissPwaBanner()" class="h-9 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition-colors">
+        Позже
+      </button>
     </div>
   </div>
 
@@ -1439,12 +1439,26 @@
     // PWA: установка приложения (Android Chrome + iOS Safari/Chrome)
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById('pwa-install-btn');
+    const pwaBanner = document.getElementById('pwa-welcome-banner');
     const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    function showPwaBanner() {
+      if (!pwaBanner || isStandalone) return;
+      if (sessionStorage.getItem('pwa_banner_dismissed') === '1') return;
+      pwaBanner.classList.remove('hidden');
+    }
+
+    function dismissPwaBanner() {
+      if (pwaBanner) pwaBanner.classList.add('hidden');
+      sessionStorage.setItem('pwa_banner_dismissed', '1');
+    }
 
     if (installBtn && isIos && !isStandalone) {
       installBtn.classList.remove('hidden');
       installBtn.classList.add('inline-flex');
+      // Показываем уведомление с небольшой задержкой при входе
+      setTimeout(showPwaBanner, 1800);
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1453,6 +1467,7 @@
       if (installBtn && !isStandalone) {
         installBtn.classList.remove('hidden');
         installBtn.classList.add('inline-flex');
+        setTimeout(showPwaBanner, 1500);
       }
     });
 
@@ -1462,6 +1477,7 @@
         installBtn.classList.add('hidden');
         installBtn.classList.remove('inline-flex');
       }
+      dismissPwaBanner();
     });
 
     async function installPwa() {
@@ -1473,6 +1489,7 @@
           installBtn.classList.add('hidden');
           installBtn.classList.remove('inline-flex');
         }
+        dismissPwaBanner();
         return;
       }
       if (isIos && !isStandalone) {
