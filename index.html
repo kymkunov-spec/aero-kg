@@ -200,11 +200,24 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <!-- Компактный переключатель языка с флагами: RU / KG / EN -->
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200/80 p-0.5 text-[10px] sm:text-xs font-extrabold shrink-0" role="group" aria-label="Выбор языка">
+          <button type="button" data-lang-btn="ru" onclick="setLanguage('ru')" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-lg bg-white text-aero-blue shadow-sm transition-all">
+            <span aria-hidden="true">🇷🇺</span><span>RU</span>
+          </button>
+          <button type="button" data-lang-btn="ky" onclick="setLanguage('ky')" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-lg text-slate-500 hover:text-aero-dark transition-all">
+            <span aria-hidden="true">🇰🇬</span><span>KG</span>
+          </button>
+          <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-lg text-slate-500 hover:text-aero-dark transition-all">
+            <span aria-hidden="true">🇬🇧</span><span>EN</span>
+          </button>
+        </div>
+
         <!-- Кнопка установки PWA (Android Chrome + iOS Safari/Chrome) -->
         <button type="button" id="pwa-install-btn" onclick="installPwa()"
                 class="hidden items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 rounded-xl bg-aero-blue hover:bg-aero-sky text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition-all whitespace-nowrap shrink-0">
           <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          <span>Скачать</span>
+          <span data-i18n="installBtn">Скачать</span>
         </button>
       </div>
     </div>
@@ -219,12 +232,12 @@
       <div class="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
         <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-100 bg-white/15 border border-white/20 px-4 py-1.5 rounded-full mb-4">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-          Официальная авиакасса • 24/7
+          <span data-i18n="heroBadge">Официальная авиакасса • 24/7</span>
         </span>
-        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] drop-shadow-sm">
+        <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] drop-shadow-sm">
           Дешёвые авиабилеты<br class="hidden sm:block" /> из Кыргызстана
         </h1>
-        <p class="text-sm sm:text-base text-sky-50/95 mt-3.5 max-w-2xl mx-auto leading-relaxed">
+        <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-sky-50/95 mt-3.5 max-w-2xl mx-auto leading-relaxed">
           Сравниваем цены авиакомпаний и продаём без скрытых комиссий. Электронный билет приходит на почту и в WhatsApp.
         </p>
       </div>
@@ -233,22 +246,22 @@
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex p-1 rounded-full bg-white/15 border border-white/20">
-            <button type="button" id="trip-oneway" onclick="setTripType('oneway')"
+            <button type="button" id="trip-oneway" data-i18n="tripOneWay" onclick="setTripType('oneway')"
                     class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aero-blue shadow-sm transition-all">
               В одну сторону
             </button>
-            <button type="button" id="trip-round" onclick="setTripType('round')"
+            <button type="button" id="trip-round" data-i18n="tripRound" onclick="setTripType('round')"
                     class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white/90 hover:text-white transition-all">
               Туда и обратно
             </button>
           </div>
           <div class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-white/90 bg-white/10 border border-white/15 px-3.5 py-2 rounded-full">
-            <span>Класс: Эконом</span>
+            <span data-i18n="classEconomy">Класс: Эконом</span>
           </div>
         </div>
         <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-sky-50">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Живой поиск тарифов • Без скрытых комиссий
+          <span data-i18n="liveSearch">Живой поиск тарифов • Без скрытых комиссий</span>
         </div>
       </div>
 
@@ -257,9 +270,9 @@
         <form id="flight-form" class="flex flex-col lg:flex-row items-stretch gap-2">
           <div class="flex-1 flex flex-col sm:flex-row items-stretch gap-2 relative min-w-0">
             <div class="flex-1 min-w-0 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70">
-              <label for="flight-from" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Откуда</label>
+              <label for="flight-from" data-i18n="labelFrom" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Откуда</label>
               <select id="flight-from" class="w-full min-w-0 bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer">
-                <option value="MOW">Москва (все аэропорты)</option>
+                <option value="MOW" selected>Москва (все аэропорты)</option>
                 <option value="DME">Москва — Домодедово (DME)</option>
                 <option value="SVO">Москва — Шереметьево (SVO)</option>
                 <option value="VKO">Москва — Внуково (VKO)</option>
@@ -302,7 +315,7 @@
             </button>
 
             <div class="flex-1 min-w-0 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70">
-              <label for="flight-to" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Куда</label>
+              <label for="flight-to" data-i18n="labelTo" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Куда</label>
               <select id="flight-to" class="w-full min-w-0 bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer">
                 <option value="BZS" selected>Бишкек — Манас (BZS)</option>
                 <option value="OSS">Ош (OSS)</option>
@@ -343,18 +356,18 @@
           </div>
 
           <div class="lg:w-44 min-w-0 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70">
-            <label for="flight-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Дата отправления</label>
+            <label for="flight-date" data-i18n="labelDepDate" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Дата отправления</label>
             <input type="date" id="flight-date" required class="w-full min-w-0 bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer" />
           </div>
 
           <div id="return-date-wrap" class="hidden lg:w-44 min-w-0 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70">
-            <label for="flight-return-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Дата обратно</label>
+            <label for="flight-return-date" data-i18n="labelRetDate" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Дата обратно</label>
             <input type="date" id="flight-return-date" class="w-full min-w-0 bg-transparent text-sm font-bold text-aero-dark outline-none cursor-pointer" />
           </div>
 
           <!-- Выпадающий выбор пассажиров по возрасту -->
           <div class="relative lg:w-48 min-w-0 bg-slate-50 hover:bg-slate-100/80 rounded-2xl px-3.5 py-2 transition-colors border border-slate-200/70" id="pax-picker-wrap">
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Пассажиры и возраст</label>
+            <label data-i18n="labelPax" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Пассажиры и возраст</label>
             <button type="button" onclick="togglePaxDropdown(event)" class="w-full flex items-center justify-between gap-2 text-left text-sm font-bold text-aero-dark outline-none cursor-pointer">
               <span id="pax-summary-label" class="truncate">1 взр.</span>
               <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
@@ -403,7 +416,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-shine lg:w-44 h-14 lg:h-auto rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-105 text-aero-dark text-sm font-extrabold shadow-md px-5 transition-all shrink-0">
+          <button type="submit" data-i18n="btnFindFlights" class="btn-shine lg:w-44 h-14 lg:h-auto rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-105 text-aero-dark text-sm font-extrabold shadow-md px-5 transition-all shrink-0">
             Найти билеты
           </button>
         </form>
@@ -563,15 +576,15 @@
   <section id="buses" class="py-12 sm:py-16 bg-gradient-to-br from-slate-900 via-[#0d2238] to-slate-900 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-300 bg-white/10 border border-white/15 px-3.5 py-1 rounded-full">Регулярные рейсы • Ср, Сб, Вс</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold mt-3">Автобусные туры</h2>
-        <p class="text-sm text-sky-100/85 mt-2">Фиксированные цены на обычные и комфортабельные спальные места.</p>
+        <span data-i18n="busBadge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-300 bg-white/10 border border-white/15 px-3.5 py-1 rounded-full">Регулярные рейсы • Ср, Сб, Вс</span>
+        <h2 data-i18n="busTitle" class="text-2xl sm:text-4xl font-extrabold mt-3">Автобусные туры</h2>
+        <p data-i18n="busSubtitle" class="text-sm text-sky-100/85 mt-2">Фиксированные цены на обычные и комфортабельные спальные места.</p>
       </div>
 
       <div class="max-w-5xl mx-auto bg-white text-slate-900 rounded-[24px] p-4 sm:p-6 shadow-2xl border border-white/20">
         <form id="bus-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <div class="min-w-0">
-            <label for="bus-route" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Маршрут</label>
+            <label for="bus-route" data-i18n="busRouteLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Маршрут</label>
             <select id="bus-route" class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer">
               <option value="MOW-BZS">Москва → Бишкек</option>
               <option value="BZS-MOW">Бишкек → Москва</option>
@@ -580,17 +593,17 @@
             </select>
           </div>
           <div class="min-w-0">
-            <label for="bus-seat" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Тип места</label>
+            <label for="bus-seat" data-i18n="busSeatLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Тип места</label>
             <select id="bus-seat" class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer">
               <option value="standard">Обычное место (стандарт)</option>
               <option value="sleeper">Спальное место</option>
             </select>
           </div>
           <div class="min-w-0">
-            <label for="bus-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Дата отправления</label>
+            <label for="bus-date" data-i18n="busDateLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Дата отправления</label>
             <input type="date" id="bus-date" required class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer" />
           </div>
-          <button type="submit" class="btn-shine h-12 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-105 text-white text-sm font-extrabold shadow-md px-5 transition-all">
+          <button type="submit" data-i18n="btnFindBus" class="btn-shine h-12 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-105 text-white text-sm font-extrabold shadow-md px-5 transition-all">
             Найти автобус
           </button>
         </form>
@@ -1471,6 +1484,108 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       });
+    }
+
+    // Мультиязычность: RU / KG (ky) / EN
+    const I18N = {
+      ru: {
+        installBtn: 'Скачать',
+        heroBadge: 'Официальная авиакасса • 24/7',
+        heroTitle: 'Дешёвые авиабилеты<br class="hidden sm:block" /> из Кыргызстана',
+        heroSubtitle: 'Сравниваем цены авиакомпаний и продаём без скрытых комиссий. Электронный билет приходит на почту и в WhatsApp.',
+        tripOneWay: 'В одну сторону',
+        tripRound: 'Туда и обратно',
+        classEconomy: 'Класс: Эконом',
+        liveSearch: 'Живой поиск тарифов • Без скрытых комиссий',
+        labelFrom: 'Откуда',
+        labelTo: 'Куда',
+        labelDepDate: 'Дата отправления',
+        labelRetDate: 'Дата обратно',
+        labelPax: 'Пассажиры и возраст',
+        btnFindFlights: 'Найти билеты',
+        busBadge: 'Регулярные рейсы • Ср, Сб, Вс',
+        busTitle: 'Автобусные туры',
+        busSubtitle: 'Фиксированные цены на обычные и комфортабельные спальные места.',
+        busRouteLabel: 'Маршрут',
+        busSeatLabel: 'Тип места',
+        busDateLabel: 'Дата отправления',
+        btnFindBus: 'Найти автобус'
+      },
+      ky: {
+        installBtn: 'Жүктөө',
+        heroBadge: 'Расмий авиакасса • 24/7',
+        heroTitle: 'Кыргызстандан<br class="hidden sm:block" /> арзан авиабилеттер',
+        heroSubtitle: 'Авиакомпаниялардын бааларын салыштырып, жашыруун комиссиясыз сатабыз. Электрондук билет почтага жана WhatsAppка келет.',
+        tripOneWay: 'Бир тарапка',
+        tripRound: 'Барып-келүү',
+        classEconomy: 'Класс: Эконом',
+        liveSearch: 'Түз тариф издөө • Жашыруун комиссиясыз',
+        labelFrom: 'Кайдан',
+        labelTo: 'Кайда',
+        labelDepDate: 'Учуу күнү',
+        labelRetDate: 'Кайтуу күнү',
+        labelPax: 'Жүргүнчүлөр жана жашы',
+        btnFindFlights: 'Билет издөө',
+        busBadge: 'Туруктуу каттамдар • Шар, Иш, Жек',
+        busTitle: 'Автобус каттамдары',
+        busSubtitle: 'Кадимки жана ыңгайлуу уктоочу орундар үчүн туруктуу баалар.',
+        busRouteLabel: 'Багыт',
+        busSeatLabel: 'Орун түрү',
+        busDateLabel: 'Жөнөө күнү',
+        btnFindBus: 'Автобус издөө'
+      },
+      en: {
+        installBtn: 'Install',
+        heroBadge: 'Official Ticket Office • 24/7',
+        heroTitle: 'Cheap flights<br class="hidden sm:block" /> from Kyrgyzstan',
+        heroSubtitle: 'We compare airline fares and sell with no hidden fees. Your e-ticket arrives via email and WhatsApp.',
+        tripOneWay: 'One way',
+        tripRound: 'Round trip',
+        classEconomy: 'Class: Economy',
+        liveSearch: 'Live fare search • No hidden fees',
+        labelFrom: 'From',
+        labelTo: 'To',
+        labelDepDate: 'Departure date',
+        labelRetDate: 'Return date',
+        labelPax: 'Passengers & age',
+        btnFindFlights: 'Find flights',
+        busBadge: 'Regular trips • Wed, Sat, Sun',
+        busTitle: 'Bus Tours',
+        busSubtitle: 'Fixed prices for standard and comfortable sleeper seats.',
+        busRouteLabel: 'Route',
+        busSeatLabel: 'Seat type',
+        busDateLabel: 'Departure date',
+        btnFindBus: 'Find bus'
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = I18N[lang] || I18N.ru;
+      document.documentElement.lang = lang === 'ky' ? 'ky' : lang;
+      localStorage.setItem('samolyot_lang', lang);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          if (key === 'heroTitle') {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-btn') === lang;
+        btn.className = isActive
+          ? 'inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-lg bg-white text-aero-blue shadow-sm transition-all'
+          : 'inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-lg text-slate-500 hover:text-aero-dark transition-all';
+      });
+    }
+
+    const savedLang = localStorage.getItem('samolyot_lang');
+    if (savedLang && I18N[savedLang]) {
+      setLanguage(savedLang);
     }
   </script>
 </body>
