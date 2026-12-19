@@ -1265,13 +1265,26 @@
           const depDay = depDate && !isNaN(depDate)
             ? depDate.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
             : departureAt;
+          const durMinutes = Number(item.duration_to || item.duration || 0);
+          const arrDate = (depDate && !isNaN(depDate) && durMinutes > 0)
+            ? new Date(depDate.getTime() + durMinutes * 60000)
+            : null;
+          const arrTime = arrDate && !isNaN(arrDate)
+            ? arrDate.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+            : '--:--';
+          const arrDay = arrDate && !isNaN(arrDate)
+            ? arrDate.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
+            : '';
+          const dayDiff = (depDate && arrDate)
+            ? Math.round((new Date(arrDate.getFullYear(), arrDate.getMonth(), arrDate.getDate()) - new Date(depDate.getFullYear(), depDate.getMonth(), depDate.getDate())) / 86400000)
+            : 0;
           const transfers = Number(item.transfers || 0);
           const transferLabel = transfers === 0
             ? 'Прямой рейс'
             : `${transfers} пересадк${transfers === 1 ? 'а' : 'и'}`;
           const transferClass = transfers === 0
-            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-            : 'bg-amber-50 text-amber-700 border-amber-200';
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200/90'
+            : 'bg-amber-50 text-amber-700 border-amber-200/90';
           const originalPrice = (Number(item.price) || 0) * pax;
           const discountRng = seededRandom(`${code}_${item.flight_number || ''}_${item.departure_at || ''}_${origCode}_${destCode}`);
           // Прямые рейсы в топе получают повышенную скидку 15–20%, рейсы с пересадками — 10–15%
@@ -1280,7 +1293,7 @@
             : 10 + Math.floor(discountRng() * 6); // 10%..15%
           const totalPrice = Math.round(originalPrice * (1 - discountPct / 100));
 
-          // Остаток билетов на рейс (от 2 до 12, стабильно для одного и того же рейса)
+          // Остаток билетов на рейс (ориентировочно, от 2 до 12, стабильно для одного и того же рейса)
           const seatsRng = seededRandom(`seats_${code}_${item.flight_number || ''}_${item.departure_at || ''}_${origCode}_${destCode}`);
           const seatsLeft = Math.max(pax, 2 + Math.floor(seatsRng() * 11));
           const seatWord = (n) => {
@@ -1291,52 +1304,98 @@
             return 'билетов';
           };
           const seatsBadgeClass = seatsLeft <= 3
-            ? 'bg-rose-50 text-rose-700 border-rose-200'
+            ? 'bg-rose-50 text-rose-700 border-rose-200/90'
             : seatsLeft <= 5
-              ? 'bg-amber-50 text-amber-700 border-amber-200'
-              : 'bg-sky-50 text-aero-blue border-sky-200';
+              ? 'bg-amber-50 text-amber-700 border-amber-200/90'
+              : 'bg-sky-50 text-aero-blue border-sky-200/90';
           const seatsText = `Осталось ${seatsLeft} ${seatWord(seatsLeft)}`;
 
           const paxText = getPaxDetailText();
           const payload = encodeURIComponent(JSON.stringify({
             title: `${airlineName}: ${origName} (${origCode}) → ${destName} (${destCode})`,
-            meta: `${depDay}, ${depTime} • ${transferLabel} • ${formatDuration(item.duration_to || item.duration)} • ${paxText} • Скидка −${discountPct}%`,
+            meta: `${depDay}, ${depTime} → ${arrTime}${dayDiff > 0 ? ` (+${dayDiff} дн.)` : ''} • ${transferLabel} • ${formatDuration(durMinutes)} • ${paxText} • Скидка −${discountPct}%`,
             price: `${formatPrice(totalPrice)} сом (вместо ${formatPrice(originalPrice)} сом)`
           }));
 
           return `
-            <div class="rounded-2xl border border-slate-200/90 hover:border-aero-blue/50 bg-slate-50/70 hover:bg-white p-4 transition-all shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0">
-                  ${logoSrc
-                    ? `<img src="${logoSrc}" data-base="${logoSrc}" alt="${airlineName}" class="max-h-full max-w-full object-contain" onerror="handleAirlineLogoError(this)" />
-                       <span class="hidden text-xs font-black text-aero-blue">${code}</span>`
-                    : `<span class="text-xs font-black text-aero-blue">${code || '✈'}</span>`}
+            <article class="group rounded-3xl border border-slate-200/90 hover:border-aero-sky/60 bg-white hover:shadow-[0_14px_34px_-12px_rgba(12,74,130,0.22)] transition-all duration-300 overflow-hidden">
+              <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+                <!-- Левая часть: Авиакомпания и бейджи -->
+                <div class="flex flex-col gap-3 flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0">
+                        ${logoSrc
+                          ? `<img src="${logoSrc}" data-base="${logoSrc}" alt="${airlineName}" class="max-h-full max-w-full object-contain" onerror="handleAirlineLogoError(this)" />
+                             <span class="hidden text-xs font-black text-aero-blue">${code}</span>`
+                          : `<span class="text-xs font-black text-aero-blue">${code || '✈'}</span>`}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-extrabold text-aero-dark truncate">${airlineName}</span>
+                          ${item.flight_number ? `<span class="text-[11px] font-semibold text-slate-400">${code} ${item.flight_number}</span>` : ''}
+                        </div>
+                        <div class="text-[11px] font-medium text-slate-400">${origName} → ${destName}</div>
+                      </div>
+                    </div>
+
+                    <!-- Компактные дизайнерские бейджи -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${transferClass}">
+                        <span class="w-1.5 h-1.5 rounded-full ${transfers === 0 ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+                        ${transferLabel}
+                      </span>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-sm">−${discountPct}%</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${seatsBadgeClass}">${seatsText}</span>
+                    </div>
+                  </div>
+
+                  <!-- Таймлайн: Вылет ── в пути ── Прибытие -->
+                  <div class="grid grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-5 pt-1">
+                    <div class="text-left">
+                      <div class="text-xl sm:text-2xl font-black text-aero-dark leading-none tracking-tight">${depTime}</div>
+                      <div class="text-xs font-bold text-slate-600 mt-1">${origCode}</div>
+                      <div class="text-[10px] font-medium text-slate-400">${depDay}</div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center min-w-[90px]">
+                      <div class="text-[11px] font-bold text-slate-500 mb-1">в пути ${formatDuration(durMinutes)}</div>
+                      <div class="relative w-full flex items-center">
+                        <span class="w-2 h-2 rounded-full border-2 border-aero-sky bg-white shrink-0"></span>
+                        <span class="flex-1 h-[2px] bg-gradient-to-r from-aero-sky/60 via-slate-300 to-aero-blue/70"></span>
+                        <svg class="w-3.5 h-3.5 text-aero-blue -mx-1 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(90 12 12)"/>
+                        </svg>
+                        <span class="flex-1 h-[2px] bg-gradient-to-r from-aero-blue/70 via-slate-300 to-aero-sky/60"></span>
+                        <span class="w-2 h-2 rounded-full bg-aero-blue shrink-0"></span>
+                      </div>
+                      <div class="text-[10px] font-semibold ${transfers === 0 ? 'text-emerald-600' : 'text-amber-600'} mt-1">
+                        ${transfers === 0 ? 'Без пересадок' : `${transfers} пересадк${transfers === 1 ? 'а' : 'и'}`}
+                      </div>
+                    </div>
+
+                    <div class="text-right">
+                      <div class="text-xl sm:text-2xl font-black text-aero-dark leading-none tracking-tight">
+                        ${arrTime}${dayDiff > 0 ? `<sup class="text-[10px] font-extrabold text-amber-600 ml-0.5">+${dayDiff}</sup>` : ''}
+                      </div>
+                      <div class="text-xs font-bold text-slate-600 mt-1">${destCode}</div>
+                      <div class="text-[10px] font-medium text-slate-400">${arrDay || depDay}</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-sm font-extrabold text-aero-dark truncate">${airlineName}</span>
-                    ${item.flight_number ? `<span class="text-[11px] font-bold text-slate-400">${code} ${item.flight_number}</span>` : ''}
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${transferClass}">${transferLabel}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-600 border border-rose-200">−${discountPct}%</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${seatsBadgeClass}">${seatsText}</span>
+
+                <!-- Правая часть: Цена и кнопка -->
+                <div class="flex lg:flex-col items-center lg:items-end justify-between gap-2.5 pt-3 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-slate-100 shrink-0 lg:min-w-[175px]">
+                  <div class="flex flex-col lg:items-end">
+                    <span class="text-[11px] font-bold text-slate-400 line-through whitespace-nowrap">${formatPrice(originalPrice)} сом</span>
+                    <span class="text-2xl font-black text-aero-dark tracking-tight whitespace-nowrap">${formatPrice(totalPrice)} <span class="text-sm font-extrabold text-slate-500">сом</span></span>
                   </div>
-                  <div class="text-xs sm:text-sm font-bold text-slate-700 mt-1">
-                    ${depTime} <span class="text-slate-400 font-medium">(${origCode})</span> → <span class="text-slate-400 font-medium">(${destCode})</span>
-                    <span class="text-slate-400 font-normal">• ${depDay} • ${formatDuration(item.duration_to || item.duration)}</span>
-                  </div>
+                  <button type="button" onclick="openBooking('${payload}')" class="btn-shine h-11 px-6 rounded-2xl bg-gradient-to-r from-aero-blue to-aero-sky hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow-glow-blue transition-all whitespace-nowrap">
+                    Оформить →
+                  </button>
                 </div>
               </div>
-              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70">
-                <div class="flex flex-col sm:items-end">
-                  <div class="text-xs font-bold text-slate-400 line-through whitespace-nowrap">${formatPrice(originalPrice)} сом</div>
-                  <div class="text-xl font-black text-aero-dark whitespace-nowrap">${formatPrice(totalPrice)} сом</div>
-                </div>
-                <button type="button" onclick="openBooking('${payload}')" class="btn-shine px-4 py-2 rounded-xl bg-aero-blue hover:bg-aero-sky text-white text-xs font-extrabold shadow-sm transition-all whitespace-nowrap">
-                  Оформить
-                </button>
-              </div>
-            </div>`;
+            </article>`;
         }).join('');
         requestAnimationFrame(() => {
           wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
