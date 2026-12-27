@@ -569,7 +569,7 @@
       </div>
 
       <div class="max-w-5xl mx-auto bg-white text-slate-900 rounded-[24px] p-4 sm:p-6 shadow-2xl border border-white/20">
-        <form id="bus-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        <form id="bus-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
           <div class="min-w-0">
             <label for="bus-route" data-i18n="busRouteLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Маршрут</label>
             <select id="bus-route" class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer">
@@ -590,6 +590,56 @@
             <label for="bus-date" data-i18n="busDateLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Дата отправления</label>
             <input type="date" id="bus-date" required class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer" />
           </div>
+
+          <div class="relative min-w-0" id="bus-pax-picker-wrap">
+            <label data-i18n="labelPax" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Пассажиры и возраст</label>
+            <button type="button" onclick="toggleBusPaxDropdown(event)" class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-left text-sm font-bold text-aero-dark outline-none focus:border-aero-blue cursor-pointer">
+              <span id="bus-pax-summary-label" class="truncate">1 взр.</span>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <input type="hidden" id="bus-pax" value="1" />
+
+            <div id="bus-pax-dropdown" class="hidden absolute right-0 top-[calc(100%+8px)] w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-30 space-y-3.5">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Взрослые</div>
+                  <div class="text-[11px] text-slate-400">Старше 12 лет</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="changeBusPax('adults', -1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">−</button>
+                  <span id="bus-pax-adults-val" class="w-5 text-center text-sm font-extrabold text-aero-dark">1</span>
+                  <button type="button" onclick="changeBusPax('adults', 1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Дети</div>
+                  <div class="text-[11px] text-slate-400">От 2 до 12 лет</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="changeBusPax('children', -1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">−</button>
+                  <span id="bus-pax-children-val" class="w-5 text-center text-sm font-extrabold text-aero-dark">0</span>
+                  <button type="button" onclick="changeBusPax('children', 1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+                <div>
+                  <div class="text-sm font-bold text-aero-dark">Младенцы</div>
+                  <div class="text-[11px] text-slate-400">До 2 лет, без места</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="changeBusPax('infants', -1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">−</button>
+                  <span id="bus-pax-infants-val" class="w-5 text-center text-sm font-extrabold text-aero-dark">0</span>
+                  <button type="button" onclick="changeBusPax('infants', 1)" class="w-8 h-8 rounded-full border border-slate-200 hover:border-aero-blue text-slate-600 font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <button type="button" onclick="closeBusPaxDropdown()" class="w-full py-2 rounded-xl bg-aero-blue text-white text-xs font-bold hover:brightness-110 transition-all">Готово</button>
+            </div>
+          </div>
+
           <button type="submit" data-i18n="btnFindBus" class="btn-shine h-12 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-105 text-white text-sm font-extrabold shadow-md px-5 transition-all">
             Найти автобус
           </button>
@@ -902,7 +952,7 @@
 
   <!-- ==================== TWO-STEP BOOKING MODAL ==================== -->
   <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-[24px] w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+    <div class="bg-white rounded-[24px] w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative">
       <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
       <h3 class="text-xl font-black text-aero-dark mb-1">Оформление билета</h3>
       <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider mt-2 mb-3">
@@ -918,6 +968,14 @@
           <input type="text" id="pax-name" required placeholder="IVANOV IVAN" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
         </div>
         <div>
+          <label for="pax-passport" class="block text-xs font-bold text-slate-600 mb-1">Серия и номер паспорта</label>
+          <input type="text" id="pax-passport" required placeholder="AN 1234567 или 4512 345678" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
+        </div>
+        <div>
+          <label for="pax-email" class="block text-xs font-bold text-slate-600 mb-1">Email (для электронного билета)</label>
+          <input type="email" id="pax-email" required placeholder="example@mail.ru" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
+        </div>
+        <div>
           <label for="pax-phone" class="block text-xs font-bold text-slate-600 mb-1">Телефон / WhatsApp</label>
           <input type="tel" id="pax-phone" required placeholder="+996 999 00 88 42" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
         </div>
@@ -927,25 +985,93 @@
       </form>
 
       <div id="payment-step" class="hidden space-y-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Выберите удобный способ оплаты:</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
-            <input type="radio" name="pay-method" value="MBank" checked class="accent-slate-900" />
-            <span class="text-sm font-bold text-slate-800">MBank (перевод)</span>
-          </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
-            <input type="radio" name="pay-method" value="Элкарт" class="accent-slate-900" />
-            <span class="text-sm font-bold text-slate-800">Элкарт</span>
-          </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
-            <input type="radio" name="pay-method" value="VISA / Mastercard" class="accent-slate-900" />
-            <span class="text-sm font-bold text-slate-800">VISA / Mastercard</span>
-          </label>
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer bg-slate-50">
-            <input type="radio" name="pay-method" value="Наличные в офисе" class="accent-slate-900" />
-            <span class="text-sm font-bold text-slate-800">Наличные в офисе</span>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Выберите способ оплаты:</div>
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-extrabold text-aero-blue uppercase tracking-wider">Банки Кыргызстана</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-aero-blue cursor-pointer bg-slate-50">
+              <input type="radio" name="pay-method" value="Элкарт (КР)" checked onchange="updatePaymentDetails()" class="accent-aero-blue" />
+              <span class="text-xs sm:text-sm font-bold text-slate-800">Элкарт (перевод)</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-aero-blue cursor-pointer bg-slate-50">
+              <input type="radio" name="pay-method" value="MBank (КР)" onchange="updatePaymentDetails()" class="accent-aero-blue" />
+              <span class="text-xs sm:text-sm font-bold text-slate-800">MBank (перевод)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-extrabold text-aero-blue uppercase tracking-wider">Банки РФ и карты</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-aero-blue cursor-pointer bg-slate-50">
+              <input type="radio" name="pay-method" value="Карты РФ / МИР (перевод)" onchange="updatePaymentDetails()" class="accent-aero-blue" />
+              <span class="text-xs sm:text-sm font-bold text-slate-800">Карты РФ / МИР (перевод)</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-aero-blue cursor-pointer bg-slate-50">
+              <input type="radio" name="pay-method" value="VISA / Mastercard (ввод карты)" onchange="updatePaymentDetails()" class="accent-aero-blue" />
+              <span class="text-xs sm:text-sm font-bold text-slate-800">VISA / Mastercard</span>
+            </label>
+          </div>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-aero-blue cursor-pointer bg-slate-50">
+            <input type="radio" name="pay-method" value="Наличные в офисе" onchange="updatePaymentDetails()" class="accent-aero-blue" />
+            <span class="text-xs sm:text-sm font-bold text-slate-800">Наличные в офисе (Бишкек, ул. Юнусалиева, 177/2)</span>
           </label>
         </div>
+
+        <!-- Реквизиты для перевода с таймером 15 минут и загрузкой чека -->
+        <div id="pay-transfer-box" class="rounded-2xl border border-sky-200 bg-sky-50/70 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-aero-blue uppercase tracking-wider" id="pay-transfer-title">Реквизиты для оплаты (КР)</div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">
+              <span>⏱</span>
+              <span id="pay-timer">15:00</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-sky-200 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Номер карты для перевода</div>
+              <div id="pay-card-number" class="text-base sm:text-lg font-black text-aero-dark tracking-wider select-all">9417 6599 5555 3111</div>
+            </div>
+            <button type="button" onclick="copyPaymentCard()" class="shrink-0 px-3 py-1.5 rounded-lg bg-aero-blue hover:brightness-110 text-white text-[11px] font-bold transition-all">Копировать</button>
+          </div>
+          <div id="pay-copy-msg" class="hidden text-[11px] font-bold text-emerald-700">Номер карты скопирован!</div>
+
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            Переведите точную сумму на указанные реквизиты в течение 15 минут. После оплаты прикрепите чек ниже или отправьте его оператору в WhatsApp.
+          </p>
+
+          <div>
+            <label for="pay-receipt-file" class="block text-[11px] font-extrabold text-aero-dark mb-1">Прикрепить чек об оплате (фото или PDF)</label>
+            <input type="file" id="pay-receipt-file" accept="image/*,.pdf" onchange="handleReceiptChange(this)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-aero-blue file:text-white hover:file:brightness-110 cursor-pointer bg-white rounded-xl border border-slate-200 p-1.5" />
+            <div id="pay-receipt-name" class="hidden text-[11px] font-bold text-emerald-700 mt-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Ввод данных карты VISA / Mastercard -->
+        <div id="pay-card-form-box" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+          <div class="text-xs font-extrabold text-aero-dark uppercase tracking-wider">Данные карты VISA / Mastercard</div>
+          <div>
+            <label for="card-input-num" class="block text-[11px] font-bold text-slate-600 mb-1">Номер карты</label>
+            <input type="text" id="card-input-num" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none focus:border-aero-blue" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="card-input-exp" class="block text-[11px] font-bold text-slate-600 mb-1">Срок действия</label>
+              <input type="text" id="card-input-exp" inputmode="numeric" maxlength="5" placeholder="MM/YY" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none focus:border-aero-blue" />
+            </div>
+            <div>
+              <label for="card-input-cvv" class="block text-[11px] font-bold text-slate-600 mb-1">CVV / CVC</label>
+              <input type="password" id="card-input-cvv" inputmode="numeric" maxlength="4" placeholder="123" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none focus:border-aero-blue" />
+            </div>
+          </div>
+          <div>
+            <label for="card-input-holder" class="block text-[11px] font-bold text-slate-600 mb-1">Имя держателя карты (латиницей)</label>
+            <input type="text" id="card-input-holder" placeholder="IVAN IVANOV" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold uppercase outline-none focus:border-aero-blue" />
+          </div>
+        </div>
+
         <div class="flex items-center gap-2 pt-1">
           <button type="button" onclick="backToPassengerStep()" class="h-12 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
             ← Назад
@@ -1081,10 +1207,10 @@
     let selectedBooking = null;
     let passengerDraft = null;
     const paxState = { adults: 1, children: 0, infants: 0 };
-
-    function openLegalModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
+    const busPaxState = { adults: 1, children: 0, infants: 0 };
+    let paymentTimerInterval = null;
+    let paymentSecondsLeft = 900;
+    let attachedReceiptName = '';
       el.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -1136,19 +1262,65 @@
     function closePaxDropdown() {
       document.getElementById('pax-dropdown').classList.add('hidden');
     }
+    function toggleBusPaxDropdown(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('bus-pax-dropdown').classList.toggle('hidden');
+    }
+    function closeBusPaxDropdown() {
+      document.getElementById('bus-pax-dropdown').classList.add('hidden');
+    }
 
     document.addEventListener('click', (e) => {
       const menuWrap = document.getElementById('header-menu-wrap');
       if (menuWrap && !menuWrap.contains(e.target)) closeHeaderMenu();
       const wrap = document.getElementById('pax-picker-wrap');
       if (wrap && !wrap.contains(e.target)) closePaxDropdown();
+      const busWrap = document.getElementById('bus-pax-picker-wrap');
+      if (busWrap && !busWrap.contains(e.target)) closeBusPaxDropdown();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeHeaderMenu();
         closePaxDropdown();
+        closeBusPaxDropdown();
         ['privacy-modal', 'offer-modal', 'cert-modal', 'ios-pwa-modal'].forEach(closeLegalModal);
       }
+    });
+
+    function getPaxDetailText() {
+      const parts = [`Взрослые: ${paxState.adults}`];
+      if (paxState.children > 0) parts.push(`Дети (2–12): ${paxState.children}`);
+      if (paxState.infants > 0) parts.push(`Младенцы (до 2): ${paxState.infants}`);
+      return parts.join(', ');
+    }
+
+    function getBusPaxDetailText() {
+      const parts = [`Взрослые: ${busPaxState.adults}`];
+      if (busPaxState.children > 0) parts.push(`Дети (2–12): ${busPaxState.children}`);
+      if (busPaxState.infants > 0) parts.push(`Младенцы (до 2): ${busPaxState.infants}`);
+      return parts.join(', ');
+    }
+
+    function changeBusPax(type, delta) {
+      const next = busPaxState[type] + delta;
+      if (type === 'adults' && (next < 1 || next > 9)) return;
+      if (type === 'children' && (next < 0 || next > 9)) return;
+      if (type === 'infants' && (next < 0 || next > busPaxState.adults)) return;
+      busPaxState[type] = next;
+      if (busPaxState.infants > busPaxState.adults) busPaxState.infants = busPaxState.adults;
+
+      document.getElementById('bus-pax-adults-val').textContent = busPaxState.adults;
+      document.getElementById('bus-pax-children-val').textContent = busPaxState.children;
+      document.getElementById('bus-pax-infants-val').textContent = busPaxState.infants;
+
+      const totalSeats = busPaxState.adults + busPaxState.children;
+      document.getElementById('bus-pax').value = String(totalSeats);
+
+      const summaryParts = [`${busPaxState.adults} взр.`];
+      if (busPaxState.children > 0) summaryParts.push(`${busPaxState.children} дет.`);
+      if (busPaxState.infants > 0) summaryParts.push(`${busPaxState.infants} мл.`);
+      document.getElementById('bus-pax-summary-label').textContent = summaryParts.join(', ');
+    }
     });
 
     function getPaxDetailText() {
@@ -1468,13 +1640,14 @@
       const bookBtn = document.getElementById('bus-book-btn');
       if (bookBtn) {
         const route = BUS_PRICES[routeKey];
-        const price = route[seatKey];
+        const busPaxCount = Number(document.getElementById('bus-pax')?.value || 1);
+        const price = route[seatKey] * busPaxCount;
         const seatName = seatKey === 'sleeper' ? 'Спальное место' : 'Обычное место (стандарт)';
         const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
         const dayIdx = new Date(selectedDate + 'T12:00:00').getDay();
         const payload = encodeURIComponent(JSON.stringify({
           title: `Автобус: ${route.from} → ${route.to}`,
-          meta: `${selectedDate} (${dayNames[dayIdx]}) • ${seatName} • Место №${seatNum} • ${route.station}`,
+          meta: `${selectedDate} (${dayNames[dayIdx]}) • ${seatName} • Место №${seatNum} • ${getBusPaxDetailText()} • ${route.station}`,
           price: `${formatPrice(price)} сом`
         }));
         bookBtn.setAttribute('onclick', `openBooking('${payload}')`);
@@ -1497,7 +1670,8 @@
       stationEl.classList.remove('hidden');
       stationEl.textContent = `Отправление: ${route.station}`;
 
-      const price = route[seatKey];
+      const busPaxCount = Number(document.getElementById('bus-pax')?.value || 1);
+      const price = route[seatKey] * busPaxCount;
       const seatName = seatKey === 'sleeper' ? 'Спальное место' : 'Обычное место (стандарт)';
       const isSpbRoute = routeKey === 'LED-BZS' || routeKey === 'BZS-LED';
       const isFromBishkek = routeKey === 'BZS-MOW' || routeKey === 'BZS-LED';
@@ -1613,68 +1787,101 @@
 
       const payload = encodeURIComponent(JSON.stringify({
         title: `Автобус: ${route.from} → ${route.to}`,
-        meta: `${selectedDate} (${dayNames[dayIdx]}) • ${seatName} • ${route.station}`,
+        meta: `${selectedDate} (${dayNames[dayIdx]}) • ${seatName} • ${getBusPaxDetailText()} • ${route.station}`,
         price: `${formatPrice(price)} сом`
       }));
-
-      resultsEl.innerHTML = `
-        <div class="col-span-full rounded-2xl border border-slate-300 bg-slate-50 p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-            <div>
-              <div class="text-xs font-extrabold text-slate-700 uppercase">${selectedDate} (${dayNames[dayIdx]}) • Свободно: ${freeCount} из ${totalSeats}</div>
-              <div class="text-lg font-black text-slate-900 mt-1">${route.from} → ${route.to}</div>
-              <div class="text-xs text-slate-600 mt-1">${seatName} • ${route.station}</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-              <div class="text-2xl font-black text-slate-900">${formatPrice(price)} сом</div>
-              <button type="button" id="bus-book-btn" onclick="openBooking('${payload}')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all">Оформить (без выбора)</button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-aero-dark">Схема салона — выберите место</div>
-              <span id="bus-chosen-seat-label" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Место не выбрано</span>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-bold text-slate-600 mb-4 pb-3 border-b border-slate-100">
-              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-emerald-50 border border-emerald-300"></span>Свободно</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-200 border border-slate-300"></span>Занято</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-aero-blue border border-aero-dark"></span>Выбрано</span>
-            </div>
-
-            <div class="text-center text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-3">▲ Водитель / Перед автобуса ▲</div>
-            ${seatsGridHtml}
-          </div>
-        </div>`;
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      stopPaymentTimer();
     }
-
-    const busForm = document.getElementById('bus-form');
-    if (busForm) {
-      busForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        renderBusResults();
-        const target = document.getElementById('bus-results');
-        if (target) {
-          requestAnimationFrame(() => {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
+    function stopPaymentTimer() {
+      if (paymentTimerInterval) {
+        clearInterval(paymentTimerInterval);
+        paymentTimerInterval = null;
+      }
+    }
+    function startPaymentTimer() {
+      stopPaymentTimer();
+      paymentSecondsLeft = 15 * 60;
+      const renderTimer = () => {
+        const el = document.getElementById('pay-timer');
+        if (!el) return;
+        const m = String(Math.floor(paymentSecondsLeft / 60)).padStart(2, '0');
+        const s = String(paymentSecondsLeft % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+      };
+      renderTimer();
+      paymentTimerInterval = setInterval(() => {
+        if (paymentSecondsLeft > 0) {
+          paymentSecondsLeft -= 1;
+          renderTimer();
+        } else {
+          stopPaymentTimer();
         }
-      });
+      }, 1000);
     }
+    function updatePaymentDetails() {
+      const checked = document.querySelector('input[name="pay-method"]:checked');
+      const method = checked ? checked.value : 'Элкарт (КР)';
+      const transferBox = document.getElementById('pay-transfer-box');
+      const cardFormBox = document.getElementById('pay-card-form-box');
+      const titleEl = document.getElementById('pay-transfer-title');
+      const numEl = document.getElementById('pay-card-number');
+      const copyMsg = document.getElementById('pay-copy-msg');
+      if (copyMsg) copyMsg.classList.add('hidden');
 
-    function openBooking(encodedPayload) {
-      selectedBooking = JSON.parse(decodeURIComponent(encodedPayload));
-      passengerDraft = null;
-      document.getElementById('modal-flight-summary').innerHTML = `
-        <div class="font-black text-aero-dark">${selectedBooking.title}</div>
-        <div class="mt-0.5">${selectedBooking.meta}</div>
-        <div class="mt-1 font-extrabold text-slate-900">Итого: ${selectedBooking.price}</div>`;
-      backToPassengerStep();
-      document.getElementById('booking-modal').classList.remove('hidden');
+      if (method === 'Элкарт (КР)' || method === 'MBank (КР)') {
+        transferBox.classList.remove('hidden');
+        cardFormBox.classList.add('hidden');
+        titleEl.textContent = `Реквизиты ${method} (по Кыргызстану)`;
+        numEl.textContent = '9417 6599 5555 3111';
+        startPaymentTimer();
+      } else if (method === 'Карты РФ / МИР (перевод)') {
+        transferBox.classList.remove('hidden');
+        cardFormBox.classList.add('hidden');
+        titleEl.textContent = 'Реквизиты для перевода (карты РФ и МИР)';
+        numEl.textContent = '4724 1440 3191 5302';
+        startPaymentTimer();
+      } else if (method === 'VISA / Mastercard (ввод карты)') {
+        transferBox.classList.add('hidden');
+        cardFormBox.classList.remove('hidden');
+        stopPaymentTimer();
+      } else {
+        transferBox.classList.add('hidden');
+        cardFormBox.classList.add('hidden');
+        stopPaymentTimer();
+      }
     }
-    function closeBookingModal() { document.getElementById('booking-modal').classList.add('hidden'); }
+    function copyPaymentCard() {
+      const numEl = document.getElementById('pay-card-number');
+      const copyMsg = document.getElementById('pay-copy-msg');
+      if (!numEl) return;
+      const text = numEl.textContent.replace(/\s+/g, '');
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        if (copyMsg) copyMsg.classList.remove('hidden');
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+    function handleReceiptChange(input) {
+      const nameEl = document.getElementById('pay-receipt-name');
+      if (!input.files || !input.files.length) {
+        attachedReceiptName = '';
+        if (nameEl) nameEl.classList.add('hidden');
+        return;
+      }
+      attachedReceiptName = input.files[0].name;
+      if (nameEl) {
+        nameEl.textContent = `Чек прикреплён: ${attachedReceiptName}`;
+        nameEl.classList.remove('hidden');
+      }
+    }
     function backToPassengerStep() {
+      stopPaymentTimer();
       document.getElementById('passenger-form').classList.remove('hidden');
       document.getElementById('payment-step').classList.add('hidden');
       document.getElementById('step-badge-1').className = 'px-2.5 py-1 rounded-full bg-slate-900 text-white';
@@ -1684,19 +1891,31 @@
       e.preventDefault();
       passengerDraft = {
         name: document.getElementById('pax-name').value.trim(),
+        passport: document.getElementById('pax-passport').value.trim(),
+        email: document.getElementById('pax-email').value.trim(),
         phone: document.getElementById('pax-phone').value.trim()
       };
       document.getElementById('passenger-form').classList.add('hidden');
       document.getElementById('payment-step').classList.remove('hidden');
       document.getElementById('step-badge-1').className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700';
       document.getElementById('step-badge-2').className = 'px-2.5 py-1 rounded-full bg-slate-900 text-white';
+      updatePaymentDetails();
     });
     function confirmAndSendWhatsApp() {
       if (!selectedBooking || !passengerDraft) return;
       const checked = document.querySelector('input[name="pay-method"]:checked');
-      const method = checked ? checked.value : 'MBank';
+      const method = checked ? checked.value : 'Элкарт (КР)';
+      let extraPay = '';
+      if (method === 'Элкарт (КР)' || method === 'MBank (КР)') {
+        extraPay = `\nРеквизиты (КР): 9417 6599 5555 3111\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
+      } else if (method === 'Карты РФ / МИР (перевод)') {
+        extraPay = `\nРеквизиты (РФ/МИР): 4724 1440 3191 5302\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
+      } else if (method === 'VISA / Mastercard (ввод карты)') {
+        const holder = document.getElementById('card-input-holder')?.value.trim() || '—';
+        extraPay = `\nДержатель карты: ${holder}`;
+      }
       const msg = encodeURIComponent(
-        `Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nСпособ оплаты: ${method}\n\nПассажир: ${passengerDraft.name}\nТелефон / WhatsApp: ${passengerDraft.phone}`
+        `Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nСпособ оплаты: ${method}${extraPay}\n\nПассажир: ${passengerDraft.name}\nПаспорт: ${passengerDraft.passport}\nEmail: ${passengerDraft.email}\nТелефон / WhatsApp: ${passengerDraft.phone}`
       );
       window.open(`https://wa.me/996999008842?text=${msg}`, '_blank', 'noopener');
       closeBookingModal();
