@@ -1065,25 +1065,25 @@
               <span id="pay-timer">15:00</span>
             </div>
           </div>
-
-          <div class="bg-white rounded-xl border border-sky-200 p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Номер карты для перевода</div>
-              <div id="pay-card-number" class="text-base sm:text-lg font-black text-aero-dark tracking-wider select-all">9417 6599 5555 3111</div>
-            </div>
-            <button type="button" onclick="copyPaymentCard()" class="shrink-0 px-3 py-1.5 rounded-lg bg-aero-blue hover:brightness-110 text-white text-[11px] font-bold transition-all">Копировать</button>
-          </div>
-          <div id="pay-recipient-row" class="hidden bg-white rounded-xl border border-sky-200 px-3 py-2.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ФИО получателя (если нужно при переводе)</div>
-              <div id="pay-recipient-name" class="text-xs sm:text-sm font-black text-aero-dark tracking-wide select-all">DAIRBEKOVA ERKEAYYM</div>
+        <!-- Реквизиты для перевода заменены на запрос в WhatsApp -->
+        <div id="pay-transfer-box" class="rounded-2xl border border-sky-200 bg-sky-50/70 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-aero-blue uppercase tracking-wider" id="pay-transfer-title">Запрос реквизитов для оплаты</div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">
+              <span>⏱</span>
+              <span id="pay-timer">15:00</span>
             </div>
           </div>
-          <div id="pay-copy-msg" class="hidden text-[11px] font-bold text-emerald-700">Номер карты скопирован!</div>
 
-          <p class="text-[11px] text-slate-600 leading-relaxed">
-            Переведите точную сумму на указанные реквизиты в течение 15 минут. После оплаты прикрепите чек ниже или отправьте его оператору в WhatsApp.
-          </p>
+          <div class="bg-white rounded-xl border border-sky-200 p-3.5 text-center space-y-2.5">
+            <div class="text-xs sm:text-sm font-bold text-aero-dark">Для безопасности и актуальности реквизиты выдаются оператором лично</div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              Нажмите кнопку ниже — мы сразу получим уведомление в WhatsApp с вашим заказом и отправим вам реквизиты для оплаты.
+            </p>
+            <button type="button" onclick="requestPaymentDetailsWhatsApp()" class="btn-shine w-full h-11 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all">
+              Запросить реквизиты для оплаты
+            </button>
+          </div>
 
           <div>
             <label for="pay-receipt-file" class="block text-[11px] font-extrabold text-aero-dark mb-1">Прикрепить чек об оплате (фото или PDF)</label>
@@ -2168,39 +2168,43 @@
       const method = checked ? checked.value : 'Элкарт (КР)';
       const transferBox = document.getElementById('pay-transfer-box');
       const cardFormBox = document.getElementById('pay-card-form-box');
-      const recipientRow = document.getElementById('pay-recipient-row');
       const feedbackBox = document.getElementById('pay-action-feedback');
       const titleEl = document.getElementById('pay-transfer-title');
-      const numEl = document.getElementById('pay-card-number');
-      const copyMsg = document.getElementById('pay-copy-msg');
-      if (copyMsg) copyMsg.classList.add('hidden');
       if (feedbackBox) feedbackBox.classList.add('hidden');
 
       if (method === 'Элкарт (КР)' || method === 'MBank (КР)') {
         transferBox.classList.remove('hidden');
         cardFormBox.classList.add('hidden');
-        if (recipientRow) recipientRow.classList.add('hidden');
-        titleEl.textContent = `Реквизиты ${method} (по Кыргызстану)`;
-        numEl.textContent = '9417 6599 5555 3111';
+        titleEl.textContent = `Запрос реквизитов — ${method}`;
         startPaymentTimer();
       } else if (method === 'Карты РФ / МИР (перевод)') {
         transferBox.classList.remove('hidden');
         cardFormBox.classList.add('hidden');
-        if (recipientRow) recipientRow.classList.remove('hidden');
-        titleEl.textContent = 'Реквизиты для перевода (карты РФ и МИР)';
-        numEl.textContent = '4724 1440 3191 5302';
+        titleEl.textContent = 'Запрос реквизитов (карты РФ и МИР)';
         startPaymentTimer();
       } else if (method === 'VISA / Mastercard (ввод карты)') {
         transferBox.classList.add('hidden');
         cardFormBox.classList.remove('hidden');
-        if (recipientRow) recipientRow.classList.add('hidden');
         stopPaymentTimer();
       } else {
         transferBox.classList.add('hidden');
         cardFormBox.classList.add('hidden');
-        if (recipientRow) recipientRow.classList.add('hidden');
         stopPaymentTimer();
       }
+    }
+
+    function requestPaymentDetailsWhatsApp() {
+      if (!selectedBooking || !passengerDraft) return;
+      const checked = document.querySelector('input[name="pay-method"]:checked');
+      const method = checked ? checked.value : 'Элкарт (КР)';
+      const msg = encodeURIComponent(
+        `🔔 ЗАПРОС РЕКВИЗИТОВ ДЛЯ ОПЛАТЫ\n\n` +
+        `Здравствуйте! Отправьте, пожалуйста, реквизиты для оплаты билета.\n\n` +
+        `Заказ: ${selectedBooking.title}\n${selectedBooking.meta}\nСумма: ${selectedBooking.price}\n` +
+        `Выбранный способ: ${method}\n\n` +
+        `Пассажир:\nГражданство: ${passengerDraft.citizenship}\nФамилия: ${passengerDraft.surname}\nИмя: ${passengerDraft.firstname}\nПол: ${passengerDraft.gender}\nДата рождения: ${passengerDraft.dob}\nПаспорт: ${passengerDraft.passport}\nEmail: ${passengerDraft.email}\nТелефон / WhatsApp: ${passengerDraft.phone}`
+      );
+      window.open(`https://wa.me/996999008842?text=${msg}`, '_blank', 'noopener');
     }
     function handlePayButtonClick() {
       const feedbackBox = document.getElementById('pay-action-feedback');
@@ -2260,10 +2264,8 @@
       const checked = document.querySelector('input[name="pay-method"]:checked');
       const method = checked ? checked.value : 'Элкарт (КР)';
       let extraPay = '';
-      if (method === 'Элкарт (КР)' || method === 'MBank (КР)') {
-        extraPay = `\nРеквизиты (КР): 9417 6599 5555 3111\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
-      } else if (method === 'Карты РФ / МИР (перевод)') {
-        extraPay = `\nРеквизиты (РФ/МИР): 4724 1440 3191 5302\nПолучатель: DAIRBEKOVA ERKEAYYM\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
+      if (method === 'Элкарт (КР)' || method === 'MBank (КР)' || method === 'Карты РФ / МИР (перевод)') {
+        extraPay = `\nРеквизиты: запрошены у оператора\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
       } else if (method === 'VISA / Mastercard (ввод карты)') {
         const holder = document.getElementById('card-input-holder')?.value.trim() || '—';
         extraPay = `\nДержатель карты: ${holder}`;
