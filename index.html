@@ -1501,6 +1501,12 @@
         return;
       }
     }
+    function openLegalModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
     function closeLegalModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
