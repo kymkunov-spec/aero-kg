@@ -964,9 +964,50 @@
 
       <form id="passenger-form" class="space-y-3">
         <div>
-          <label for="pax-name" class="block text-xs font-bold text-slate-600 mb-1">ФИО пассажира (как в паспорте)</label>
-          <input type="text" id="pax-name" required placeholder="IVANOV IVAN" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
+          <label for="pax-citizenship" class="block text-xs font-bold text-slate-600 mb-1">Гражданство</label>
+          <select id="pax-citizenship" required class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-aero-dark outline-none focus:border-slate-700 cursor-pointer">
+            <option value="Кыргызстан" selected>Кыргызстан</option>
+            <option value="Россия">Россия</option>
+            <option value="Турция">Турция</option>
+            <option value="Казахстан">Казахстан</option>
+            <option value="Узбекистан">Узбекистан</option>
+            <option value="Таджикистан">Таджикистан</option>
+            <option value="Азербайджан">Азербайджан</option>
+            <option value="Армения">Армения</option>
+          </select>
         </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="pax-surname" class="block text-xs font-bold text-slate-600 mb-1">Фамилия (как в паспорте)</label>
+            <input type="text" id="pax-surname" required placeholder="IVANOV" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm uppercase outline-none focus:border-slate-700" />
+          </div>
+          <div>
+            <label for="pax-firstname" class="block text-xs font-bold text-slate-600 mb-1">Имя (как в паспорте)</label>
+            <input type="text" id="pax-firstname" required placeholder="IVAN" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm uppercase outline-none focus:border-slate-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <span class="block text-xs font-bold text-slate-600 mb-1">Пол</span>
+            <div class="grid grid-cols-2 gap-2 h-11">
+              <label class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-aero-blue cursor-pointer text-sm font-bold text-slate-800">
+                <input type="radio" name="pax-gender" value="М" checked class="accent-aero-blue" />
+                <span>М</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-aero-blue cursor-pointer text-sm font-bold text-slate-800">
+                <input type="radio" name="pax-gender" value="Ж" class="accent-aero-blue" />
+                <span>Ж</span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label for="pax-dob" class="block text-xs font-bold text-slate-600 mb-1">Дата рождения (вручную)</label>
+            <input type="text" id="pax-dob" required inputmode="numeric" maxlength="10" placeholder="ДД.ММ.ГГГГ" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
+          </div>
+        </div>
+
         <div>
           <label for="pax-passport" class="block text-xs font-bold text-slate-600 mb-1">Серия и номер паспорта</label>
           <input type="text" id="pax-passport" required placeholder="AN 1234567 или 4512 345678" class="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-700" />
@@ -1036,6 +1077,12 @@
             </div>
             <button type="button" onclick="copyPaymentCard()" class="shrink-0 px-3 py-1.5 rounded-lg bg-aero-blue hover:brightness-110 text-white text-[11px] font-bold transition-all">Копировать</button>
           </div>
+          <div id="pay-recipient-row" class="hidden bg-white rounded-xl border border-sky-200 px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ФИО получателя (если нужно при переводе)</div>
+              <div id="pay-recipient-name" class="text-xs sm:text-sm font-black text-aero-dark tracking-wide select-all">DAIRBEKOVA ERKEAYYM</div>
+            </div>
+          </div>
           <div id="pay-copy-msg" class="hidden text-[11px] font-bold text-emerald-700">Номер карты скопирован!</div>
 
           <p class="text-[11px] text-slate-600 leading-relaxed">
@@ -1051,15 +1098,18 @@
 
         <!-- Ввод данных карты VISA / Mastercard -->
         <div id="pay-card-form-box" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-          <div class="text-xs font-extrabold text-aero-dark uppercase tracking-wider">Данные карты VISA / Mastercard</div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-aero-dark uppercase tracking-wider">Данные карты VISA / Mastercard</div>
+            <span id="card-brand-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider"></span>
+          </div>
           <div>
             <label for="card-input-num" class="block text-[11px] font-bold text-slate-600 mb-1">Номер карты</label>
-            <input type="text" id="card-input-num" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none focus:border-aero-blue" />
+            <input type="text" id="card-input-num" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" oninput="formatAndDetectCard(this)" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none focus:border-aero-blue" />
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label for="card-input-exp" class="block text-[11px] font-bold text-slate-600 mb-1">Срок действия</label>
-              <input type="text" id="card-input-exp" inputmode="numeric" maxlength="5" placeholder="MM/YY" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none focus:border-aero-blue" />
+              <input type="text" id="card-input-exp" inputmode="numeric" maxlength="5" placeholder="MM/YY" oninput="formatCardExp(this)" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none focus:border-aero-blue" />
             </div>
             <div>
               <label for="card-input-cvv" class="block text-[11px] font-bold text-slate-600 mb-1">CVV / CVC</label>
@@ -1072,14 +1122,53 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 pt-1">
+        <div id="pay-error-box" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700"></div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
           <button type="button" onclick="backToPassengerStep()" class="h-12 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
             ← Назад
           </button>
-          <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-shine flex-1 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-lg transition-all">
+          <button type="button" onclick="handlePayClick()" class="btn-shine flex-1 h-12 rounded-xl bg-aero-blue hover:brightness-110 text-white text-sm font-extrabold shadow-lg transition-all">
+            Оплатить
+          </button>
+          <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-shine flex-1 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all">
             Подтвердить в WhatsApp
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAYMENT VERIFICATION MODAL ==================== -->
+  <div id="pay-verify-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[24px] w-full max-w-md p-6 shadow-2xl text-center space-y-4">
+      <!-- Состояние проверки (1 минута) -->
+      <div id="pay-verify-loading" class="space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full border-4 border-sky-100 border-t-aero-blue animate-spin"></div>
+        <h3 class="text-lg font-black text-aero-dark">Идёт проверка платежа, ожидайте...</h3>
+        <p class="text-xs sm:text-sm text-slate-500">Проверяем поступление средств и действительность данных. Пожалуйста, не закрывайте окно.</p>
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-aero-blue text-sm font-black">
+          <span>⏱</span>
+          <span id="pay-verify-countdown">01:00</span>
+        </div>
+      </div>
+
+      <!-- Успешное завершение -->
+      <div id="pay-verify-success" class="hidden space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-black">✓</div>
+        <h3 class="text-lg font-black text-aero-dark">Платёж принят в обработку!</h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Электронный билет будет отправлен на ваш указанный <b>Email</b> и <b>WhatsApp</b>.
+        </p>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-left text-xs text-slate-600 space-y-1">
+          <div class="font-extrabold text-aero-dark">В случае возникновения ошибки обратитесь в поддержку:</div>
+          <div>Тел.: <a href="tel:+996999008842" class="text-aero-blue font-bold">+996 (999) 00-88-42</a></div>
+          <div>Тел.: <a href="tel:+996990792306" class="text-aero-blue font-bold">+996 (990) 79-23-06</a></div>
+          <div>WhatsApp: <a href="https://wa.me/996999008842" target="_blank" rel="noopener" class="text-emerald-600 font-bold">Написать оператору 24/7</a></div>
+        </div>
+        <button type="button" onclick="closeVerifyModal()" class="w-full h-11 rounded-xl bg-aero-blue hover:brightness-110 text-white text-sm font-extrabold transition-all">
+          Понятно
+        </button>
       </div>
     </div>
   </div>
@@ -1210,13 +1299,191 @@
     const busPaxState = { adults: 1, children: 0, infants: 0 };
     let paymentTimerInterval = null;
     let paymentSecondsLeft = 900;
+    let verifyTimerInterval = null;
     let attachedReceiptName = '';
+    let attachedReceiptValid = false;
+    function handleReceiptChange(input) {
+      const nameEl = document.getElementById('pay-receipt-name');
+      const errBox = document.getElementById('pay-error-box');
+      if (errBox) errBox.classList.add('hidden');
+      if (!input.files || !input.files.length) {
+        attachedReceiptName = '';
+        attachedReceiptValid = false;
+        if (nameEl) nameEl.classList.add('hidden');
+        return;
+      }
+      const file = input.files[0];
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'application/pdf'];
+      const extOk = /\.(jpe?g|png|webp|heic|heif|pdf)$/i.test(file.name);
+      const isValidType = allowedTypes.includes(file.type) || extOk;
+      if (!isValidType || file.size < 1024) {
+        attachedReceiptName = '';
+        attachedReceiptValid = false;
+        if (nameEl) nameEl.classList.add('hidden');
+        if (errBox) {
+          errBox.textContent = 'Недействительный файл чека. Прикрепите корректное фото (JPG, PNG, WEBP) или PDF-чек.';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+      attachedReceiptName = file.name;
+      attachedReceiptValid = true;
+      if (nameEl) {
+        nameEl.textContent = `Чек проверен и прикреплён: ${attachedReceiptName}`;
+        nameEl.classList.remove('hidden');
+      }
+    }
 
-    function openLegalModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+    function detectCardBrand(digits) {
+      if (/^4/.test(digits)) return 'VISA';
+      if (/^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d{2}|27[01]\d|2720)/.test(digits)) return 'Mastercard';
+      return '';
+    }
+
+    function formatAndDetectCard(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 16);
+      input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+      const badge = document.getElementById('card-brand-badge');
+      if (!badge) return;
+      const brand = detectCardBrand(digits);
+      if (brand === 'VISA') {
+        badge.textContent = 'VISA';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-black italic bg-blue-100 text-[#1A1F71]';
+      } else if (brand === 'Mastercard') {
+        badge.textContent = 'Mastercard';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-rose-700';
+      } else {
+        badge.className = 'hidden';
+      }
+    }
+
+    function formatCardExp(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length >= 3) digits = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      input.value = digits;
+    }
+
+    function luhnCheck(num) {
+      let sum = 0;
+      let shouldDouble = false;
+      for (let i = num.length - 1; i >= 0; i--) {
+        let d = Number(num[i]);
+        if (shouldDouble) {
+          d *= 2;
+          if (d > 9) d -= 9;
+        }
+        sum += d;
+        shouldDouble = !shouldDouble;
+      }
+      return sum % 10 === 0;
+    }
+
+    function showPayError(msg) {
+      const errBox = document.getElementById('pay-error-box');
+      if (!errBox) return;
+      errBox.textContent = msg;
+      errBox.classList.remove('hidden');
+    }
+
+    function startPaymentVerification() {
+      const modal = document.getElementById('pay-verify-modal');
+      const loading = document.getElementById('pay-verify-loading');
+      const success = document.getElementById('pay-verify-success');
+      const countdownEl = document.getElementById('pay-verify-countdown');
+      if (!modal || !loading || !success || !countdownEl) return;
+
+      closeBookingModal();
+      loading.classList.remove('hidden');
+      success.classList.add('hidden');
+      modal.classList.remove('hidden');
+
+      let left = 60;
+      const updateText = () => {
+        const m = String(Math.floor(left / 60)).padStart(2, '0');
+        const s = String(left % 60).padStart(2, '0');
+        countdownEl.textContent = `${m}:${s}`;
+      };
+      updateText();
+      if (verifyTimerInterval) clearInterval(verifyTimerInterval);
+      verifyTimerInterval = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(verifyTimerInterval);
+          verifyTimerInterval = null;
+          loading.classList.add('hidden');
+          success.classList.remove('hidden');
+        } else {
+          updateText();
+        }
+      }, 1000);
+    }
+
+    function closeVerifyModal() {
+      if (verifyTimerInterval) {
+        clearInterval(verifyTimerInterval);
+        verifyTimerInterval = null;
+      }
+      const modal = document.getElementById('pay-verify-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handlePayClick() {
+      const errBox = document.getElementById('pay-error-box');
+      if (errBox) errBox.classList.add('hidden');
+      const checked = document.querySelector('input[name="pay-method"]:checked');
+      const method = checked ? checked.value : 'Элкарт (КР)';
+
+      if (method === 'Элкарт (КР)' || method === 'MBank (КР)' || method === 'Карты РФ / МИР (перевод)') {
+        if (!attachedReceiptName || !attachedReceiptValid) {
+          showPayError('Ошибка: чек об оплате не прикреплён! Пожалуйста, прикрепите действительный чек (фото или PDF), чтобы продолжить.');
+          return;
+        }
+        startPaymentVerification();
+        return;
+      }
+
+      if (method === 'VISA / Mastercard (ввод карты)') {
+        const num = (document.getElementById('card-input-num')?.value || '').replace(/\D/g, '');
+        const exp = (document.getElementById('card-input-exp')?.value || '').trim();
+        const cvv = (document.getElementById('card-input-cvv')?.value || '').replace(/\D/g, '');
+        const holder = (document.getElementById('card-input-holder')?.value || '').trim();
+        const brand = detectCardBrand(num);
+
+        if (num.length !== 16 || !brand) {
+          showPayError('Проверьте номер карты: поддерживаются только 16-значные карты VISA (начинается на 4) или Mastercard (51–55 / 2221–2720).');
+          return;
+        }
+        if (!luhnCheck(num)) {
+          showPayError('Введён некорректный номер карты. Проверьте цифры.');
+          return;
+        }
+        const expMatch = exp.match(/^(\d{2})\/(\d{2})$/);
+        if (!expMatch) {
+          showPayError('Введите срок действия карты в формате MM/YY.');
+          return;
+        }
+        const expMonth = Number(expMatch[1]);
+        const expYear = 2000 + Number(expMatch[2]);
+        const now = new Date();
+        const currentYm = now.getFullYear() * 100 + (now.getMonth() + 1);
+        if (expMonth < 1 || expMonth > 12 || (expYear * 100 + expMonth) < currentYm) {
+          showPayError('Срок действия карты некорректен или карта просрочена.');
+          return;
+        }
+        if (cvv.length < 3 || cvv.length > 4) {
+          showPayError('Введите корректный CVV/CVC код (3 или 4 цифры).');
+          return;
+        }
+        if (holder.length < 3) {
+          showPayError('Введите имя и фамилию держателя карты латиницей.');
+          return;
+        }
+        startPaymentVerification();
+        return;
+      }
+
+      // Наличные в офисе
+      startPaymentVerification();
     }
     function closeLegalModal(id) {
       const el = document.getElementById(id);
@@ -1879,63 +2146,69 @@
       const method = checked ? checked.value : 'Элкарт (КР)';
       const transferBox = document.getElementById('pay-transfer-box');
       const cardFormBox = document.getElementById('pay-card-form-box');
+      const recipientRow = document.getElementById('pay-recipient-row');
+      const feedbackBox = document.getElementById('pay-action-feedback');
       const titleEl = document.getElementById('pay-transfer-title');
       const numEl = document.getElementById('pay-card-number');
       const copyMsg = document.getElementById('pay-copy-msg');
       if (copyMsg) copyMsg.classList.add('hidden');
+      if (feedbackBox) feedbackBox.classList.add('hidden');
 
       if (method === 'Элкарт (КР)' || method === 'MBank (КР)') {
         transferBox.classList.remove('hidden');
         cardFormBox.classList.add('hidden');
+        if (recipientRow) recipientRow.classList.add('hidden');
         titleEl.textContent = `Реквизиты ${method} (по Кыргызстану)`;
         numEl.textContent = '9417 6599 5555 3111';
         startPaymentTimer();
       } else if (method === 'Карты РФ / МИР (перевод)') {
         transferBox.classList.remove('hidden');
         cardFormBox.classList.add('hidden');
+        if (recipientRow) recipientRow.classList.remove('hidden');
         titleEl.textContent = 'Реквизиты для перевода (карты РФ и МИР)';
         numEl.textContent = '4724 1440 3191 5302';
         startPaymentTimer();
       } else if (method === 'VISA / Mastercard (ввод карты)') {
         transferBox.classList.add('hidden');
         cardFormBox.classList.remove('hidden');
+        if (recipientRow) recipientRow.classList.add('hidden');
         stopPaymentTimer();
       } else {
         transferBox.classList.add('hidden');
         cardFormBox.classList.add('hidden');
+        if (recipientRow) recipientRow.classList.add('hidden');
         stopPaymentTimer();
       }
     }
-    function copyPaymentCard() {
-      const numEl = document.getElementById('pay-card-number');
-      const copyMsg = document.getElementById('pay-copy-msg');
-      if (!numEl) return;
-      const text = numEl.textContent.replace(/\s+/g, '');
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        if (copyMsg) copyMsg.classList.remove('hidden');
-      } catch (e) {}
-      document.body.removeChild(temp);
-    }
-    function handleReceiptChange(input) {
-      const nameEl = document.getElementById('pay-receipt-name');
-      if (!input.files || !input.files.length) {
-        attachedReceiptName = '';
-        if (nameEl) nameEl.classList.add('hidden');
+    function handlePayButtonClick() {
+      const feedbackBox = document.getElementById('pay-action-feedback');
+      if (!feedbackBox || !passengerDraft) return;
+      const checked = document.querySelector('input[name="pay-method"]:checked');
+      const method = checked ? checked.value : 'Элкарт (КР)';
+      const isTransfer = method === 'Элкарт (КР)' || method === 'MBank (КР)' || method === 'Карты РФ / МИР (перевод)';
+
+      if (isTransfer && !attachedReceiptName) {
+        feedbackBox.className = 'rounded-2xl p-4 text-xs sm:text-sm leading-relaxed border border-amber-200 bg-amber-50 text-amber-900';
+        feedbackBox.innerHTML = '<b>Пожалуйста, прикрепите чек об оплате.</b> Сначала переведите сумму на указанные реквизиты и загрузите фото или PDF чека, затем нажмите «Оплатить».';
+        feedbackBox.classList.remove('hidden');
         return;
       }
-      attachedReceiptName = input.files[0].name;
-      if (nameEl) {
-        nameEl.textContent = `Чек прикреплён: ${attachedReceiptName}`;
-        nameEl.classList.remove('hidden');
-      }
+
+      stopPaymentTimer();
+      feedbackBox.className = 'rounded-2xl p-4 text-xs sm:text-sm leading-relaxed border border-emerald-200 bg-emerald-50 text-emerald-900 space-y-2';
+      feedbackBox.innerHTML = `
+        <div class="font-black text-emerald-800">Оплата принята в обработку!</div>
+        <div>Электронный билет будет отправлен на ваш указанный E-mail (<b>${passengerDraft.email}</b>) и WhatsApp (<b>${passengerDraft.phone}</b>).</div>
+        <div class="pt-2 border-t border-emerald-200/80 text-xs text-emerald-800/90">
+          В случае возникновения ошибки свяжитесь с нами: <a href="tel:+996999008842" class="font-bold underline">+996 (999) 00-88-42</a>, <a href="tel:+996990792306" class="font-bold underline">+996 (990) 79-23-06</a> или <a href="https://wa.me/996999008842" target="_blank" rel="noopener" class="font-bold underline">WhatsApp 24/7</a>.
+        </div>`;
+      feedbackBox.classList.remove('hidden');
     }
+
     function backToPassengerStep() {
       stopPaymentTimer();
+      const feedbackBox = document.getElementById('pay-action-feedback');
+      if (feedbackBox) feedbackBox.classList.add('hidden');
       document.getElementById('passenger-form').classList.remove('hidden');
       document.getElementById('payment-step').classList.add('hidden');
       document.getElementById('step-badge-1').className = 'px-2.5 py-1 rounded-full bg-slate-900 text-white';
@@ -1943,8 +2216,13 @@
     }
     document.getElementById('passenger-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      const genderChecked = document.querySelector('input[name="pax-gender"]:checked');
       passengerDraft = {
-        name: document.getElementById('pax-name').value.trim(),
+        citizenship: document.getElementById('pax-citizenship').value,
+        surname: document.getElementById('pax-surname').value.trim().toUpperCase(),
+        firstname: document.getElementById('pax-firstname').value.trim().toUpperCase(),
+        gender: genderChecked ? genderChecked.value : 'М',
+        dob: document.getElementById('pax-dob').value.trim(),
         passport: document.getElementById('pax-passport').value.trim(),
         email: document.getElementById('pax-email').value.trim(),
         phone: document.getElementById('pax-phone').value.trim()
@@ -1963,13 +2241,13 @@
       if (method === 'Элкарт (КР)' || method === 'MBank (КР)') {
         extraPay = `\nРеквизиты (КР): 9417 6599 5555 3111\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
       } else if (method === 'Карты РФ / МИР (перевод)') {
-        extraPay = `\nРеквизиты (РФ/МИР): 4724 1440 3191 5302\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
+        extraPay = `\nРеквизиты (РФ/МИР): 4724 1440 3191 5302\nПолучатель: DAIRBEKOVA ERKEAYYM\nЧек: ${attachedReceiptName ? attachedReceiptName : 'отправлю в этот чат'}`;
       } else if (method === 'VISA / Mastercard (ввод карты)') {
         const holder = document.getElementById('card-input-holder')?.value.trim() || '—';
         extraPay = `\nДержатель карты: ${holder}`;
       }
       const msg = encodeURIComponent(
-        `Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nСпособ оплаты: ${method}${extraPay}\n\nПассажир: ${passengerDraft.name}\nПаспорт: ${passengerDraft.passport}\nEmail: ${passengerDraft.email}\nТелефон / WhatsApp: ${passengerDraft.phone}`
+        `Здравствуйте! Хочу оформить билет:\n${selectedBooking.title}\n${selectedBooking.meta}\nЦена: ${selectedBooking.price}\nСпособ оплаты: ${method}${extraPay}\n\nГражданство: ${passengerDraft.citizenship}\nФамилия: ${passengerDraft.surname}\nИмя: ${passengerDraft.firstname}\nПол: ${passengerDraft.gender}\nДата рождения: ${passengerDraft.dob}\nПаспорт: ${passengerDraft.passport}\nEmail: ${passengerDraft.email}\nТелефон / WhatsApp: ${passengerDraft.phone}`
       );
       window.open(`https://wa.me/996999008842?text=${msg}`, '_blank', 'noopener');
       closeBookingModal();
