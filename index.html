@@ -1054,10 +1054,6 @@
               <span class="text-xs sm:text-sm font-bold text-slate-800">VISA / Mastercard</span>
             </label>
           </div>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-aero-blue cursor-pointer bg-slate-50">
-            <input type="radio" name="pay-method" value="Наличные в офисе" onchange="updatePaymentDetails()" class="accent-aero-blue" />
-            <span class="text-xs sm:text-sm font-bold text-slate-800">Наличные в офисе (Бишкек, ул. Юнусалиева, 177/2)</span>
-          </label>
         </div>
 
         <!-- Реквизиты для перевода с таймером 15 минут и загрузкой чека -->
@@ -1335,16 +1331,37 @@
     }
 
     function detectCardBrand(digits) {
+      if (/^220[0-4]/.test(digits)) return 'MIR';
       if (/^4/.test(digits)) return 'VISA';
       if (/^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d{2}|27[01]\d|2720)/.test(digits)) return 'Mastercard';
       return '';
+    }
+
+    function isRussianCard(digits) {
+      // МИР (2200-2204)
+      if (/^220[0-4]/.test(digits)) return true;
+      // Частые БИНы РФ (Сбер, ВТБ, Т-Банк, Альфа и др.)
+      const ruPrefixes = [
+        '4276', '4279', '4274', '5469', '5489', '5536', '5213', '5228',
+        '4377', '4154', '5100', '5336', '5424', '5586', '4048', '4584',
+        '4890', '5278', '5543', '4724'
+      ];
+      return ruPrefixes.some((p) => digits.startsWith(p));
     }
 
     function formatAndDetectCard(input) {
       const digits = input.value.replace(/\D/g, '').slice(0, 16);
       input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
       const badge = document.getElementById('card-brand-badge');
+      const errBox = document.getElementById('pay-error-box');
+      if (errBox) errBox.classList.add('hidden');
       if (!badge) return;
+      if (digits.length >= 4 && isRussianCard(digits)) {
+        badge.textContent = 'РФ / МИР';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-700';
+        showPayError('Карты РФ и МИР здесь не принимаются. Пожалуйста, выберите способ оплаты «Карты РФ / МИР (перевод)».');
+        return;
+      }
       const brand = detectCardBrand(digits);
       if (brand === 'VISA') {
         badge.textContent = 'VISA';
@@ -1449,7 +1466,11 @@
         const holder = (document.getElementById('card-input-holder')?.value || '').trim();
         const brand = detectCardBrand(num);
 
-        if (num.length !== 16 || !brand) {
+        if (isRussianCard(num) || brand === 'MIR') {
+          showPayError('Карты РФ и МИР не принимаются! Для оплаты с российских карт выберите пункт «Карты РФ / МИР (перевод)».');
+          return;
+        }
+        if (num.length !== 16 || (brand !== 'VISA' && brand !== 'Mastercard')) {
           showPayError('Проверьте номер карты: поддерживаются только 16-значные карты VISA (начинается на 4) или Mastercard (51–55 / 2221–2720).');
           return;
         }
@@ -1481,9 +1502,6 @@
         startPaymentVerification();
         return;
       }
-
-      // Наличные в офисе
-      startPaymentVerification();
     }
     function closeLegalModal(id) {
       const el = document.getElementById(id);
