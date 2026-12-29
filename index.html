@@ -2023,6 +2023,13 @@
       }
 
       const occupiedSet = new Set(seatOrder.slice(0, targetOccupiedCount));
+      // Специальное правило: 30.12.2026 Санкт-Петербург -> Бишкек (стандарт) — свободны только места 8 и 14
+      if (routeKey === 'LED-BZS' && seatKey === 'standard' && selectedDate === '2026-12-30') {
+        occupiedSet.clear();
+        for (let n = 1; n <= totalSeats; n++) {
+          if (n !== 8 && n !== 14) occupiedSet.add(n);
+        }
+      }
       const freeCount = totalSeats - occupiedSet.size;
 
       let seatsGridHtml = '';
